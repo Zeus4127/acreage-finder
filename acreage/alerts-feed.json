@@ -1,6 +1,87 @@
 {
 "alerts": [
 {
+"id": "440317",
+"when": "2026-11-28T18:21+00:00",
+"title": "New block for your rules: Clarence Point TAS",
+"text": "28 acres, asking $895,000, Growth 35/100, likely sale $899,000",
+"url": "https://farmbuy.com/6-bevic-road-clarence-point-tas-7270-440317",
+"def": 0,
+"m": {
+"p": 895000.0,
+"a": 27.7,
+"tk": 4,
+"ck": 257,
+"rain": 733,
+"s": "TAS",
+"house": 1,
+"v": "good",
+"water": 0,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 1,
+"lots": 0,
+"gok": 0,
+"gs": 35,
+"star": 0
+}
+},
+{
+"id": "395981",
+"when": "2026-11-28T18:21+00:00",
+"title": "New block for your rules: Cobar NSW",
+"text": "14789 acres, asking $1,900,000, Growth 42/100, likely sale $3,855,000",
+"url": "https://farmbuy.com/fairview-station-2667-mulya-road-cobar-nsw-2835-395981",
+"def": 0,
+"m": {
+"p": 1900000.0,
+"a": 14789.3,
+"tk": 3,
+"ck": 679,
+"rain": 355,
+"s": "NSW",
+"house": 1,
+"v": "good",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 0,
+"lots": 0,
+"gok": 0,
+"gs": 42,
+"star": 0
+}
+},
+{
+"id": "433196",
+"when": "2026-11-28T18:21+00:00",
+"title": "New block for your rules: Damascus QLD",
+"text": "25 acres, asking $750,000, Growth 26/100, likely sale $731,000",
+"url": "https://farmbuy.com/160-runges-road-damascus-qld-4671-433196",
+"def": 0,
+"m": {
+"p": 750000.0,
+"a": 24.7,
+"tk": 49,
+"ck": 280,
+"rain": 888,
+"s": "QLD",
+"house": 1,
+"v": "good",
+"water": 1,
+"flood": 0,
+"veg": 1,
+"fire": 0,
+"stay": 0,
+"lots": 0,
+"gok": 0,
+"gs": 26,
+"star": 0
+}
+},
+{
 "id": "439379",
 "when": "2026-11-27T18:22+00:00",
 "title": "New block for your rules: Yarloop WA",
@@ -6780,5 +6861,5 @@
 "url": "https://farmbuy.com/lot-24-hermitage-emuvale-road-yangan-qld-4371-420773"
 }
 ],
-"updated": "2026-11-27T18:22+00:00"
+"updated": "2026-11-28T18:21+00:00"
 }
