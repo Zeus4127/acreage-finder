@@ -1,6 +1,33 @@
 {
 "alerts": [
 {
+"id": "440323",
+"when": "2026-11-29T18:21+00:00",
+"title": "New block for your rules: Longford VIC",
+"text": "14 acres, asking $725,000, Growth 34/100, likely sale $705,000",
+"url": "https://farmbuy.com/617-longford-loch-sport-road-longford-vic-3851-440323",
+"def": 0,
+"m": {
+"p": 725000.0,
+"a": 14.5,
+"tk": 14,
+"ck": 239,
+"rain": 572,
+"s": "VIC",
+"house": 1,
+"v": "good",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 0,
+"lots": 0,
+"gok": 1,
+"gs": 34,
+"star": 0
+}
+},
+{
 "id": "440317",
 "when": "2026-11-28T18:21+00:00",
 "title": "New block for your rules: Clarence Point TAS",
@@ -6861,5 +6888,5 @@
 "url": "https://farmbuy.com/lot-24-hermitage-emuvale-road-yangan-qld-4371-420773"
 }
 ],
-"updated": "2026-11-28T18:21+00:00"
+"updated": "2026-11-29T18:21+00:00"
 }
