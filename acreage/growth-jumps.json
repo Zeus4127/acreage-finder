@@ -1,12 +1,12 @@
 {
- "areas": 594,
+ "areas": 595,
  "median_multiple": 4.3,
- "ten_x": 55,
+ "ten_x": 54,
  "base_rate": 9,
  "belt_areas": 60,
  "belt_rate": 23,
- "top_start": 3191,
- "other_start": 6594,
+ "top_start": 3165,
+ "other_start": 6561,
  "top": [
   [
    "Sussex Inlet",
