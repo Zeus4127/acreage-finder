@@ -1,6 +1,33 @@
 {
 "alerts": [
 {
+"id": "405712",
+"when": "2026-12-01T18:23+00:00",
+"title": "New block for your rules: Gulgong NSW",
+"text": "34 acres, asking $399,000, Growth 36/100, likely sale $881,000",
+"url": "https://farmbuy.com/157-suzanne-road-gulgong-nsw-2852-405712",
+"def": 0,
+"m": {
+"p": 399000.0,
+"a": 34.0,
+"tk": 31,
+"ck": 300,
+"rain": 685,
+"s": "NSW",
+"house": 1,
+"v": "great",
+"water": 0,
+"flood": 0,
+"veg": 0,
+"fire": 1,
+"stay": 0,
+"lots": 0,
+"gok": 0,
+"gs": 36,
+"star": 0
+}
+},
+{
 "id": "440510",
 "when": "2026-12-01T07:14+00:00",
 "title": "New block for your rules: Mansfield VIC",
@@ -8022,5 +8049,5 @@
 "url": "https://farmbuy.com/lot-24-hermitage-emuvale-road-yangan-qld-4371-420773"
 }
 ],
-"updated": "2026-12-01T07:14+00:00"
+"updated": "2026-12-01T18:23+00:00"
 }
