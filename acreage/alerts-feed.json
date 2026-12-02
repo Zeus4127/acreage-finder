@@ -1,6 +1,114 @@
 {
 "alerts": [
 {
+"id": "438432",
+"when": "2026-12-02T02:14+00:00",
+"title": "New block for your rules: Mansfield VIC",
+"text": "11 acres, asking $590,000, Growth 36/100, likely sale $400,000",
+"url": "https://farmbuy.com/762-howes-creek-road-mansfield-vic-3722-438432",
+"def": 0,
+"m": {
+"p": 590000.0,
+"a": 10.6,
+"tk": 10,
+"ck": 159,
+"rain": 744,
+"s": "VIC",
+"house": 0,
+"v": "high",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 0,
+"lots": 0,
+"gok": 1,
+"gs": 36,
+"star": 0
+}
+},
+{
+"id": "403096",
+"when": "2026-12-02T02:14+00:00",
+"title": "New block for your rules: Doon Doon NSW",
+"text": "246 acres, asking $2,950,000, Growth 52/100, likely sale $2,011,000",
+"url": "https://farmbuy.com/148-pine-log-road-doon-doon-nsw-2484-403096",
+"def": 0,
+"m": {
+"p": 2950000.0,
+"a": 245.7,
+"tk": 26,
+"ck": 51,
+"rain": 1637,
+"s": "NSW",
+"house": 1,
+"v": "fair",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 1,
+"stay": 1,
+"lots": 2,
+"gok": 1,
+"gs": 52,
+"star": 0
+}
+},
+{
+"id": "426720",
+"when": "2026-12-02T02:14+00:00",
+"title": "New block for your rules: Yass NSW",
+"text": "19 acres, asking $1,495,000, Growth 40/100, likely sale $1,374,000",
+"url": "https://farmbuy.com/windamere-11-shearsby-crescent-yass-nsw-2582-426720",
+"def": 0,
+"m": {
+"p": 1495000.0,
+"a": 18.8,
+"tk": 4,
+"ck": 70,
+"rain": 671,
+"s": "NSW",
+"house": 1,
+"v": "good",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 1,
+"stay": 0,
+"lots": 0,
+"gok": 0,
+"gs": 40,
+"star": 0
+}
+},
+{
+"id": "440562",
+"when": "2026-12-02T02:14+00:00",
+"title": "New block for your rules: Bergen QLD",
+"text": "158 acres, asking $1,720,000, Growth 38/100, likely sale $1,803,000",
+"url": "https://farmbuy.com/bergen-view-921-gomoran-bergen-road-bergen-qld-4353-440562",
+"def": 0,
+"m": {
+"p": 1720000.0,
+"a": 157.9,
+"tk": 20,
+"ck": 44,
+"rain": 664,
+"s": "QLD",
+"house": 1,
+"v": "good",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 0,
+"lots": 0,
+"gok": 1,
+"gs": 38,
+"star": 0
+}
+},
+{
 "id": "405712",
 "when": "2026-12-01T18:23+00:00",
 "title": "New block for your rules: Gulgong NSW",
@@ -8049,5 +8157,5 @@
 "url": "https://farmbuy.com/lot-24-hermitage-emuvale-road-yangan-qld-4371-420773"
 }
 ],
-"updated": "2026-12-01T18:23+00:00"
+"updated": "2026-12-02T02:14+00:00"
 }
