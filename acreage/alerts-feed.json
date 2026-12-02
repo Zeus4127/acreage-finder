@@ -1,6 +1,33 @@
 {
 "alerts": [
 {
+"id": "402462",
+"when": "2026-12-02T18:22+00:00",
+"title": "New block for your rules: Yea VIC",
+"text": "139 acres, asking $995,000, Growth 45/100, likely sale $787,000",
+"url": "https://farmbuy.com/6089-melba-highway-yea-vic-3717-402462",
+"def": 0,
+"m": {
+"p": 995000.0,
+"a": 139.4,
+"tk": 6,
+"ck": 103,
+"rain": 654,
+"s": "VIC",
+"house": 0,
+"v": "good",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 1,
+"lots": 7,
+"gok": 0,
+"gs": 45,
+"star": 0
+}
+},
+{
 "id": "fp77120",
 "when": "2026-12-02T07:14+00:00",
 "title": "New block for your rules: Sandy Creek VIC",
@@ -8319,5 +8346,5 @@
 "url": "https://farmbuy.com/lot-24-hermitage-emuvale-road-yangan-qld-4371-420773"
 }
 ],
-"updated": "2026-12-02T07:14+00:00"
+"updated": "2026-12-02T18:22+00:00"
 }
