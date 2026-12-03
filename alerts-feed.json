@@ -1,6 +1,33 @@
 {
 "alerts": [
 {
+"id": "437848",
+"when": "2026-12-03T18:22+00:00",
+"title": "New block for your rules: Woodchester SA",
+"text": "46 acres, asking $1,850,000, Growth 48/100, likely sale $1,522,000",
+"url": "https://farmbuy.com/332-tinpot-road-woodchester-sa-5255-437848",
+"def": 0,
+"m": {
+"p": 1850000.0,
+"a": 45.6,
+"tk": 10,
+"ck": 58,
+"rain": 455,
+"s": "SA",
+"house": 1,
+"v": "fair",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 0,
+"lots": 0,
+"gok": 1,
+"gs": 48,
+"star": 0
+}
+},
+{
 "id": "440699",
 "when": "2026-12-03T07:15+00:00",
 "title": "New block for your rules: Woori Yallock VIC",
@@ -8805,5 +8832,5 @@
 "url": "https://farmbuy.com/lot-24-hermitage-emuvale-road-yangan-qld-4371-420773"
 }
 ],
-"updated": "2026-12-03T07:15+00:00"
+"updated": "2026-12-03T18:22+00:00"
 }
