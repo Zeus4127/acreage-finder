@@ -1,11 +1,11 @@
 {
- "listings": 5432,
- "live": 4979,
- "priced": 4945,
- "scored": 4580,
- "musts": 1304,
+ "listings": 5433,
+ "live": 4980,
+ "priced": 4946,
+ "scored": 4582,
+ "musts": 1303,
  "standouts": 23,
  "bad_numbers": 0,
- "bytes": 9268225,
- "scanned": "2026-12-03T07:13+00:00"
+ "bytes": 9273731,
+ "scanned": "2026-12-03T17:45+00:00"
 }
