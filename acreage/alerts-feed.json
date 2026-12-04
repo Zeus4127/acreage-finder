@@ -1,6 +1,60 @@
 {
 "alerts": [
 {
+"id": "fp79100",
+"when": "2026-12-04T18:22+00:00",
+"title": "New block for your rules: Wells Crossing NSW",
+"text": "25 acres, asking $585,000, Growth 39/100, likely sale $667,000",
+"url": "https://www.farmproperty.com.au/property/79100/615-parker-road-wells-crossing-nsw-2460",
+"def": 0,
+"m": {
+"p": 585000.0,
+"a": 25.3,
+"tk": 29,
+"ck": 252,
+"rain": 1079,
+"s": "NSW",
+"house": 0,
+"v": "good",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 1,
+"stay": 1,
+"lots": 0,
+"gok": 1,
+"gs": 39,
+"star": 0
+}
+},
+{
+"id": "440875",
+"when": "2026-12-04T18:22+00:00",
+"title": "New block for your rules: Leyburn QLD",
+"text": "488 acres, asking $799,000, Growth 42/100, likely sale $1,913,000",
+"url": "https://farmbuy.com/573-stonehenge-road-leyburn-qld-4365-440875",
+"def": 0,
+"m": {
+"p": 799000.0,
+"a": 488.0,
+"tk": 42,
+"ck": 87,
+"rain": 591,
+"s": "QLD",
+"house": 1,
+"v": "great",
+"water": 1,
+"flood": 0,
+"veg": 1,
+"fire": 0,
+"stay": 0,
+"lots": 0,
+"gok": 0,
+"gs": 42,
+"star": 0
+}
+},
+{
 "id": "440825",
 "when": "2026-12-04T07:15+00:00",
 "title": "New block for your rules: Heathcote VIC",
@@ -9183,5 +9237,5 @@
 "url": "https://farmbuy.com/lot-24-hermitage-emuvale-road-yangan-qld-4371-420773"
 }
 ],
-"updated": "2026-12-04T07:15+00:00"
+"updated": "2026-12-04T18:22+00:00"
 }
