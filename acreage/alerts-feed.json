@@ -1,6 +1,60 @@
 {
 "alerts": [
 {
+"id": "436442",
+"when": "2026-12-05T18:20+00:00",
+"title": "New block for your rules: Bethanga VIC",
+"text": "83 acres, asking $1,350,000, Growth 30/100, likely sale $1,225,000",
+"url": "https://farmbuy.com/1511-lake-road-bethanga-vic-3691-436442",
+"def": 0,
+"m": {
+"p": 1350000.0,
+"a": 83.0,
+"tk": 20,
+"ck": 265,
+"rain": 799,
+"s": "VIC",
+"house": 1,
+"v": "fair",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 0,
+"lots": 0,
+"gok": 1,
+"gs": 30,
+"star": 0
+}
+},
+{
+"id": "396046",
+"when": "2026-12-05T18:20+00:00",
+"title": "New block for your rules: Narooma NSW",
+"text": "109 acres, asking $1,999,000, Growth 31/100, likely sale $1,154,000",
+"url": "https://farmbuy.com/950-wagonga-scenic-drive-narooma-nsw-2546-396046",
+"def": 0,
+"m": {
+"p": 1999000.0,
+"a": 109.1,
+"tk": 5,
+"ck": 164,
+"rain": 920,
+"s": "NSW",
+"house": 1,
+"v": "high",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 1,
+"stay": 0,
+"lots": 2,
+"gok": 1,
+"gs": 31,
+"star": 0
+}
+},
+{
 "id": "fp79100",
 "when": "2026-12-04T18:22+00:00",
 "title": "New block for your rules: Wells Crossing NSW",
@@ -9237,5 +9291,5 @@
 "url": "https://farmbuy.com/lot-24-hermitage-emuvale-road-yangan-qld-4371-420773"
 }
 ],
-"updated": "2026-12-04T18:22+00:00"
+"updated": "2026-12-05T18:20+00:00"
 }
