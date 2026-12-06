@@ -1,6 +1,33 @@
 {
 "alerts": [
 {
+"id": "428901",
+"when": "2026-12-06T18:20+00:00",
+"title": "New block for your rules: Curra Creek NSW",
+"text": "329 acres, asking $1,000,000, Growth 48/100, likely sale $1,001,000",
+"url": "https://farmbuy.com/ridgeview-632-curra-creek-road-curra-creek-nsw-2820-428901",
+"def": 0,
+"m": {
+"p": 1000000.0,
+"a": 328.6,
+"tk": 18,
+"ck": 308,
+"rain": 626,
+"s": "NSW",
+"house": 0,
+"v": "good",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 1,
+"stay": 0,
+"lots": 0,
+"gok": 0,
+"gs": 48,
+"star": 0
+}
+},
+{
 "id": "436442",
 "when": "2026-12-05T18:20+00:00",
 "title": "New block for your rules: Bethanga VIC",
@@ -9291,5 +9318,5 @@
 "url": "https://farmbuy.com/lot-24-hermitage-emuvale-road-yangan-qld-4371-420773"
 }
 ],
-"updated": "2026-12-05T18:20+00:00"
+"updated": "2026-12-06T18:20+00:00"
 }
