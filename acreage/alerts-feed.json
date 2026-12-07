@@ -1,6 +1,33 @@
 {
 "alerts": [
 {
+"id": "436781",
+"when": "2026-12-07T19:21+00:00",
+"title": "New block for your rules: Wilmington SA",
+"text": "600 acres, asking $600,000, Growth 36/100, likely sale $491,000",
+"url": "https://farmbuy.com/willochra-willochra-road-wilmington-sa-5485-436781",
+"def": 0,
+"m": {
+"p": 600000.0,
+"a": 600.0,
+"tk": 61,
+"ck": 330,
+"rain": 314,
+"s": "SA",
+"house": 0,
+"v": "fair",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 0,
+"lots": 0,
+"gok": 1,
+"gs": 36,
+"star": 0
+}
+},
+{
 "id": "440943",
 "when": "2026-12-07T07:15+00:00",
 "title": "New block for your rules: Wongan Hills WA",
@@ -9858,5 +9885,5 @@
 "url": "https://farmbuy.com/lot-24-hermitage-emuvale-road-yangan-qld-4371-420773"
 }
 ],
-"updated": "2026-12-07T07:15+00:00"
+"updated": "2026-12-07T19:21+00:00"
 }

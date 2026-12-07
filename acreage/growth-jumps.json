@@ -1,12 +1,12 @@
 {
- "areas": 595,
+ "areas": 594,
  "median_multiple": 4.3,
  "ten_x": 54,
  "base_rate": 9,
  "belt_areas": 60,
  "belt_rate": 23,
  "top_start": 3165,
- "other_start": 6561,
+ "other_start": 6578,
  "top": [
   [
    "Sussex Inlet",
@@ -81,12 +81,6 @@
    14023
   ],
   [
-   "Michelago",
-   17.1,
-   2775,
-   47482
-  ],
-  [
    "Mulloon",
    16.9,
    3132,
@@ -97,6 +91,12 @@
    16.6,
    3796,
    63043
+  ],
+  [
+   "Goulburn",
+   16.2,
+   3483,
+   56574
   ]
  ]
 }

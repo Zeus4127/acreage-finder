@@ -1,7 +1,7 @@
 {
  "1_live_score_on_older_decade": {
   "areas": 159,
-  "rank_match": 0.42,
+  "rank_match": 0.41,
   "shuffled_best": 0.19,
   "p": 0.0005,
   "top_fifth": 8.56,
@@ -10,32 +10,32 @@
  },
  "live_score_on_tuning_decade": {
   "areas": 204,
-  "rank_match": 0.4,
-  "shuffled_best": 0.17,
+  "rank_match": 0.41,
+  "shuffled_best": 0.16,
   "p": 0.0005,
   "top_fifth": 13.05,
   "bottom_fifth": 8.13,
-  "all": 10.26
+  "all": 10.28
  },
  "3_fit_on_older_predict_newer": {
   "areas": 204,
-  "rank_match": 0.39,
+  "rank_match": 0.38,
   "shuffled_best": 0.15,
   "p": 0.0005,
   "top_fifth": 13.29,
   "bottom_fifth": 8.93,
-  "all": 10.26
+  "all": 10.28
  },
  "older_decade_weights": {
-  "city": -1.51,
-  "hol": -0.01,
-  "coast": 0.11,
-  "sua": -0.26,
+  "city": -1.45,
+  "hol": -0.02,
+  "coast": 0.13,
+  "sua": -0.28,
   "town": -0.25,
-  "hosp": -0.51,
-  "park": -0.18,
-  "wine": 0.28,
-  "cheap": -3.44
+  "hosp": -0.47,
+  "park": -0.2,
+  "wine": 0.29,
+  "cheap": -3.45
  },
  "4_momentum_older_growth_predicts_newer": {
   "areas": 155,
@@ -48,17 +48,17 @@
  },
  "factors": {
   "city": {
-   "older": -0.03,
+   "older": -0.04,
    "newer": 0.19,
    "holds_up": false
   },
   "hol": {
-   "older": -0.1,
+   "older": -0.11,
    "newer": 0.1,
    "holds_up": false
   },
   "coast": {
-   "older": -0.09,
+   "older": -0.1,
    "newer": 0.12,
    "holds_up": false
   },
@@ -69,27 +69,27 @@
   },
   "town": {
    "older": -0.17,
-   "newer": -0.05,
+   "newer": -0.06,
    "holds_up": false
   },
   "hosp": {
-   "older": 0.11,
+   "older": 0.1,
    "newer": -0.04,
    "holds_up": false
   },
   "park": {
    "older": -0.11,
-   "newer": 0.14,
+   "newer": 0.15,
    "holds_up": false
   },
   "wine": {
-   "older": -0.08,
+   "older": -0.09,
    "newer": 0.01,
    "holds_up": false
   },
   "cheap": {
-   "older": 0.55,
-   "newer": 0.27,
+   "older": 0.56,
+   "newer": 0.26,
    "holds_up": true
   }
  }
