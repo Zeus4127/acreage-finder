@@ -1,6 +1,87 @@
 {
 "alerts": [
 {
+"id": "fp24716",
+"when": "2026-12-08T18:21+00:00",
+"title": "New block for your rules: Minhamite VIC",
+"text": "39 acres, asking $450,000, Growth 38/100, likely sale $505,000",
+"url": "https://www.farmproperty.com.au/property/24716/-kooringal-road-minhamite-vic-3287",
+"def": 0,
+"m": {
+"p": 450000.0,
+"a": 39.0,
+"tk": 40,
+"ck": 181,
+"rain": 684,
+"s": "VIC",
+"house": 0,
+"v": "good",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 1,
+"lots": 0,
+"gok": 0,
+"gs": 38,
+"star": 0
+}
+},
+{
+"id": "441107",
+"when": "2026-12-08T18:21+00:00",
+"title": "New block for your rules: Coolup WA",
+"text": "50 acres, asking $850,000, Growth 54/100, likely sale $876,000",
+"url": "https://farmbuy.com/250-newman-road-coolup-wa-6214-441107",
+"def": 0,
+"m": {
+"p": 850000.0,
+"a": 50.1,
+"tk": 16,
+"ck": 103,
+"rain": 899,
+"s": "WA",
+"house": 0,
+"v": "good",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 1,
+"lots": 0,
+"gok": 0,
+"gs": 54,
+"star": 0
+}
+},
+{
+"id": "441103",
+"when": "2026-12-08T18:21+00:00",
+"title": "New block for your rules: Bollier QLD",
+"text": "11 acres, asking $995,000, Growth 32/100, likely sale $1,389,000",
+"url": "https://farmbuy.com/374-whelan-road-bollier-qld-4570-441103",
+"def": 0,
+"m": {
+"p": 995000.0,
+"a": 10.9,
+"tk": 22,
+"ck": 48,
+"rain": 1241,
+"s": "QLD",
+"house": 1,
+"v": "great",
+"water": 1,
+"flood": 0,
+"veg": 1,
+"fire": 0,
+"stay": 1,
+"lots": 0,
+"gok": 0,
+"gs": 32,
+"star": 0
+}
+},
+{
 "id": "438080",
 "when": "2026-12-08T07:14+00:00",
 "title": "New block for your rules: Yahl SA",
@@ -10398,5 +10479,5 @@
 "url": "https://farmbuy.com/lot-24-hermitage-emuvale-road-yangan-qld-4371-420773"
 }
 ],
-"updated": "2026-12-08T07:14+00:00"
+"updated": "2026-12-08T18:21+00:00"
 }
