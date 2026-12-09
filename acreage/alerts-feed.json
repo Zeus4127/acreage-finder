@@ -1,6 +1,114 @@
 {
 "alerts": [
 {
+"id": "361462",
+"when": "2026-12-09T02:14+00:00",
+"title": "New block for your rules: Carlisle River VIC",
+"text": "408 acres, asking $825,000, Growth 39/100, likely sale $751,000",
+"url": "https://farmbuy.com/845-pipeline-road-carlisle-river-vic-3239-361462",
+"def": 0,
+"m": {
+"p": 825000.0,
+"a": 407.7,
+"tk": 35,
+"ck": 122,
+"rain": 974,
+"s": "VIC",
+"house": 0,
+"v": "good",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 1,
+"stay": 1,
+"lots": 4,
+"gok": 0,
+"gs": 39,
+"star": 0
+}
+},
+{
+"id": "434520",
+"when": "2026-12-09T02:14+00:00",
+"title": "New block for your rules: Johanna VIC",
+"text": "127 acres, asking $620,000, Growth 51/100, likely sale $577,000",
+"url": "https://farmbuy.com/220-aire-settlement-road-johanna-vic-3238-434520",
+"def": 0,
+"m": {
+"p": 620000.0,
+"a": 127.0,
+"tk": 27,
+"ck": 134,
+"rain": 1104,
+"s": "VIC",
+"house": 0,
+"v": "good",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 1,
+"stay": 1,
+"lots": 0,
+"gok": 0,
+"gs": 51,
+"star": 0
+}
+},
+{
+"id": "441156",
+"when": "2026-12-09T02:14+00:00",
+"title": "New block for your rules: Backmede NSW",
+"text": "147 acres, asking $2,650,000, Growth 43/100, likely sale $1,529,000",
+"url": "https://farmbuy.com/43-tomkinsons-road-backmede-nsw-2470-441156",
+"def": 0,
+"m": {
+"p": 2650000.0,
+"a": 147.0,
+"tk": 17,
+"ck": 100,
+"rain": 1112,
+"s": "NSW",
+"house": 1,
+"v": "high",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 1,
+"stay": 1,
+"lots": 0,
+"gok": 1,
+"gs": 43,
+"star": 0
+}
+},
+{
+"id": "441150",
+"when": "2026-12-09T02:14+00:00",
+"title": "New block for your rules: Taree NSW",
+"text": "10 acres, asking $949,000, Growth 41/100, likely sale $941,000",
+"url": "https://farmbuy.com/85-cedar-party-road-taree-nsw-2430-441150",
+"def": 0,
+"m": {
+"p": 949000.0,
+"a": 10.0,
+"tk": 4,
+"ck": 181,
+"rain": 1131,
+"s": "NSW",
+"house": 1,
+"v": "good",
+"water": 0,
+"flood": 0,
+"veg": 0,
+"fire": 1,
+"stay": 1,
+"lots": 0,
+"gok": 0,
+"gs": 41,
+"star": 0
+}
+},
+{
 "id": "fp24716",
 "when": "2026-12-08T18:21+00:00",
 "title": "New block for your rules: Minhamite VIC",
@@ -10479,5 +10587,5 @@
 "url": "https://farmbuy.com/lot-24-hermitage-emuvale-road-yangan-qld-4371-420773"
 }
 ],
-"updated": "2026-12-08T18:21+00:00"
+"updated": "2026-12-09T02:14+00:00"
 }
