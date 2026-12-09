@@ -1,14 +1,54 @@
 # Acreage Finder: handover to a new session
 
-Written 17 Nov 2026 so a fresh session can finish the app and website and get them running on their own.
+Updated 9 Dec 2026. The project runs by itself; this is what a new session needs to take it over.
 
-## First steps in a new session
-1. Clone `Zeus4127/acreage-finder` (main). Everything is there.
-2. **Signing key for the Android app.** The owner keeps `acreage.jks` and `acreage.pass` privately. Never commit them. Build with
+## Links (current)
+- Public website: https://zeus4127.github.io/acreage-finder/
+- Android app download: https://zeus4127.github.io/acreage-finder/AcreageFinder.apk (version 3.4, versionCode 24, package au.zac.acreagefinder)
+- Private live page (claude.ai): https://claude.ai/artifact/8MPdWAJGMGGWvUNDMK8AF8 (share from its Share menu)
+- Code and data: https://github.com/Zeus4127/acreage-finder (branch main, folder acreage/)
+- Data the app reads: https://raw.githubusercontent.com/Zeus4127/acreage-finder/main/acreage/acreage-data.js
+
+## State on 9 Dec 2026
+- About 5,440 blocks of 10+ acres (Farmbuy and Farm Property), 1,465 picks tracked, 49 of them sold so far.
+- Every run since late Nov has passed release checks. Market pulse is still "Learning" (25 days of data; daily signals start at about a month).
+  NSW sale prices per acre are down 9% over 6 months.
+- Daily runs now take 40-80 minutes. Wait with a background loop up to 2 hours (7200000 ms).
+- Weekend runs record few or no new sales (normal). Weekdays record 20-30.
+
+## Moving to a new session: do these in order
+1. **Save the signing key first.** It lives only in the old session at /tmp/claude-0/keys/ (acreage.jks and acreage.pass), never in the repo.
+   Without it, app updates can't be signed and phones would need the app removed and reinstalled. Keep a copy on the owner's own drive.
+2. Start the new session with repo Zeus4127/acreage-finder. Read acreage/CLAUDE.md and this file.
+3. Put the key back outside the repo (for example ~/keys/) and build with
    `cd acreage/android && ACREAGE_KEYSTORE=~/keys/acreage.jks ACREAGE_KSPASS="$(cat ~/keys/acreage.pass)" bash build.sh`
-   The package must stay `au.zac.acreagefinder`, signed with the same key, or phones won't accept the update.
-3. **Read `acreage/CLAUDE.md`** and follow it: publish only on RELEASE PASSED, never loosen a check, back up before editing.
+   Bump versionCode and versionName in AndroidManifest.xml for every build.
+4. Re-point the two scheduled tasks. They fire into session_018H8UUA2PVZm6rSG4DDuejH and use that session's scratchpad path.
+   In the new session, update (do NOT delete) the tasks: change the scratchpad path in both prompts and point them at the new session.
+   Deleting a scheduled task also deletes the sessions it started.
+   - Daily refresh, 3:40 am Brisbane: trig_0199juShroQL7VokXtFRJZrt
+   - Midday + evening refresh, weekdays 12:07 and 5:07 pm: trig_014n5R1f6mVeJN2v7kYTqh6s
+5. The private claude.ai page can be updated from the new session by passing its URL (read it first). The public website and app
+   keep working without it: publish_site.sh pushes to gh-pages after every RELEASE PASSED.
 
+## How a refresh runs
+From acreage/: `setsid nohup ./run_daily.sh <scratchpad>/acreage-finder.html > daily.log 2>&1 < /dev/null &` (or run_hourly.sh > hourly.log).
+Wait with one background until-loop. Only on "RELEASE PASSED": republish the page, then commit
+("Daily refresh YYYY-MM-DD" / "Quick refresh YYYY-MM-DD midday|evening") and push to origin main.
+Don't commit while a run is going (files are half-written).
+
+## Known weak spots (optional fixes, ask the owner first)
+- SA likely-sale estimates are often off, and some Farm Property place names are garbled.
+- Some "great" deals have likely-sale estimates far above asking (40-80%); always flag these as possible pricing mistakes.
+- A monthly accuracy line (how close likely-sale was to real sales) could be added to the reports.
+- Price accuracy can't go much higher without paid sales data; coverage is limited because Domain and realestate.com.au are off-limits.
+
+## Still to do by the owner
+- Phone alerts: set the ntfy topic on the phone only. Never store it in a file.
+
+---
+
+## Earlier notes (17 Nov 2026)
 ## Where things are
 - Website: one page, `acreage/acreage.html`. It's built by `build_page.py` and released only through `./release.sh <out.html>`, which runs
   `checks/check_data.py` and `checks/check_page.js` (phone and desktop).
