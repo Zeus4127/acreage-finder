@@ -1,6 +1,87 @@
 {
 "alerts": [
 {
+"id": "438831",
+"when": "2026-12-10T07:18+00:00",
+"title": "New block for your rules: Rockleigh SA",
+"text": "103 acres, asking $975,000, Growth 51/100, likely sale $1,323,000",
+"url": "https://farmbuy.com/563-range-road-rockleigh-sa-5254-438831",
+"def": 0,
+"m": {
+"p": 975000.0,
+"a": 103.4,
+"tk": 20,
+"ck": 56,
+"rain": 550,
+"s": "SA",
+"house": 1,
+"v": "great",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 1,
+"lots": 0,
+"gok": 1,
+"gs": 51,
+"star": 0
+}
+},
+{
+"id": "441344",
+"when": "2026-12-10T07:18+00:00",
+"title": "New block for your rules: Tenterfield NSW",
+"text": "1044 acres, asking $1,500,000, Growth 47/100, likely sale $454,000",
+"url": "https://farmbuy.com/3-demon-creek-road-tenterfield-nsw-2372-441344",
+"def": 0,
+"m": {
+"p": 1500000.0,
+"a": 1044.4,
+"tk": 3,
+"ck": 213,
+"rain": 810,
+"s": "NSW",
+"house": 0,
+"v": "fair",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 0,
+"lots": 0,
+"gok": 1,
+"gs": 47,
+"star": 0
+}
+},
+{
+"id": "416382",
+"when": "2026-12-10T07:18+00:00",
+"title": "New block for your rules: Millstream QLD",
+"text": "15 acres, asking $250,000, Growth 21/100, likely sale $460,000",
+"url": "https://farmbuy.com/24-dalrymple-drive-millstream-qld-4888-416382",
+"def": 0,
+"m": {
+"p": 250000.0,
+"a": 15.0,
+"tk": 52,
+"ck": 118,
+"rain": 1112,
+"s": "QLD",
+"house": 0,
+"v": "great",
+"water": 1,
+"flood": 0,
+"veg": 1,
+"fire": 0,
+"stay": 0,
+"lots": 0,
+"gok": 0,
+"gs": 21,
+"star": 0
+}
+},
+{
 "id": "441274",
 "when": "2026-12-10T02:13+00:00",
 "title": "New block for your rules: Darwin River NT",
@@ -10718,88 +10799,7 @@
 "gs": 44,
 "star": 0
 }
-},
-{
-"id": "434771",
-"when": "2026-11-15T10:28+00:00",
-"title": "New block for your rules: Myrtle Creek NSW",
-"text": "320 acres, asking $530,000, Growth 34/100, likely sale $543,000",
-"url": "https://farmbuy.com/myrtle-creek-nsw-2469-434771",
-"def": 0,
-"m": {
-"p": 530000.0,
-"a": 320.0,
-"tk": 40,
-"ck": 148,
-"rain": 1028,
-"s": "NSW",
-"house": 0,
-"v": "good",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 0,
-"stay": 1,
-"lots": 0,
-"gok": 0,
-"gs": 34,
-"star": 0
-}
-},
-{
-"id": "411108",
-"when": "2026-11-15T10:28+00:00",
-"title": "New block for your rules: Wiangaree NSW",
-"text": "13 acres, asking $550,000, Growth 37/100, likely sale $542,000",
-"url": "https://farmbuy.com/wiangaree-nsw-2474-411108",
-"def": 0,
-"m": {
-"p": 550000.0,
-"a": 13.2,
-"tk": 17,
-"ck": 82,
-"rain": 1224,
-"s": "NSW",
-"house": 0,
-"v": "good",
-"water": 0,
-"flood": 0,
-"veg": 0,
-"fire": 0,
-"stay": 1,
-"lots": 0,
-"gok": 0,
-"gs": 37,
-"star": 0
-}
-},
-{
-"id": "425475",
-"when": "2026-11-15T10:28+00:00",
-"title": "New block for your rules: Pappinbarra NSW",
-"text": "52 acres, asking $550,000, Growth 38/100, likely sale $660,000",
-"url": "https://farmbuy.com/lot-94-2667-pappinbarra-road-pappinbarra-nsw-2446-425475",
-"def": 0,
-"m": {
-"p": 550000.0,
-"a": 51.9,
-"tk": 36,
-"ck": 252,
-"rain": 1301,
-"s": "NSW",
-"house": 0,
-"v": "great",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 1,
-"stay": 1,
-"lots": 0,
-"gok": 0,
-"gs": 38,
-"star": 0
-}
 }
 ],
-"updated": "2026-12-10T02:13+00:00"
+"updated": "2026-12-10T07:18+00:00"
 }
