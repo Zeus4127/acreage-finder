@@ -149,14 +149,14 @@ footer{font-size:12px;color:var(--muted);padding-top:24px}
 .bar1 h1{display:none}
 .topin{padding-bottom:10px}
 .dnav{display:none;gap:2px;margin-top:8px}
-.dnav button{background:none;border:none;border-bottom:2px solid transparent;padding:8px 12px 9px;font-weight:600;font-size:14px;color:var(--muted)}
-.dnav button[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
+.dnav :is(button,a){background:none;border:none;border-bottom:2px solid transparent;padding:8px 12px 9px;font-weight:600;font-size:14px;color:var(--muted)}
+.dnav :is(button,a)[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
 .bnav{position:fixed;left:0;right:0;bottom:0;z-index:35;display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--line);
   padding:4px max(6px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));box-shadow:0 -2px 12px rgba(19,32,27,.05)}
-.bnav button{display:grid;justify-items:center;gap:2px;background:none;border:none;padding:6px 0 4px;font-size:11.5px;font-weight:600;color:var(--muted);min-height:52px;border-radius:10px}
+.bnav :is(button,a){display:grid;justify-items:center;gap:2px;background:none;border:none;padding:6px 0 4px;font-size:11.5px;font-weight:600;color:var(--muted);min-height:52px;border-radius:10px}
 .bnav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.bnav button[aria-current="page"]{color:var(--accent)}
-.bnav button[aria-current="page"] svg{stroke-width:2.3}
+.bnav :is(button,a)[aria-current="page"]{color:var(--accent)}
+.bnav :is(button,a)[aria-current="page"] svg{stroke-width:2.3}
 main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 @media (min-width:900px){.dnav{display:flex}.bnav{display:none}main{padding-bottom:64px}.topin{padding-bottom:0}}
 section.view{padding-top:14px;gap:12px}
@@ -278,8 +278,8 @@ body::before{background:var(--navy)}
 .logo{background:var(--gold);border-radius:50%;position:relative}
 .logo::after{content:"";position:absolute;inset:6px 5px 7px;border-radius:2px;border-bottom:3px solid var(--navy);border-left:3px solid transparent;transform:skewX(-10deg)}
 .live{color:rgba(255,255,255,.75)}.dot{box-shadow:0 0 0 3px rgba(255,255,255,.15)}
-.dnav button{color:rgba(255,255,255,.82);font-weight:500}
-.dnav button[aria-current="page"]{color:#fff;border-bottom-color:var(--gold)}
+.dnav :is(button,a){color:rgba(255,255,255,.82);font-weight:500}
+.dnav :is(button,a)[aria-current="page"]{color:#fff;border-bottom-color:var(--gold)}
 .bleed{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
 section#v-home{padding-top:0}
 .hero2{position:relative;min-height:min(78vh,640px);display:flex;align-items:flex-end;overflow:hidden;color:#fff}
@@ -316,12 +316,12 @@ section#v-home{padding-top:0}
 .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy)}
 .searchbar{background:var(--cream)}
 .bnav{background:var(--navy);border-top:none}
-.bnav button{color:rgba(255,255,255,.7)}
-.bnav button[aria-current="page"]{color:var(--gold)}
+.bnav :is(button,a){color:rgba(255,255,255,.7)}
+.bnav :is(button,a)[aria-current="page"]{color:var(--gold)}
 .take{background:#FDF1D6}
 
 .cta{display:none;background:var(--gold);color:var(--gold-ink);font-weight:700;font-size:14px;text-decoration:none;padding:9px 18px;border-radius:999px;white-space:nowrap}
-@media (min-width:900px){.topin{display:flex;align-items:center;gap:22px;padding-top:10px;padding-bottom:10px}.bar1{flex:none}.bar1 .live{display:none}.dnav{margin-top:0;flex:1}.dnav button{border-bottom:none;border-radius:999px;padding:8px 13px}.dnav button[aria-current="page"]{background:var(--navy2)}.cta{display:inline-block}
+@media (min-width:900px){.topin{display:flex;align-items:center;gap:22px;padding-top:10px;padding-bottom:10px}.bar1{flex:none}.bar1 .live{display:none}.dnav{margin-top:0;flex:1}.dnav :is(button,a){border-bottom:none;border-radius:999px;padding:8px 13px}.dnav :is(button,a)[aria-current="page"]{background:var(--navy2)}.cta{display:inline-block}
  .searchbar{top:calc(env(safe-area-inset-top,0px) + 62px)}}
 
 .hero-photo{object-fit:cover;object-position:62% 40%;transform-origin:70% 40%}
@@ -779,20 +779,20 @@ html.in-app .app-only-web{display:none!important}
 /* header */
 :root[data-hs="light"] :is(.top,.bnav){background:#fff!important;border-bottom:1px solid var(--line)}
 :root[data-hs="light"] .bnav{border-top:1px solid var(--line)}
-:root[data-hs="light"] :is(.top .brand,.top .live,.top .dnav button,.bnav button){color:var(--navy)!important}
-:root[data-hs="light"] .dnav button[aria-current="page"]{background:color-mix(in srgb,var(--navy) 8%,transparent)!important}
-:root[data-hs="light"] .bnav button[aria-current="page"]{color:var(--gold-d)!important}
+:root[data-hs="light"] :is(.top .brand,.top .live,.top .dnav :is(button,a),.bnav :is(button,a)){color:var(--navy)!important}
+:root[data-hs="light"] .dnav :is(button,a)[aria-current="page"]{background:color-mix(in srgb,var(--navy) 8%,transparent)!important}
+:root[data-hs="light"] .bnav :is(button,a)[aria-current="page"]{color:var(--gold-d)!important}
 :root[data-hs="gold"] :is(.top,.bnav){background:var(--gold)!important}
-:root[data-hs="gold"] :is(.top .brand,.top .live,.top .dnav button,.bnav button){color:var(--gold-ink)!important}
+:root[data-hs="gold"] :is(.top .brand,.top .live,.top .dnav :is(button,a),.bnav :is(button,a)){color:var(--gold-ink)!important}
 :root[data-hs="gold"] .top .cta{background:var(--navy)!important;color:#fff!important}
-:root[data-hs="gold"] .bnav button[aria-current="page"]{color:var(--navy)!important;font-weight:800}
+:root[data-hs="gold"] .bnav :is(button,a)[aria-current="page"]{color:var(--navy)!important;font-weight:800}
 :root[data-hs="gold"] .mx-util{background:var(--navy);color:#fff}
 :root[data-hs="gradient"] :is(.top,.bnav){background:linear-gradient(90deg,var(--navy),var(--sky))!important}
 :root[data-hs="glass"] .top{background:color-mix(in srgb,var(--navy) 72%,transparent)!important;backdrop-filter:blur(14px) saturate(1.4)!important;-webkit-backdrop-filter:blur(14px) saturate(1.4)!important}
 :root[data-hs="glass"] .bnav{background:color-mix(in srgb,var(--navy) 80%,transparent)!important;backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important}
 /* text size */
 :root[data-ts="xs"] body{zoom:.88}:root[data-ts="s"] body{zoom:.94}:root[data-ts="l"] body{zoom:1.08}:root[data-ts="xl"] body{zoom:1.16}
-:root[data-hs="gold"] .dnav button[aria-current="page"]{background:var(--navy)!important;color:#fff!important}
+:root[data-hs="gold"] .dnav :is(button,a)[aria-current="page"]{background:var(--navy)!important;color:#fff!important}
 :root[data-hs="gold"] .top .logo{box-shadow:0 0 0 2px var(--navy)}
 </style>
 <!--L5CSS-->
@@ -1478,7 +1478,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .bp-aer .aer-dot{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--gold,#F7C33B);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.45);z-index:2}
 .bp-aer .aer-ring{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px dashed #fff;background:rgba(255,255,255,.12);z-index:2}
 .bp-aer figcaption{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;padding:22px 12px 8px;color:#fff;font-size:12.5px;font-weight:600;background:linear-gradient(to top,rgba(0,0,0,.62),transparent)}
-.bp-aer figcaption small{font-weight:500;font-size:10.5px;opacity:.85}
+.bp-aer figcaption small{font-weight:500;font-size:12px;opacity:.9}
 .l5-links{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
 .l5-links a,.l5-links button{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);font-weight:600;font-size:13.5px;text-decoration:none}
 /* real maps */
@@ -1502,6 +1502,61 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .l5-chip{margin-left:8px;border:1px solid var(--line2);background:var(--surface);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:650;color:var(--ink2)}
 .aer-none,.ri-ph.aer-off{background:var(--head,#EEF2F0)}
 .pc-ph.aer-off{display:none!important}
+/* ---- real pages: tabs inside a page, one panel at a time ---- */
+.ptabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:14px 0 12px;padding:2px}
+.ptabs::-webkit-scrollbar{display:none}
+.ptabs button{flex:none;border:1px solid var(--line2);background:var(--surface);color:var(--ink2);border-radius:999px;padding:9px 16px;font-weight:650;font-size:14px;min-height:42px;white-space:nowrap}
+.ptabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.ptab{display:grid;gap:14px}
+.tsec{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px;min-width:0}
+.tsec>h3{margin:0 0 8px;font-family:var(--disp);font-size:19px;color:var(--navy)}
+.tsec .tablewrap{max-height:min(60vh,520px);overflow:auto}
+.tsec .tablewrap thead th{position:sticky;top:0;background:var(--surface);z-index:1}
+/* home: one picks band with tabs, compact shortlist tiles, what changed */
+.hp-head{align-items:end;flex-wrap:wrap;gap:10px}
+.hp-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.hp-tabs button{border:1px solid var(--line2);background:var(--surface);color:var(--ink2);border-radius:999px;padding:7px 14px;font-weight:650;font-size:13.5px;min-height:38px}
+.hp-tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.hp .pcards{grid-auto-flow:column!important;grid-template-columns:none!important;grid-auto-columns:minmax(240px,1fr)!important;overflow-x:auto!important;scroll-snap-type:x mandatory}
+@media(min-width:1100px){.hp .pcards{grid-auto-columns:calc((100% - 36px)/4)!important}}
+.hp .sec-note{display:block!important;margin:2px 0 8px}
+.mx-svcs.compact{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:10px}
+.mx-svcs.compact .mx-pic{height:74px}
+.mx-svcs.compact .mx-li{display:none}
+.mx-svcs.compact .mx-body{padding:12px 14px 14px;gap:4px}
+.mx-svcs.compact .mx-stat b{font-size:24px}
+.mx-svcs.compact .mx-t{font-size:14.5px}
+.mx-svcs.compact .mx-call .mx-big{font-size:22px}
+@media(max-width:899px){.mx-svcs.compact{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(180px,44%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.mx-svcs.compact>a{scroll-snap-align:start}}
+.hc-row{display:grid;gap:10px}
+@media(min-width:900px){.hc-row{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:stretch}}
+/* how it works page */
+.how-intro{display:grid;gap:18px}
+@media(min-width:900px){.how-intro{grid-template-columns:1.1fr 1fr;align-items:start}}
+.steps-lite h3{margin:0 0 10px;font-family:var(--disp);font-size:19px;color:var(--navy)}
+.steps-lite .mx-step{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.steps-lite .mx-step p{color:var(--muted)}
+.steps-lite .mx-step b{color:var(--navy)}
+/* design options drawer */
+.dopt-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:7px 13px;font-weight:650;font-size:13.5px;min-height:38px;white-space:nowrap}
+.dopt-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+:root[data-hs="light"] .dopt-btn,:root[data-hs="gold"] .dopt-btn{color:var(--navy);border-color:var(--line2);background:#fff}
+@media(max-width:899px){.topin{position:relative}.top .dopt-btn{position:absolute;right:max(12px,env(safe-area-inset-right,0px));top:12px}}
+.dopt-scrim{position:fixed;inset:0;z-index:60;background:rgba(10,20,30,.38)}
+.dopt{position:fixed;top:0;right:0;bottom:0;z-index:61;width:min(440px,100%);overflow-y:auto;background:var(--bg);color:var(--ink);box-shadow:-12px 0 40px rgba(0,0,0,.25);padding:18px 18px calc(24px + env(safe-area-inset-bottom,0px))}
+.dopt-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+.dopt-top h2{margin:0;font-family:var(--disp);font-size:22px;color:var(--navy)}
+.dopt-x{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:var(--surface);display:grid;place-items:center}
+.dopt-x svg{width:18px;height:18px;stroke:var(--ink);stroke-width:2.2;fill:none}
+.dopt .look{display:grid;gap:12px;margin-top:14px}
+.dopt .look-grid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))!important}
+.dopt-save{margin-top:6px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.dopt-save h4{margin:0}
+.dopt-slots{display:grid;gap:6px;margin-top:8px}
+.slot{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.slot:first-child{border-top:0}.slot small{color:var(--muted);font-size:13px}.slot span{display:flex;gap:6px}
+html.dopt-on{overflow:hidden}
+.dnav a,.bnav a{text-decoration:none}
 </style>
 <!--/L5CSS-->
 <script>if(location.protocol==="file:"&&/Android/.test(navigator.userAgent))document.documentElement.classList.add("in-app")</script>
@@ -1519,17 +1574,18 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
 
 <div id="splash" role="status" aria-label="Loading listings"><div class="sp-in"><span class="logo"></span><b>Acreage Finder</b><small>Loading every rural block in Australia…</small><i class="sp-bar"></i></div></div>
 <header class="top"><div class="topin">
-  <div class="bar1"><a class="brand" href="#home" aria-label="Acreage Finder home"><span class="logo" aria-hidden="true"></span>Acreage Finder</a><span class="live"><span class="dot"></span><span id="scanned">loading…</span></span></div>
+  <div class="bar1"><a class="brand" href="index.html" aria-label="Acreage Finder home"><span class="logo" aria-hidden="true"></span>Acreage Finder</a><span class="live"><span class="dot"></span><span id="scanned">loading…</span></span></div>
   <nav class="dnav" id="dnav" aria-label="Sections">
-    <button type="button" data-v="home">Home</button><button type="button" data-v="search">Search</button><button type="button" data-v="saved">Saved</button><button type="button" data-v="insights">Insights</button><button type="button" data-v="more">More</button>
+    <a href="index.html" data-v="home">Home</a><a href="search.html" data-v="search">Search</a><a href="saved.html" data-v="saved">Saved</a><a href="insights.html" data-v="insights">Insights</a><a href="tools.html" data-v="more">Tools</a><a href="how.html" data-v="how">How it works</a>
   </nav>
-  <a class="cta" href="#search" data-preset="star">Top picks</a>
+  <button type="button" class="dopt-btn" data-dopt aria-controls="dopt" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.4 0 2-1 1.6-2.1-.5-1.3.4-2.4 1.8-2.4h1.8A3.3 3.3 0 0 0 20.5 12 8.5 8.5 0 0 0 12 3.5z"/><circle cx="8" cy="11" r="1.1"/><circle cx="10.5" cy="7.6" r="1.1"/><circle cx="14.6" cy="7.8" r="1.1"/></svg><span>Design options</span></button>
+  <a class="cta" href="search.html" data-preset="star">Top picks</a>
 </div></header>
 
 <main id="main">
 <!-- HOME: the short version. Today's best picks, the growth-path blocks, what you're watching, what changed. -->
 <section class="view" id="v-home" aria-labelledby="hTitle">
-  <div class="mx-util bleed"><div class="mx-w"><span><i class="mx-dot"></i>Updated every morning · <b id="uCount">every rural block in Australia</b></span><span class="mx-ul"><a class="app-only-web" href="https://zeus4127.github.io/acreage-finder/AcreageFinder.apk" rel="noopener">Get the Android app</a><a href="#insights">Market pulse</a><a href="#saved">My rules</a><a href="#more">Check a listing</a></span></div></div>
+  <div class="mx-util bleed"><div class="mx-w"><span><i class="mx-dot"></i>Updated every morning · <b id="uCount">every rural block in Australia</b></span><span class="mx-ul"><a class="app-only-web" href="https://zeus4127.github.io/acreage-finder/AcreageFinder.apk" rel="noopener">Get the Android app</a><a href="insights.html">Market pulse</a><a href="saved.html">My rules</a><a href="tools.html">Check a listing</a></span></div></div>
   <div class="hero2 bleed mx-hero">
     <img class="hero-art hero-photo" src="media/hero.jpg" alt="Rolling green grazing country with a tall gum tree under a big sky" fetchpriority="high">
     <div class="mx-grid" aria-hidden="true"></div>
@@ -1537,7 +1593,7 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
       <span class="mx-live"><i class="mx-dot"></i>Scanned today<span class="mx-st"> · QLD · NSW · VIC · SA · WA · TAS · NT</span></span>
       <h2 id="hTitle">Land you'll love. Land that <em>grows</em>.</h2>
       <p class="hsub">Every rural block of 10 acres and up, scored for long-term growth, priced against real sales and checked for what matters: a real town close by, water, and things to do.</p>
-      <div class="mx-ctas"><a class="mx-btn" href="#search" data-preset="star">See top picks</a><a class="mx-btn line" href="#search">Browse every block</a><a class="mx-btn line app-only-web" href="https://zeus4127.github.io/acreage-finder/AcreageFinder.apk" rel="noopener">Get the Android app</a></div>
+      <div class="mx-ctas"><a class="mx-btn" href="search.html" data-preset="star">See top picks</a><a class="mx-btn line" href="search.html">Browse every block</a><a class="mx-btn line app-only-web" href="https://zeus4127.github.io/acreage-finder/AcreageFinder.apk" rel="noopener">Get the Android app</a></div>
       <form class="hsearch" id="hSearch" role="search">
         <label><span>Where</span><input id="hq" placeholder="Town, postcode or council"></label>
         <label><span>Up to</span><select id="hmax"><option value="0">Any price</option><option value="300000">$300k</option><option value="500000">$500k</option><option value="750000">$750k</option><option value="1000000">$1M</option><option value="2000000">$2M</option></select></label>
@@ -1549,64 +1605,25 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
   <div class="mx-src bleed"><div class="mx-w"><small>Built on public data from</small><span>Farmbuy</span><span>Farm Property</span><span>NSW Valuer General</span><span>QLD Valuer General</span><span>Bendigo Bank</span><span>OpenStreetMap</span><span>Bureau of Meteorology</span></div></div>
   <div class="band bleed"><div class="facts" id="facts"></div></div>
 
-  <div class="mx-sec mx-intro">
-    <div><p class="mx-ey">What you're after</p><h2 class="mx-h">A real town close by, water, and <em>things to do</em>.</h2>
-      <p class="mx-lede">Every block is checked against the four things that make land worth owning, and growing in value.</p>
-      <ul class="mx-ticks"><li><b>A real town within 40 minutes</b><span>Supermarket, hospital and a 10,000+ town, by real drive time</span></li><li><b>Things to do</b><span>Wineries, national parks and holiday towns like Stanthorpe</span></li><li><b>Water</b><span>Creek or river frontage, dams, bores and reliable rain</span></li><li><b>Cabin potential</b><span>Zoning, holiday stays nearby and room for a cabin or two</span></li></ul></div>
-    <div class="mx-mosaic"><img src="media/gums.jpg" alt="Gum trees and cattle on lush pasture near Bega" loading="lazy"><img src="media/dam.jpg" alt="Farm with a dam, paddocks and bushland" loading="lazy"><img src="media/cattle.jpg" alt="Cattle in green paddocks at Tenterfield" loading="lazy"></div>
+  <div class="mx-sec hp" id="hPicks">
+    <div class="sec hp-head"><div><p class="mx-ey">Today's top picks</p><h2 class="mx-h sm">The best blocks <em>right now</em>.</h2></div>
+      <div class="hp-tabs" role="tablist" aria-label="Picks"><button type="button" role="tab" id="hpt-stars" data-hp="stars" aria-selected="true">Top picks</button><button type="button" role="tab" id="hpt-path" data-hp="path" aria-selected="false">On a growth path</button><button type="button" role="tab" id="hpt-watch" data-hp="watch" aria-selected="false" hidden>Watching</button></div></div>
+    <div class="hp-p" data-hpp="stars" role="tabpanel"><p class="sec-note">Tick every must-have, score high for growth, and priced under similar blocks. <a href="search.html" data-preset="star">See all Standouts</a></p><div class="pcards" id="hStars"></div></div>
+    <div class="hp-p" data-hpp="path" role="tabpanel" hidden><p class="sec-note">Cheap areas in the tree-change belt, or next to land the state has set aside for future suburbs. <a href="search.html" data-preset="path">See all</a></p><div class="pcards" id="hPath"></div></div>
+    <div class="hp-p" data-hpp="watch" role="tabpanel" hidden><div id="hWatchWrap"><p class="sec-note">Blocks you saved. <a href="saved.html">See all</a></p><div class="rows" id="hWatch"></div></div></div>
   </div>
-
   <div class="mx-sec">
-    <p class="mx-ey">Ways to search</p><h2 class="mx-h">Start with the <em>shortlist</em>.</h2>
-    <div class="mx-svcs">
-      <a class="mx-svc" href="#search" data-preset="star"><span class="mx-pic"><img src="media/cattle.jpg" alt="" loading="lazy"><span class="mx-on">Standouts</span></span><span class="mx-body"><span class="mx-stat"><b data-cnt="star">–</b><small>blocks today</small></span><span class="mx-t">Tick everything, priced well</span><span class="mx-li">Every must-have ticked</span><span class="mx-li">High Growth score</span><span class="mx-li">Asking under similar blocks</span><span class="mx-more">See Standouts →</span></span></a>
-      <a class="mx-svc" href="#search" data-preset="path"><span class="mx-pic"><img src="media/range.jpg" alt="" loading="lazy"><span class="mx-on">Growth path</span></span><span class="mx-body"><span class="mx-stat"><b data-cnt="path">–</b><small>blocks today</small></span><span class="mx-t">Where growth is heading</span><span class="mx-li">Cheap, 35–90 min from a city</span><span class="mx-li">Next to land set aside for suburbs</span><span class="mx-li">Rezonings nearby</span><span class="mx-more">See growth path →</span></span></a>
-      <a class="mx-svc" href="#search" data-preset="ok"><span class="mx-pic"><img src="media/gums.jpg" alt="" loading="lazy"><span class="mx-on">Must-haves</span></span><span class="mx-body"><span class="mx-stat"><b data-cnt="ok">–</b><small>blocks today</small></span><span class="mx-t">Town, water, things to do</span><span class="mx-li">Real town within 40 min</span><span class="mx-li">Water on or near the block</span><span class="mx-li">Parks, wineries, holiday towns</span><span class="mx-more">See must-haves →</span></span></a>
-      <a class="mx-svc" href="#search" data-preset="great"><span class="mx-pic"><img src="media/dam.jpg" alt="" loading="lazy"><span class="mx-on">Great deals</span></span><span class="mx-body"><span class="mx-stat"><b data-cnt="great">–</b><small>blocks today</small></span><span class="mx-t">Asking well under similar blocks</span><span class="mx-li">Priced against real sales</span><span class="mx-li">Opening offer and walk-away price</span><span class="mx-li">Price cuts tracked daily</span><span class="mx-more">See great deals →</span></span></a>
-      <a class="mx-svc mx-call" href="#saved"><span class="mx-body"><span class="mx-ey light">Alerts</span><b class="mx-big">Your rules.</b><span>Set your price, size, distance to town and rain. The app tells you when a new block matches.</span><span class="mx-more">Set my rules →</span></span></a>
+    <p class="mx-ey">Ways to search</p><h2 class="mx-h sm">Start with the <em>shortlist</em>.</h2>
+    <div class="mx-svcs compact">
+      <a class="mx-svc" href="search.html" data-preset="star"><span class="mx-pic"><img src="media/cattle.jpg" alt="" loading="lazy"><span class="mx-on">Standouts</span></span><span class="mx-body"><span class="mx-stat"><b data-cnt="star">–</b><small>blocks today</small></span><span class="mx-t">Tick everything, priced well</span><span class="mx-li">Every must-have ticked</span><span class="mx-li">High Growth score</span><span class="mx-li">Asking under similar blocks</span><span class="mx-more">See Standouts →</span></span></a>
+      <a class="mx-svc" href="search.html" data-preset="path"><span class="mx-pic"><img src="media/range.jpg" alt="" loading="lazy"><span class="mx-on">Growth path</span></span><span class="mx-body"><span class="mx-stat"><b data-cnt="path">–</b><small>blocks today</small></span><span class="mx-t">Where growth is heading</span><span class="mx-li">Cheap, 35–90 min from a city</span><span class="mx-li">Next to land set aside for suburbs</span><span class="mx-li">Rezonings nearby</span><span class="mx-more">See growth path →</span></span></a>
+      <a class="mx-svc" href="search.html" data-preset="ok"><span class="mx-pic"><img src="media/gums.jpg" alt="" loading="lazy"><span class="mx-on">Must-haves</span></span><span class="mx-body"><span class="mx-stat"><b data-cnt="ok">–</b><small>blocks today</small></span><span class="mx-t">Town, water, things to do</span><span class="mx-li">Real town within 40 min</span><span class="mx-li">Water on or near the block</span><span class="mx-li">Parks, wineries, holiday towns</span><span class="mx-more">See must-haves →</span></span></a>
+      <a class="mx-svc" href="search.html" data-preset="great"><span class="mx-pic"><img src="media/dam.jpg" alt="" loading="lazy"><span class="mx-on">Great deals</span></span><span class="mx-body"><span class="mx-stat"><b data-cnt="great">–</b><small>blocks today</small></span><span class="mx-t">Asking well under similar blocks</span><span class="mx-li">Priced against real sales</span><span class="mx-li">Opening offer and walk-away price</span><span class="mx-li">Price cuts tracked daily</span><span class="mx-more">See great deals →</span></span></a>
+      <a class="mx-svc mx-call" href="saved.html"><span class="mx-body"><span class="mx-ey light">Alerts</span><b class="mx-big">Your rules.</b><span>Set your price, size, distance to town and rain. The app tells you when a new block matches.</span><span class="mx-more">Set my rules →</span></span></a>
     </div>
   </div>
 
-  <div class="mx-sec">
-    <div class="sec"><div><p class="mx-ey">Today's top picks</p><h2 class="mx-h sm">The best blocks <em>right now</em>.</h2></div><a href="#search" data-preset="star">See all</a></div>
-    <p class="sec-note">Tick every must-have, score high for growth, and priced under similar blocks.</p>
-    <div class="pcards" id="hStars"></div>
-    <div class="sec"><h3>On a growth path</h3><a href="#search" data-preset="path">See all</a></div>
-    <p class="sec-note">Cheap areas in the tree-change belt, or next to land the state has set aside for future suburbs.</p>
-    <div class="pcards" id="hPath"></div>
-    <div id="hWatchWrap" hidden><div class="sec"><h3>☆ Watching</h3><a href="#saved">See all</a></div><div class="rows" id="hWatch"></div></div>
-    <div class="sec"><h3>What changed</h3></div>
-    <div class="tiles" id="hTiles"></div>
-    <a class="pulse-mini" id="hPulse" href="#insights" hidden></a>
-  </div>
-
-  <div class="mx-sec" id="hL2"><p class="mx-ey">02 · Look closer</p><h2 class="mx-h">The market <em>in charts</em>.</h2><p class="mx-lede">Where the blocks are, what they cost and how they score. Tap any bar for the detail.</p>
-    <div class="chg" id="hCharts"></div><p class="swipe-hint">Swipe for more charts →</p></div>
-
-  <div class="mx-dark bleed"><div class="mx-w">
-    <p class="mx-ey light">How it works</p><h2 class="mx-h light">From listing to score, <em>every morning</em>.</h2>
-    <div class="mx-steps">
-      <div class="mx-step"><img src="media/range.jpg" alt="" loading="lazy"><div><b>Every block, every day</b><p>Every rural block of 10 acres and up on Farmbuy and Farm Property, with price cuts and sales tracked.</p></div></div>
-      <div class="mx-step"><img src="media/gums.jpg" alt="" loading="lazy"><div><b>Checked where it sits</b><p>Real drive times to towns and hospitals, water, rain, slope, flood, fire and zoning for each block.</p></div></div>
-      <div class="mx-step"><img src="media/cattle.jpg" alt="" loading="lazy"><div><b>Scored for growth</b><p>Tested on 25 years of sales: cheap areas near a city or holiday town that hadn't boomed yet grew most.</p></div></div>
-      <div class="mx-step"><img src="media/dam2.jpg" alt="" loading="lazy"><div><b>Priced against sales</b><p>A likely sale price from the most similar blocks, plus an opening offer and a walk-away price.</p></div></div>
-    </div></div></div>
-
-  <div class="mx-sec"><p class="mx-ey">03 · The detail</p><h2 class="mx-h">Checked before it <em>reaches you</em>.</h2>
-    <div class="trust">
-      <div><p class="trust-p">Every scan has to pass its data and page checks before this site updates. If anything looks wrong, the last good version stays up. Below: the daily process, how accurate the prices are, what the Growth score rewards and where the data comes from.</p></div>
-      <div class="dpanel" aria-label="Last data check"><b class="dp-h">Last data check</b><span class="dp-when" id="dpWhen"></span><ul class="dp-list" id="dpList"></ul></div>
-    </div>
-    <div class="chg" id="hMethod"></div><p class="swipe-hint">Swipe for more →</p></div>
-
-  <div class="mx-sec mx-faq"><p class="mx-ey">Questions</p><h2 class="mx-h">Plain answers.</h2>
-    <details class="qa"><summary>What is the Growth score?</summary><div class="ans">A score out of 100 for how likely a block's area is to grow in value. It rewards cheap areas that haven't boomed yet, being near a city or holiday town, water, and a growing population. It was tested on 25 years of real sales in every state. 60 or more is rare and strong.</div></details>
-    <details class="qa"><summary>How accurate is the likely sale price?</summary><div class="ans">On recent sales it hadn't seen, it came within 20% about 4 times in 10 and within 35% about 6 times in 10. Rural land is hard to price, so use it as a guide for your opening offer and check the agent's recent sales nearby.</div></details>
-    <details class="qa"><summary>Where does the data come from?</summary><div class="ans">Listings from Farmbuy and Farm Property, sales from the NSW Valuer General and recent sold listings, growth history from Bendigo Bank and the QLD Valuer General, and maps from the states, OpenStreetMap and the Bureau of Meteorology. All free and public.</div></details>
-    <details class="qa"><summary>Can I put a cabin on a block?</summary><div class="ans">Each block page shows its zone and what the state's rules usually allow, plus holiday stays nearby. Always ring the council before you buy: rules differ between councils.</div></details>
-    <details class="qa"><summary>How often is it updated?</summary><div class="ans">Every morning. New listings, price cuts and sales show up the day they appear.</div></details>
-    <details class="qa"><summary>Is this financial advice?</summary><div class="ans">No. It's a research tool to find blocks worth a closer look. Get a valuation, a title search and council advice before you buy.</div></details>
-  </div>
+  <div class="mx-sec hc"><div class="sec"><h3>What changed</h3><a href="insights.html">Market pulse</a></div><div class="hc-row"><div class="tiles" id="hTiles"></div><a class="pulse-mini" id="hPulse" href="insights.html" hidden></a></div></div>
 </section>
 
 <!-- SEARCH: one place to find any block. Quick filters up top, more filters behind a button, compact rows. -->
@@ -1679,93 +1696,50 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
 
 <!-- INSIGHTS: the evidence. Market, growth history, how the scores work. Each topic folds away. -->
 <section class="view" id="v-insights" hidden aria-label="Insights">
-  <div class="pg-band bleed"><div class="mx-w"><div><p class="mx-ey light">Insights</p><h2 class="pg-h">The market, <em>explained</em>.</h2><p class="pg-l">Is it time to buy, where growth has been, and how the scores are worked out.</p></div><div class="pg-read" id="iRead"></div></div></div>
+  <div class="pg-band bleed"><div class="mx-w"><div><p class="mx-ey light">Insights</p><h2 class="pg-h">The market, <em>explained</em>.</h2><p class="pg-l">Is it time to buy, where growth has been, and what is selling.</p></div><div class="pg-read" id="iRead"></div></div></div>
   <div class="chg" id="iGlance"></div>
-  <div class="layer"><span class="ln">02</span><b>Look closer</b><small>Market pulse, growth by area, sales and prices.</small></div>
-  <details class="acc" open><summary>Is it time to buy? <span>Market pulse</span></summary><div class="accin" id="pulseBox">
+  <div class="ptabs" role="tablist" aria-label="Insights"><button type="button" role="tab" data-pt="pulse" aria-selected="true">Market pulse</button><button type="button" role="tab" data-pt="charts" aria-selected="false">Charts</button><button type="button" role="tab" data-pt="growth" aria-selected="false">Growth by area</button><button type="button" role="tab" data-pt="sold" aria-selected="false">Sales</button><button type="button" role="tab" data-pt="prices" aria-selected="false">Prices</button></div>
+  <div class="ptab" data-ptp="pulse" role="tabpanel"><div class="tsec" id="pulseBox"><h3>Is it time to buy?</h3>
     <p id="pVerdict" class="verdict"></p><ul class="plain" id="pNotes"></ul>
     <div id="pChart" class="chart"></div>
     <h4>By state</h4><div class="chips" id="pStates"></div><div id="pState"></div>
     <div id="pPicks"></div>
-    <p class="what">Checked every day from what's for sale (asking prices, price cuts, time on market, supply) plus NSW government sale prices month by month. When several turn down together, buyers have the upper hand.</p></div></details>
-  <details class="acc"><summary>Where the next big jumps could be <span>10x areas</span></summary><div class="accin"><div id="pathWhat"></div><div class="rows" id="pathList"></div></div></details>
-  <details class="acc"><summary>How much has farmland gone up? <span>Since 2004</span></summary><div class="accin">
+    <p class="what">Checked every day from what's for sale (asking prices, price cuts, time on market, supply) plus NSW government sale prices month by month. When several turn down together, buyers have the upper hand.</p></div></div>
+  <div class="ptab" data-ptp="charts" role="tabpanel" hidden><div class="tsec"><h3>The market in charts</h3><p class="what">Where the blocks are, what they cost and how they score. Tap any bar for the detail.</p><div class="chg" id="hCharts"></div></div></div>
+  <div class="ptab" data-ptp="growth" role="tabpanel" hidden><div class="tsec"><h3>How much has farmland gone up?</h3>
     <p class="what">Median sale price of farms over about 30 ha (75 acres), from every farm sale in Australia (Bendigo Bank Agribusiness, Australian Farmland Values 2026 and 2025). Prices are per acre and include houses and sheds.</p>
     <div class="facts" id="gfacts"></div>
     <div class="chips" id="gchips"></div><div id="gchart" class="chart"></div>
-    <div class="tablewrap"><table><thead><tr><th>State</th><th class="r">Median $/acre 2025</th><th class="r">Last year</th><th class="r">5 yrs, per year</th><th class="r">10 yrs, per year</th><th class="r">20 yrs, per year</th><th class="r">$100k in 2005 is now</th></tr></thead><tbody id="gstates"></tbody></table></div></div></details>
-  <details class="acc"><summary>What could a block be worth later? <span>Calculator</span></summary><div class="accin">
-    <p class="what">Three what-ifs, not a forecast. Farmland growth slowed to 2.8% in 2025, the lowest in 12 years, and Rabobank expects about 2% in 2026.</p>
-    <div class="grid2"><label for="fPrice">Price you pay $<input id="fPrice" inputmode="numeric" value="250000"></label><label for="fYears">Years you hold it<select id="fYears"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label><label for="fRegion">Region<select id="fRegion"></select></label></div>
-    <div class="big" id="fOut"></div><p class="what" id="fNote"></p></div></details>
-  <details class="acc"><summary>Regions and councils <span>Growth tables</span></summary><div class="accin">
+    <div class="tablewrap"><table><thead><tr><th>State</th><th class="r">Median $/acre 2025</th><th class="r">Last year</th><th class="r">5 yrs, per year</th><th class="r">10 yrs, per year</th><th class="r">20 yrs, per year</th><th class="r">$100k in 2005 is now</th></tr></thead><tbody id="gstates"></tbody></table></div></div><div class="tsec"><h3>Regions and councils</h3>
     <div class="row"><label for="rState" class="lbl">State<select id="rState"><option value="">All</option></select></label><label for="rSort" class="lbl">Sort<select id="rSort"><option value="cagr20">20-year growth</option><option value="cagr10">10-year growth</option><option value="cagr5">5-year growth</option><option value="yoy">Last year</option><option value="median">Cheapest per acre</option></select></label></div>
     <div class="tablewrap"><table><thead><tr><th>Region</th><th>State</th><th class="r">$/acre 2025</th><th class="r">Last year</th><th class="r">5 yrs</th><th class="r">10 yrs</th><th class="r">20 yrs</th></tr></thead><tbody id="rtable"></tbody></table></div>
     <p class="what">Growth is the average per year (compound). Tap a region to see growth by farm size.</p><div id="bands"></div>
     <h4>Councils</h4><label for="lq" class="lbl">Find a council<input id="lq" type="search" placeholder="e.g. Western Downs"></label>
     <div class="tablewrap"><table><thead><tr><th>Council</th><th>State</th><th class="r">$/acre 2025</th><th class="r">5 yrs</th><th class="r">10 yrs</th><th class="r">20 yrs</th><th class="r">$100k 20 yrs ago is now</th></tr></thead><tbody id="ltable"></tbody></table></div>
-    <p class="what">Councils with few sales jump around year to year. Trust the 10 and 20-year figures more than the 5-year one.</p></div></details>
-  <details class="acc"><summary>How busy is each area? <span>Supply and sales</span></summary><div class="accin">
-    <p class="what"><b>Months of supply</b> is how long it would take to sell everything for sale at today's pace: under 6 is busy (prices tend to rise), over 12 is slow (buyers have the upper hand). <b>Sold vs asking</b> compares recent sale prices per acre with blocks the same size asking now.</p>
-    <div class="row"><label for="aState" class="lbl">State<select id="aState"><option value="">All</option></select></label><label for="aBand" class="lbl">Size<select id="aBand"><option value="">All 10+ acres</option><option value="10-50">10 to 50 acres</option><option value="50-200">50 to 200 acres</option><option value="200+">200+ acres</option></select></label><label for="aSort" class="lbl">Sort<select id="aSort"><option value="supply">Busiest first</option><option value="sold">Most sales</option><option value="forsale">Most for sale</option></select></label></div>
-    <div class="tablewrap"><table><thead><tr><th>Area</th><th>State</th><th class="r">For sale</th><th class="r">Sold, 3 months</th><th class="r">Months of supply</th><th>Market</th><th>Sales each month</th><th class="r">Sold vs asking</th><th class="r">Older sales on record</th><th>Sales each year</th></tr></thead><tbody id="atable"></tbody></table></div></div></details>
-  <details class="acc" id="nswpanel" hidden><summary>NSW sale prices since 2001 <span>By block size</span></summary><div class="accin">
+    <p class="what">Councils with few sales jump around year to year. Trust the 10 and 20-year figures more than the 5-year one.</p></div><div class="tsec"><h3>Where the next big jumps could be</h3><div id="pathWhat"></div><div class="rows" id="pathList"></div></div></div>
+  <div class="ptab" data-ptp="sold" role="tabpanel" hidden><div class="tsec"><h3>Recently sold</h3>
+    <p class="what">From Farmbuy and Farm Property sold listings. The price is the sale price when the agent shares it, otherwise the last asking price.</p>
+    <div class="tablewrap"><table><thead><tr><th>Where</th><th>State</th><th class="r">Acres</th><th class="r">Price</th><th class="r">$/acre</th><th>Kind</th><th>Sold</th></tr></thead><tbody id="tsold"></tbody></table></div></div><div class="tsec" id="nswpanel" hidden><h3>NSW sale prices since 2001</h3>
     <p class="what">From the NSW government's own sales records: the latest sale of every rural property of 10+ acres. Growth is per acre, per year, from 3-year pooled medians. Non-market sales are left out.</p>
     <div class="row"><label for="nBand" class="lbl">Size<select id="nBand"><option value="all">All 10+ acres</option><option value="10-50">10 to 50 acres</option><option value="50-100">50 to 100 acres</option><option value="100-500">100 to 500 acres</option><option value="500+">500+ acres</option></select></label><label for="nKind" class="lbl">Show<select id="nKind"><option value="region">Regions</option><option value="council">Councils</option></select></label></div>
     <div class="facts" id="nfacts"></div>
-    <div class="tablewrap"><table><thead><tr><th>Area</th><th class="r">Sales</th><th class="r">$/acre now</th><th class="r">5 yrs</th><th class="r">10 yrs</th><th class="r">20 yrs</th></tr></thead><tbody id="ntable"></tbody></table></div></div></details>
-  <details class="acc"><summary>Recently sold <span>10+ acres</span></summary><div class="accin">
-    <p class="what">From Farmbuy and Farm Property sold listings. The price is the sale price when the agent shares it, otherwise the last asking price.</p>
-    <div class="tablewrap"><table><thead><tr><th>Where</th><th>State</th><th class="r">Acres</th><th class="r">Price</th><th class="r">$/acre</th><th>Kind</th><th>Sold</th></tr></thead><tbody id="tsold"></tbody></table></div></div></details>
-  <details class="acc"><summary>Price guide by state <span>Asking prices</span></summary><div class="accin">
-    <div class="tablewrap"><table><thead><tr><th>State</th><th class="r">Listings</th><th class="r">Median $/acre</th><th class="r">Median price</th><th class="r">Under $300k</th><th class="r">$/acre bush</th><th class="r">$/acre farm</th><th class="r">$/acre with house</th></tr></thead><tbody id="gtable"></tbody></table></div></div></details>
-  <div class="layer"><span class="ln">03</span><b>How it works</b><small>The research and the tests behind the scores.</small></div>
-  <details class="acc"><summary>Do small blocks grow faster? <span>Research</span></summary><div class="accin">
-    <p class="what">Short answer: not usually. Small blocks cost more per acre than big farms, but over 10 years they have mostly grown at the same speed or slower.</p>
-    <ul class="plain">
-    <li><b>Australia-wide:</b> ABARES put hobby farms at the slowest 10-year growth of any farm type, about 4% a year to 2024, against about 10% for big grazing and cropping farms (a burst of about 10% a year from 2020 to 2023).</li>
-    <li><b>Smallest farm sizes in each region (75 to 250 acres):</b> grew faster than their region's farms in only 13 of 39 regions (Bendigo Bank).</li>
-    <li><b>Where small blocks did best:</b> Adelaide Hills and Fleurieu (+16.6% in 2025), Hunter (+10.1%), and Tasmania, where 37 to 100 acre blocks grew 9.6 to 10.6% a year over 10 years.</li>
-    <li><b>Queensland 2026 valuations:</b> small rural home blocks rose 11 to 86% since the last valuation. Biggest: North Burnett +86%, Western Downs +72%, Lockyer Valley +66%, Noosa +43%.</li>
-    <li><b>NSW:</b> rural land values fell 0.4% in the year to July 2025, put down to weaker demand for lifestyle blocks.</li>
-    <li><b>First half of 2026:</b> Australia +7.6% vs a year before. QLD +11.9%, NSW +2.1%, VIC +7.7%, SA +9.5%, WA +20.9%, TAS −9.5%.</li></ul></div></details>
-  <details class="acc"><summary>How the Growth score works <span>Tested on history</span></summary><div class="accin"><ul class="plain" id="howGrowth">
-      <li><b>Tested on two decades, the Track Edge way:</b> NSW government sales of 10–100 acre blocks, grouped into about 200 areas. The score was checked on 2002–05 → 2011–14 (years it was never tuned on) and on 2012–15 → 2022–25, including a shuffle test that it has to beat by a wide margin. Two things picked the winners in <i>both</i> decades: <b>areas still cheap per acre against the state caught up fastest</b>, and <b>areas that hadn't boomed yet grew faster next decade</b> (fast risers slowed down). Being close to a city, the coast or a holiday area paid off strongly in 2012–25 but not in 2002–14, so it counts for a bit less. It's still one of your must-haves. Wine regions made no difference either decade. <b>Every state:</b> the same check on the Bendigo Bank farmland figures for 256 councils (2005→2015→2025) found cheap councils caught up in all six states, and councils that hadn't boomed grew faster in all six. Queensland's own Valuer-General figures (every council since 2002) confirm the cheap rule strongly, but show early risers <i>kept</i> rising there, so the "hasn't boomed yet" points are left out for Queensland blocks. The top fifth of areas by this score grew about 8.6% a year in the older decade against 3.6% for the bottom fifth (5.2% for all areas), and 12.7% against 8.1% in the newer one. It beat all 2,000 shuffles in both decades. (Non-market sales such as family transfers are left out.)</li>
-      <li><b>Location (about 23 points):</b> city, holiday area, beach, a 10,000+ town, a town with the basics, a hospital. Drive times are real road times where the router has done them, otherwise straight-line × 1.3.</li>
-      <li><b>Things to do (about 8):</b> a national or state park, a wine region, holiday cabins and farm stays nearby.</li>
-      <li><b>Water and land (17):</b> creek or river from the listing or the state water maps (7), dam, bore or tanks (3), rainfall (3), size (2), gentle slope from terrain data (2). Very steep land loses points.</li>
-      <li><b>Catch-up and momentum (34):</b> area still cheap against the state (up to 20), area hasn't boomed yet over 10 years (3, not in Queensland), population growth (4: the state government's forecast to 2041 for Queensland, WA and Tasmania blocks, otherwise the last 10 years), market pace (4).</li>
-      <li><b>Growth path (4, or 6 with two signs):</b> a cheap area 35–90 minutes from a city (the tree-change belt, where NSW areas went up 10 times or more about two and a half times as often), or, in Queensland, inside or within about 3 km of the planned urban area, or near one of the state's chosen future growth areas; in Victoria, within 2 km of the Urban Growth Zone (land set aside for future suburbs); in South Australia, within 3 km of a rural-to-housing rezoning (a Code Amendment); in Western Australia, within 2 km of Urban Deferred land or 3 km of a region scheme change to Urban; in Tasmania, within 2 km of the Future Urban Zone. See "Where the next big jumps could be" at the top of this tab.</li>
-      <li><b>Upside and price (10):</b> subdivision (3) and price against similar blocks (7). <b>Deal-breakers take points off:</b> flood, protected vegetation, covenant, no right to build, leasehold, doubtful access, a suspiciously low price. The total is scaled to be out of 100.</li>
-      <li><b>Must-haves:</b> a 10,000+ town within 45 minutes (or a holiday town within 30 with a basic town within 20), water, a park, wine region, beach or holiday town close by, and no deal-breaker. <b>★ Standout</b> = all of those, a score of 57+, and priced under similar blocks.</li>
-</ul></div></details>
-  <details class="acc"><summary>How the likely sale price works <span>Tested on sales</span></summary><div class="accin"><ul class="plain" id="howPrice">
-<li id="btNote" hidden></li>
-      <li>Each block is compared with up to 12 of the most similar blocks for sale: within 50 km first (then 120 km, then 250 km, then the state; blocks without a map point use the postcode district instead), including recent sales, similar size, and the same kind of land: bare bush, working farm, bare lifestyle block, or a block with a house.</li>
-      <li>Each comparison block's price is scaled to this block's size (bigger blocks cost more in total but less per acre), and the middle value is the likely sale price. Stations over 20,000 acres are left out, because they trade as a different market.</li>
-      <li>Then the block's own details: creek or river frontage adds 5%, power 4%. A covenant takes off 25%, no right to build 30%, leasehold 20%, doubtful access 15%, flood-prone 7%.</li>
-      <li><b>Verdict:</b> judged against the usual range of the similar blocks (their middle half). Inside the range is a fair price. Just under the low end is a good deal, and 15%+ under is a great deal. Less than half the low end is flagged "unusually cheap: find out why", because land that cheap nearly always has a catch. Up to 20% over the high end is a bit high, and more than that is overpriced.</li>
-      <li><b>Likely sale price:</b> asking prices are scaled down by 18% before they are used, because tested against real sales, blocks sell for about that much under asking. Real sales are used as they are.</li>
-      <li><b>Opening offer</b> = 93% of the lower of asking and likely sale price. <b>Walk away</b> above likely sale price plus 8%.</li>
-      <li><b>How accurate is it?</b> Tested on 3,073 real sales (each priced as if it were for sale, without itself): half sold within 33% of the likely sale price, and 33% within 20%. Land varies a lot, so treat it as a guide. A building and pest report, a title search and a look in person come first.</li>
-</ul></div></details>
-  <details class="acc"><summary>Costs and ways to earn <span>Where the numbers come from</span></summary><div class="accin"><ul class="plain" id="howCosts">
-      <li><b>Stamp duty</b> is worked out with each state's 2026 general rates (WA uses its home rates when there's a house). First-home, young-farmer and primary-production concessions can cut it a lot, and foreign buyers pay 7–9% more. Check your state's revenue office before you sign.</li>
-      <li><b>Other buying costs:</b> conveyancing $1,000–$3,500, building and pest $400–$900, a boundary survey $1,500–$5,000 on bigger blocks.</li>
-      <li><b>Council rates</b> on rural land are usually 0.1–0.5% of the value a year, at least about $1,200.</li>
-      <li><b>Making a bare block livable:</b> off-grid solar and battery $35k–$55k (a grid connection can cost $40k–$150k a km), water tanks $12k–$25k, septic $5k–$20k, a shed $20k–$60k, approvals $5k–$20k, and a cabin or tiny home $60k–$180k.</li>
-      <li><b>Selling later:</b> agents charge about 2–3.5% plus $2,500–$15,000 for marketing.</li>
-      <li><b>Short stays</b> use real Airbnb listings near each block (Inside Airbnb, September 2026: Mid North Coast, Northern Rivers, Sydney, Brisbane, Sunshine Coast, Barossa, Tasmania, Barwon South West, Melbourne, Mornington Peninsula and Western Australia). Nights booked and earnings are Inside Airbnb's estimates for the last 12 months, before cleaning, fees and tax.</li>
-      <li><b>Long-term rent</b> is the median weekly rent of houses in the same postcode from new leases (NSW Fair Trading, October 2026; SA, March quarter 2026). Victoria and Queensland weren't reachable.</li>
-      <li><b>Agistment</b> is $5–$12 a head of cattle a week. The number of cattle is a rough guess from rainfall, so get a local agent's view. <b>Leasing paddocks</b> brings 2–5% of the land's value a year, <b>hay</b> $300–$800 a hectare in a good year, and <b>camping</b> hosts average about $10k a year. <b>Solar farm leases</b> pay $750–$1,500 a hectare a year, but only near a substation with spare capacity.</li>
-      <li>All income figures are before costs, tax and council approval. Short-stay cabins and camping usually need council approval first.</li>
-</ul></div></details>
+    <div class="tablewrap"><table><thead><tr><th>Area</th><th class="r">Sales</th><th class="r">$/acre now</th><th class="r">5 yrs</th><th class="r">10 yrs</th><th class="r">20 yrs</th></tr></thead><tbody id="ntable"></tbody></table></div></div><div class="tsec"><h3>How busy is each area?</h3>
+    <p class="what"><b>Months of supply</b> is how long it would take to sell everything for sale at today's pace: under 6 is busy (prices tend to rise), over 12 is slow (buyers have the upper hand). <b>Sold vs asking</b> compares recent sale prices per acre with blocks the same size asking now.</p>
+    <div class="row"><label for="aState" class="lbl">State<select id="aState"><option value="">All</option></select></label><label for="aBand" class="lbl">Size<select id="aBand"><option value="">All 10+ acres</option><option value="10-50">10 to 50 acres</option><option value="50-200">50 to 200 acres</option><option value="200+">200+ acres</option></select></label><label for="aSort" class="lbl">Sort<select id="aSort"><option value="supply">Busiest first</option><option value="sold">Most sales</option><option value="forsale">Most for sale</option></select></label></div>
+    <div class="tablewrap"><table><thead><tr><th>Area</th><th>State</th><th class="r">For sale</th><th class="r">Sold, 3 months</th><th class="r">Months of supply</th><th>Market</th><th>Sales each month</th><th class="r">Sold vs asking</th><th class="r">Older sales on record</th><th>Sales each year</th></tr></thead><tbody id="atable"></tbody></table></div></div></div>
+  <div class="ptab" data-ptp="prices" role="tabpanel" hidden><div class="tsec"><h3>Price guide by state</h3>
+    <div class="tablewrap"><table><thead><tr><th>State</th><th class="r">Listings</th><th class="r">Median $/acre</th><th class="r">Median price</th><th class="r">Under $300k</th><th class="r">$/acre bush</th><th class="r">$/acre farm</th><th class="r">$/acre with house</th></tr></thead><tbody id="gtable"></tbody></table></div></div><div class="tsec"><h3>What could a block be worth later?</h3>
+    <p class="what">Three what-ifs, not a forecast. Farmland growth slowed to 2.8% in 2025, the lowest in 12 years, and Rabobank expects about 2% in 2026.</p>
+    <div class="grid2"><label for="fPrice">Price you pay $<input id="fPrice" inputmode="numeric" value="250000"></label><label for="fYears">Years you hold it<select id="fYears"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label><label for="fRegion">Region<select id="fRegion"></select></label></div>
+    <div class="big" id="fOut"></div><p class="what" id="fNote"></p></div></div>
 </section>
 
 <!-- MORE: tools and guides. -->
-<section class="view" id="v-more" hidden aria-label="More">
+<section class="view" id="v-more" hidden aria-label="Tools">
   <div class="pg-band bleed"><div class="mx-w"><div><p class="mx-ey light">Tools</p><h2 class="pg-h">Check, compare, <em>buy well</em>.</h2><p class="pg-l">Price any listing from any site, and what to ask and check before you buy.</p></div><div class="pg-read" id="mRead"></div></div></div>
-  <div class="panel" id="checkBox"><h3>Check any listing</h3>
+
+  <div class="ptabs" role="tablist" aria-label="Tools"><button type="button" role="tab" data-pt="check" aria-selected="true">Check a listing</button><button type="button" role="tab" data-pt="buy" aria-selected="false">Before you buy</button><button type="button" role="tab" data-pt="app" aria-selected="false" class="app-only-web">Android app</button></div>
+  <div class="ptab" data-ptp="check" role="tabpanel">  <div class="panel" id="checkBox"><h3>Check any listing</h3>
     <p class="what">Found a block on Domain, realestate.com.au, Gumtree or Facebook? Paste the ad's words here. I'll read the size, price and town, then price it against everything in this scan.</p>
     <textarea id="paste" placeholder="e.g. 160 acres bush block, Inglewood QLD 4387. Two dams, shed, power to boundary. $265,000"></textarea>
     <div class="row"><button class="btn" id="readBtn" type="button">Read listing</button><button class="btn ghost" id="sampleBtn" type="button">Try an example</button></div>
@@ -1778,15 +1752,8 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
     <div class="checks" id="cFeat"></div>
     <button class="btn" id="checkBtn" type="button">Check it</button>
     <div class="result" id="cResult" hidden></div></div>
-  <div class="panel getapp app-only-web" id="appBox"><div><h3>Get the Android app</h3><p class="what">The same finder on your phone, with alerts for new blocks that match your rules. It updates itself with new listings every day.</p>
-    <ol class="plain"><li>Tap <b>Download the app</b> on your Android phone.</li><li>Open the downloaded file. If your phone asks, allow installs from your browser.</li><li>Open Acreage Finder. To update later, download it again and install over the top.</li></ol></div>
-    <a class="mx-btn" href="https://zeus4127.github.io/acreage-finder/AcreageFinder.apk" rel="noopener">Download the app</a><p class="what" style="font-size:12.5px">Android only, free. iPhone: use this website, or add it to your home screen from Safari's Share menu.</p></div>
-  <div class="panel look" id="lookBox"><h3>Look and feel</h3><p class="what">Pick the colours and style you like. It changes straight away and is remembered on this device.</p>
-    <div><h4>Colour theme <span class="muted" id="lookThN"></span></h4><div class="look-grid" id="lookTh"></div></div>
-    <div id="lookRows"></div>
-    <div><button type="button" class="btn ghost" id="lookReset">Back to the standard look</button></div></div></div>
-  <div class="layer"><span class="ln">02</span><b>Before you buy</b><small>What to ask, what to check, where else to look.</small></div>
-  <details class="acc"><summary>Before you buy <span>Checklist</span></summary><div class="accin">
+</div>
+  <div class="ptab" data-ptp="buy" role="tabpanel" hidden><div class="tsec"><h3>Before you buy</h3>
     <div class="tip">Never pay a deposit to hold land you haven't walked. Get a solicitor or conveyancer to do the title search before you sign.</div>
     <h4>Ask the agent</h4><ul class="plain">
     <li>Is it still available? Has the price come down?</li>
@@ -1805,10 +1772,88 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
     <h4>Where else to look</h4><ul class="plain">
     <li>Domain and realestate.com.au rural sections block automatic scanning. Use "Check any listing" above for anything you find there.</li>
     <li>Council sales of land for unpaid rates (Walgett and Central Darling in NSW run these).</li>
-    <li>Trust for Nature (VIC) and the NSW Biodiversity Conservation Trust sell covenanted bush below market.</li></ul></div></details>
-  <div class="layer"><span class="ln">03</span><b>How it works</b><small>Where the data comes from and its limits.</small></div>
-  <div class="chg" id="mSources"></div>
-  <details class="acc"><summary>About this app <span>Data and limits</span></summary><div class="accin"><p class="what" id="foot"></p><p class="what"><b>Photos</b> (Wikimedia Commons, free licences): grazing country with a gum tree by Carl Davies, CSIRO; cattle below a mountain range, farm with a dam, and a farm dam by Nick Pitsas, CSIRO; cattle near Bega by Gregory Heath, CSIRO (all CC BY 3.0); cattle at Tenterfield by Sheba_Also (CC BY-SA 2.0).</p></div></details>
+    <li>Trust for Nature (VIC) and the NSW Biodiversity Conservation Trust sell covenanted bush below market.</li></ul></div></div>
+  <div class="ptab app-only-web" data-ptp="app" role="tabpanel" hidden>  <div class="panel getapp app-only-web" id="appBox"><div><h3>Get the Android app</h3><p class="what">The same finder on your phone, with alerts for new blocks that match your rules. It updates itself with new listings every day.</p>
+    <ol class="plain"><li>Tap <b>Download the app</b> on your Android phone.</li><li>Open the downloaded file. If your phone asks, allow installs from your browser.</li><li>Open Acreage Finder. To update later, download it again and install over the top.</li></ol></div>
+    <a class="mx-btn" href="https://zeus4127.github.io/acreage-finder/AcreageFinder.apk" rel="noopener">Download the app</a><p class="what" style="font-size:12.5px">Android only, free. iPhone: use this website, or add it to your home screen from Safari's Share menu.</p></div>
+</div>
+</section>
+
+<!-- HOW IT WORKS: what is checked, how the scores are made and tested, where the data comes from. -->
+<section class="view" id="v-how" hidden aria-label="How it works">
+  <div class="pg-band bleed"><div class="mx-w"><div><p class="mx-ey light">How it works</p><h2 class="pg-h">From listing to score, <em>every morning</em>.</h2><p class="pg-l">What every block is checked for, how the scores are worked out and tested, and where the data comes from.</p></div><div class="pg-read" id="hwRead"></div></div></div>
+  <div class="ptabs" role="tablist" aria-label="How it works"><button type="button" role="tab" data-pt="check" aria-selected="true">What we check</button><button type="button" role="tab" data-pt="steps" aria-selected="false">Every morning</button><button type="button" role="tab" data-pt="growth" aria-selected="false">Growth score</button><button type="button" role="tab" data-pt="price" aria-selected="false">Likely sale price</button><button type="button" role="tab" data-pt="data" aria-selected="false">Data sources</button><button type="button" role="tab" data-pt="faq" aria-selected="false">Questions</button></div>
+  <div class="ptab" data-ptp="check" role="tabpanel">  <div class="mx-intro how-intro">
+    <div><p class="mx-ey">What you're after</p><h2 class="mx-h">A real town close by, water, and <em>things to do</em>.</h2>
+      <p class="mx-lede">Every block is checked against the four things that make land worth owning, and growing in value.</p>
+      <ul class="mx-ticks"><li><b>A real town within 40 minutes</b><span>Supermarket, hospital and a 10,000+ town, by real drive time</span></li><li><b>Things to do</b><span>Wineries, national parks and holiday towns like Stanthorpe</span></li><li><b>Water</b><span>Creek or river frontage, dams, bores and reliable rain</span></li><li><b>Cabin potential</b><span>Zoning, holiday stays nearby and room for a cabin or two</span></li></ul></div>
+    <div class="mx-mosaic"><img src="media/gums.jpg" alt="Gum trees and cattle on lush pasture near Bega" loading="lazy"><img src="media/dam.jpg" alt="Farm with a dam, paddocks and bushland" loading="lazy"><img src="media/cattle.jpg" alt="Cattle in green paddocks at Tenterfield" loading="lazy"></div>
+  </div>
+
+</div>
+  <div class="ptab" data-ptp="steps" role="tabpanel" hidden>  <div class="steps-lite">
+    <h3>Four steps, every morning</h3>
+    <div class="mx-steps">
+      <div class="mx-step"><img src="media/range.jpg" alt="" loading="lazy"><div><b>Every block, every day</b><p>Every rural block of 10 acres and up on Farmbuy and Farm Property, with price cuts and sales tracked.</p></div></div>
+      <div class="mx-step"><img src="media/gums.jpg" alt="" loading="lazy"><div><b>Checked where it sits</b><p>Real drive times to towns and hospitals, water, rain, slope, flood, fire and zoning for each block.</p></div></div>
+      <div class="mx-step"><img src="media/cattle.jpg" alt="" loading="lazy"><div><b>Scored for growth</b><p>Tested on 25 years of sales: cheap areas near a city or holiday town that hadn't boomed yet grew most.</p></div></div>
+      <div class="mx-step"><img src="media/dam2.jpg" alt="" loading="lazy"><div><b>Priced against sales</b><p>A likely sale price from the most similar blocks, plus an opening offer and a walk-away price.</p></div></div>
+    </div></div>  <div class="mx-sec"><h3>Checked before it reaches you</h3>
+    <div class="trust">
+      <div><p class="trust-p">Every scan has to pass its data and page checks before this site updates. If anything looks wrong, the last good version stays up.</p></div>
+      <div class="dpanel" aria-label="Last data check"><b class="dp-h">Last data check</b><span class="dp-when" id="dpWhen"></span><ul class="dp-list" id="dpList"></ul></div>
+    </div>
+    </div>
+
+</div>
+  <div class="ptab" data-ptp="growth" role="tabpanel" hidden><div class="chg" id="hMethod"></div><div class="tsec"><h3>How the Growth score works</h3><ul class="plain" id="howGrowth">
+      <li><b>Tested on two decades, the Track Edge way:</b> NSW government sales of 10–100 acre blocks, grouped into about 200 areas. The score was checked on 2002–05 → 2011–14 (years it was never tuned on) and on 2012–15 → 2022–25, including a shuffle test that it has to beat by a wide margin. Two things picked the winners in <i>both</i> decades: <b>areas still cheap per acre against the state caught up fastest</b>, and <b>areas that hadn't boomed yet grew faster next decade</b> (fast risers slowed down). Being close to a city, the coast or a holiday area paid off strongly in 2012–25 but not in 2002–14, so it counts for a bit less. It's still one of your must-haves. Wine regions made no difference either decade. <b>Every state:</b> the same check on the Bendigo Bank farmland figures for 256 councils (2005→2015→2025) found cheap councils caught up in all six states, and councils that hadn't boomed grew faster in all six. Queensland's own Valuer-General figures (every council since 2002) confirm the cheap rule strongly, but show early risers <i>kept</i> rising there, so the "hasn't boomed yet" points are left out for Queensland blocks. The top fifth of areas by this score grew about 8.6% a year in the older decade against 3.6% for the bottom fifth (5.2% for all areas), and 12.7% against 8.1% in the newer one. It beat all 2,000 shuffles in both decades. (Non-market sales such as family transfers are left out.)</li>
+      <li><b>Location (about 23 points):</b> city, holiday area, beach, a 10,000+ town, a town with the basics, a hospital. Drive times are real road times where the router has done them, otherwise straight-line × 1.3.</li>
+      <li><b>Things to do (about 8):</b> a national or state park, a wine region, holiday cabins and farm stays nearby.</li>
+      <li><b>Water and land (17):</b> creek or river from the listing or the state water maps (7), dam, bore or tanks (3), rainfall (3), size (2), gentle slope from terrain data (2). Very steep land loses points.</li>
+      <li><b>Catch-up and momentum (34):</b> area still cheap against the state (up to 20), area hasn't boomed yet over 10 years (3, not in Queensland), population growth (4: the state government's forecast to 2041 for Queensland, WA and Tasmania blocks, otherwise the last 10 years), market pace (4).</li>
+      <li><b>Growth path (4, or 6 with two signs):</b> a cheap area 35–90 minutes from a city (the tree-change belt, where NSW areas went up 10 times or more about two and a half times as often), or, in Queensland, inside or within about 3 km of the planned urban area, or near one of the state's chosen future growth areas; in Victoria, within 2 km of the Urban Growth Zone (land set aside for future suburbs); in South Australia, within 3 km of a rural-to-housing rezoning (a Code Amendment); in Western Australia, within 2 km of Urban Deferred land or 3 km of a region scheme change to Urban; in Tasmania, within 2 km of the Future Urban Zone. See "Where the next big jumps could be" at the top of this tab.</li>
+      <li><b>Upside and price (10):</b> subdivision (3) and price against similar blocks (7). <b>Deal-breakers take points off:</b> flood, protected vegetation, covenant, no right to build, leasehold, doubtful access, a suspiciously low price. The total is scaled to be out of 100.</li>
+      <li><b>Must-haves:</b> a 10,000+ town within 45 minutes (or a holiday town within 30 with a basic town within 20), water, a park, wine region, beach or holiday town close by, and no deal-breaker. <b>★ Standout</b> = all of those, a score of 57+, and priced under similar blocks.</li>
+</ul></div><div class="tsec"><h3>Do small blocks grow faster?</h3>
+    <p class="what">Short answer: not usually. Small blocks cost more per acre than big farms, but over 10 years they have mostly grown at the same speed or slower.</p>
+    <ul class="plain">
+    <li><b>Australia-wide:</b> ABARES put hobby farms at the slowest 10-year growth of any farm type, about 4% a year to 2024, against about 10% for big grazing and cropping farms (a burst of about 10% a year from 2020 to 2023).</li>
+    <li><b>Smallest farm sizes in each region (75 to 250 acres):</b> grew faster than their region's farms in only 13 of 39 regions (Bendigo Bank).</li>
+    <li><b>Where small blocks did best:</b> Adelaide Hills and Fleurieu (+16.6% in 2025), Hunter (+10.1%), and Tasmania, where 37 to 100 acre blocks grew 9.6 to 10.6% a year over 10 years.</li>
+    <li><b>Queensland 2026 valuations:</b> small rural home blocks rose 11 to 86% since the last valuation. Biggest: North Burnett +86%, Western Downs +72%, Lockyer Valley +66%, Noosa +43%.</li>
+    <li><b>NSW:</b> rural land values fell 0.4% in the year to July 2025, put down to weaker demand for lifestyle blocks.</li>
+    <li><b>First half of 2026:</b> Australia +7.6% vs a year before. QLD +11.9%, NSW +2.1%, VIC +7.7%, SA +9.5%, WA +20.9%, TAS −9.5%.</li></ul></div></div>
+  <div class="ptab" data-ptp="price" role="tabpanel" hidden><div class="tsec"><h3>How the likely sale price works</h3><ul class="plain" id="howPrice">
+<li id="btNote" hidden></li>
+      <li>Each block is compared with up to 12 of the most similar blocks for sale: within 50 km first (then 120 km, then 250 km, then the state; blocks without a map point use the postcode district instead), including recent sales, similar size, and the same kind of land: bare bush, working farm, bare lifestyle block, or a block with a house.</li>
+      <li>Each comparison block's price is scaled to this block's size (bigger blocks cost more in total but less per acre), and the middle value is the likely sale price. Stations over 20,000 acres are left out, because they trade as a different market.</li>
+      <li>Then the block's own details: creek or river frontage adds 5%, power 4%. A covenant takes off 25%, no right to build 30%, leasehold 20%, doubtful access 15%, flood-prone 7%.</li>
+      <li><b>Verdict:</b> judged against the usual range of the similar blocks (their middle half). Inside the range is a fair price. Just under the low end is a good deal, and 15%+ under is a great deal. Less than half the low end is flagged "unusually cheap: find out why", because land that cheap nearly always has a catch. Up to 20% over the high end is a bit high, and more than that is overpriced.</li>
+      <li><b>Likely sale price:</b> asking prices are scaled down by 18% before they are used, because tested against real sales, blocks sell for about that much under asking. Real sales are used as they are.</li>
+      <li><b>Opening offer</b> = 93% of the lower of asking and likely sale price. <b>Walk away</b> above likely sale price plus 8%.</li>
+      <li><b>How accurate is it?</b> Tested on 3,073 real sales (each priced as if it were for sale, without itself): half sold within 33% of the likely sale price, and 33% within 20%. Land varies a lot, so treat it as a guide. A building and pest report, a title search and a look in person come first.</li>
+</ul></div><div class="tsec"><h3>Costs and ways to earn</h3><ul class="plain" id="howCosts">
+      <li><b>Stamp duty</b> is worked out with each state's 2026 general rates (WA uses its home rates when there's a house). First-home, young-farmer and primary-production concessions can cut it a lot, and foreign buyers pay 7–9% more. Check your state's revenue office before you sign.</li>
+      <li><b>Other buying costs:</b> conveyancing $1,000–$3,500, building and pest $400–$900, a boundary survey $1,500–$5,000 on bigger blocks.</li>
+      <li><b>Council rates</b> on rural land are usually 0.1–0.5% of the value a year, at least about $1,200.</li>
+      <li><b>Making a bare block livable:</b> off-grid solar and battery $35k–$55k (a grid connection can cost $40k–$150k a km), water tanks $12k–$25k, septic $5k–$20k, a shed $20k–$60k, approvals $5k–$20k, and a cabin or tiny home $60k–$180k.</li>
+      <li><b>Selling later:</b> agents charge about 2–3.5% plus $2,500–$15,000 for marketing.</li>
+      <li><b>Short stays</b> use real Airbnb listings near each block (Inside Airbnb, September 2026: Mid North Coast, Northern Rivers, Sydney, Brisbane, Sunshine Coast, Barossa, Tasmania, Barwon South West, Melbourne, Mornington Peninsula and Western Australia). Nights booked and earnings are Inside Airbnb's estimates for the last 12 months, before cleaning, fees and tax.</li>
+      <li><b>Long-term rent</b> is the median weekly rent of houses in the same postcode from new leases (NSW Fair Trading, October 2026; SA, March quarter 2026). Victoria and Queensland weren't reachable.</li>
+      <li><b>Agistment</b> is $5–$12 a head of cattle a week. The number of cattle is a rough guess from rainfall, so get a local agent's view. <b>Leasing paddocks</b> brings 2–5% of the land's value a year, <b>hay</b> $300–$800 a hectare in a good year, and <b>camping</b> hosts average about $10k a year. <b>Solar farm leases</b> pay $750–$1,500 a hectare a year, but only near a substation with spare capacity.</li>
+      <li>All income figures are before costs, tax and council approval. Short-stay cabins and camping usually need council approval first.</li>
+</ul></div></div>
+  <div class="ptab" data-ptp="data" role="tabpanel" hidden><div class="chg" id="mSources"></div><div class="tsec"><h3>About this app</h3><p class="what" id="foot"></p><p class="what"><b>Photos</b> (Wikimedia Commons, free licences): grazing country with a gum tree by Carl Davies, CSIRO; cattle below a mountain range, farm with a dam, and a farm dam by Nick Pitsas, CSIRO; cattle near Bega by Gregory Heath, CSIRO (all CC BY 3.0); cattle at Tenterfield by Sheba_Also (CC BY-SA 2.0).</p></div></div>
+  <div class="ptab" data-ptp="faq" role="tabpanel" hidden>  <div class="mx-faq">
+    <details class="qa"><summary>What is the Growth score?</summary><div class="ans">A score out of 100 for how likely a block's area is to grow in value. It rewards cheap areas that haven't boomed yet, being near a city or holiday town, water, and a growing population. It was tested on 25 years of real sales in every state. 60 or more is rare and strong.</div></details>
+    <details class="qa"><summary>How accurate is the likely sale price?</summary><div class="ans">On recent sales it hadn't seen, it came within 20% about 4 times in 10 and within 35% about 6 times in 10. Rural land is hard to price, so use it as a guide for your opening offer and check the agent's recent sales nearby.</div></details>
+    <details class="qa"><summary>Where does the data come from?</summary><div class="ans">Listings from Farmbuy and Farm Property, sales from the NSW Valuer General and recent sold listings, growth history from Bendigo Bank and the QLD Valuer General, and maps from the states, OpenStreetMap and the Bureau of Meteorology. All free and public.</div></details>
+    <details class="qa"><summary>Can I put a cabin on a block?</summary><div class="ans">Each block page shows its zone and what the state's rules usually allow, plus holiday stays nearby. Always ring the council before you buy: rules differ between councils.</div></details>
+    <details class="qa"><summary>How often is it updated?</summary><div class="ans">Every morning. New listings, price cuts and sales show up the day they appear.</div></details>
+    <details class="qa"><summary>Is this financial advice?</summary><div class="ans">No. It's a research tool to find blocks worth a closer look. Get a valuation, a title search and council advice before you buy.</div></details>
+  </div>
+</div>
 </section>
 
 <!-- BLOCK: one block, everything about it, in clear sections. -->
@@ -1816,20 +1861,31 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
 <section class="view" id="v-block" hidden aria-label="Block details"><div id="bp"></div></section>
 <footer class="mx-foot bleed"><div class="mx-w mx-fg">
   <div><b class="mx-fb"><span class="logo" aria-hidden="true"></span>Acreage Finder</b><p>Every rural block of 10 acres and up in Australia, scored for growth and priced against real sales. Updated every morning.</p></div>
-  <div><h4>Find</h4><ul><li><a href="#search" data-preset="star">Standouts</a></li><li><a href="#search" data-preset="path">Growth path</a></li><li><a href="#search" data-preset="ok">Must-haves</a></li><li><a href="#search" data-preset="great">Great deals</a></li></ul></div>
-  <div><h4>Learn</h4><ul><li><a href="#insights">Market pulse</a></li><li><a href="#insights">Growth by area</a></li><li><a href="#more">Before you buy</a></li><li><a href="#more">Check any listing</a></li><li><a href="#more">Colours and style</a></li><li class="app-only-web"><a href="https://zeus4127.github.io/acreage-finder/AcreageFinder.apk" rel="noopener">Android app</a></li></ul></div>
-  <div><h4>Your land</h4><ul><li><a href="#saved">Saved blocks</a></li><li><a href="#saved">My rules and alerts</a></li><li><a href="#compare">Compare blocks</a></li></ul></div>
+  <div><h4>Find</h4><ul><li><a href="search.html" data-preset="star">Standouts</a></li><li><a href="search.html" data-preset="path">Growth path</a></li><li><a href="search.html" data-preset="ok">Must-haves</a></li><li><a href="search.html" data-preset="great">Great deals</a></li></ul></div>
+  <div><h4>Learn</h4><ul><li><a href="insights.html">Market pulse</a></li><li><a href="insights.html">Growth by area</a></li><li><a href="tools.html">Before you buy</a></li><li><a href="tools.html">Check any listing</a></li><li><a href="#" data-dopt>Design options</a></li><li><a href="how.html">How it works</a></li><li class="app-only-web"><a href="https://zeus4127.github.io/acreage-finder/AcreageFinder.apk" rel="noopener">Android app</a></li></ul></div>
+  <div><h4>Your land</h4><ul><li><a href="saved.html">Saved blocks</a></li><li><a href="saved.html">My rules and alerts</a></li><li><a href="#compare">Compare blocks</a></li></ul></div>
   <p class="mx-legal">Not financial advice. Prices and scores are estimates from public data: check with the agent, the council and a valuer before you buy. Photos: CSIRO and Wikimedia Commons, free licences.</p>
 </div></footer>
 </main>
 
+
+<div class="dopt-scrim" data-dopt-close hidden></div>
+<aside class="dopt design-options" id="dopt" role="dialog" aria-modal="true" aria-labelledby="doptH" hidden>
+  <div class="dopt-top"><h2 id="doptH">Design options</h2><button type="button" class="dopt-x" data-dopt-close aria-label="Close Design options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <p class="what">Pick the colours and style you like. It changes straight away and is remembered on this device.</p>
+  <div class="dopt-save"><h4>Save this look</h4><p class="what">Keep up to 6 looks and switch between them.</p><div class="dopt-slots" id="doptSlots"></div></div>
+    <div class="look" id="lookBox"><p class="what">Pick the colours and style you like. It changes straight away and is remembered on this device.</p>
+    <div><h4>Colour theme <span class="muted" id="lookThN"></span></h4><div class="look-grid" id="lookTh"></div></div>
+    <div id="lookRows"></div>
+    <div><button type="button" class="btn ghost" id="lookReset">Back to the standard look</button></div></div>
+</aside>
 <a class="cmpbar" id="cmpbar" href="#compare" hidden></a>
 <nav class="bnav" id="bnav" aria-label="Sections">
-  <button type="button" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
-  <button type="button" data-v="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg>Search</button>
-  <button type="button" data-v="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg>Saved</button>
-  <button type="button" data-v="insights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Insights</button>
-  <button type="button" data-v="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</button>
+  <a href="index.html" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="search.html" data-v="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg>Search</a>
+  <a href="saved.html" data-v="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg>Saved</a>
+  <a href="insights.html" data-v="insights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Insights</a>
+  <a href="tools.html" data-v="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Tools</a>
 </nav>
 
 <!--L5JS-->
@@ -2480,8 +2536,8 @@ rulesChanged();
 // ===================== App 2.0 user interface =====================
 // Views: home, search, saved, insights, more, and block-<id> (one block's full page). Lists use compact rows;
 // everything about a block lives on its own page, so lists stay short and fast.
-const VIEWS=["home","search","saved","insights","more","compare"];
-const navBtns=[...document.querySelectorAll("#bnav button,#dnav button")];
+const VIEWS=["home","search","saved","insights","more","compare","how"];
+const navBtns=[...document.querySelectorAll("#bnav [data-v],#dnav [data-v]")];
 const blockKey=x=>"block-"+String(x.id).replace(/[^A-Za-z0-9-]/g,"-");
 const byKey={};L.forEach(x=>byKey[blockKey(x)]=x);
 if(window.L5)L5.use({L,byId,esc,short,acres,gone,blockKey,row,setSview,renderSearch}); // Level 5 maps and pictures use these helpers
@@ -2492,12 +2548,41 @@ function setView(v){
   navBtns.forEach(b=>b.setAttribute("aria-current",b.dataset.v===(isBlock?lastList:v)?"page":"false"));
   if(isBlock){const x=byKey[v];$("bp").innerHTML=x?blockPage(x):'<div class="empty">That block is no longer listed. It has probably sold.</div>';if(window.L5)L5.block(x);
     document.title=x?(x.sub+" "+x.s+" · Acreage Finder"):"Acreage Finder"}
-  else{lastList=v;pref.tab=v;save();document.title="Acreage Finder"}
+  else{lastList=v;pref.tab=v;save();document.title=(TITLES[v]?TITLES[v]+" · ":"")+"Acreage Finder"}
   window.scrollTo(0,0);
 }
-function route(){const h=location.hash.slice(1);if(h.startsWith("block-")||VIEWS.includes(h))setView(h);else setView(pref.tab&&VIEWS.includes(pref.tab)?pref.tab:"home")}
-function go(v){if(location.hash==="#"+v)setView(v);else location.hash=v}
-navBtns.forEach(b=>b.onclick=()=>go(b.dataset.v));
+// Real pages: on the website each screen is its own file (index.html, search.html ...). Links are real links, and
+// a click swaps the screen without reloading. The single-file copy and the phone app use #search style links instead.
+const TITLES={home:"",search:"Search",saved:"Saved",insights:"Insights",more:"Tools",compare:"Compare",how:"How it works"};
+const PAGEFILE={home:"index.html",search:"search.html",saved:"saved.html",insights:"insights.html",more:"tools.html",how:"how.html"};
+const FILEVIEW={};Object.keys(PAGEFILE).forEach(v=>FILEVIEW[PAGEFILE[v]]=v);
+const PAGES=!!window.AF_PAGES&&/^https?:$/.test(location.protocol);
+const pathView=()=>FILEVIEW[decodeURIComponent(location.pathname.split("/").pop()||"index.html")]||"home";
+let routed="";
+function route(){const key=location.pathname+location.hash;if(key===routed)return;routed=key;
+  const h=location.hash.slice(1);if(h.startsWith("block-")||VIEWS.includes(h))setView(h);else if(PAGES)setView(pathView());else setView(pref.tab&&VIEWS.includes(pref.tab)?pref.tab:"home")}
+function go(v){
+  if(PAGES&&PAGEFILE[v]){if(location.hash||pathView()!==v)history.pushState({v},"",PAGEFILE[v]);routed=location.pathname+location.hash;setView(v)}
+  else if(location.hash==="#"+v)setView(v);else location.hash=v}
+if(PAGES)window.addEventListener("popstate",route);
+document.addEventListener("click",e=>{
+  if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  const a=e.target.closest("a[href]");if(!a||a.target||a.hasAttribute("download")||a.closest("[data-preset]"))return;
+  const h=a.getAttribute("href"),v=FILEVIEW[h]||(h.charAt(0)==="#"&&VIEWS.includes(h.slice(1))?h.slice(1):null);
+  if(!v)return;e.preventDefault();go(v)});
+// tabs inside a page: one panel shows at a time, so every page stays short
+function ptab(view,key){const sv=$("v-"+view);if(!sv)return;
+  sv.querySelectorAll(".ptabs [data-pt]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.pt===key)));
+  sv.querySelectorAll(".ptab").forEach(p=>p.hidden=p.dataset.ptp!==key)}
+document.addEventListener("click",e=>{const b=e.target.closest(".ptabs [data-pt]");if(!b)return;ptab(b.closest("section.view").id.slice(2),b.dataset.pt)});
+function hpTab(k){document.querySelectorAll("#hPicks [data-hp]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.hp===k)));document.querySelectorAll("#hPicks [data-hpp]").forEach(p=>p.hidden=p.dataset.hpp!==k)}
+document.addEventListener("click",e=>{const b=e.target.closest("#hPicks [data-hp]");if(b)hpTab(b.dataset.hp)});
+// Design options drawer
+function dopt(open){const d=$("dopt"),sc=document.querySelector(".dopt-scrim");if(!d)return;d.hidden=!open;sc.hidden=!open;
+  document.querySelectorAll("[data-dopt]").forEach(b=>b.setAttribute("aria-expanded",String(open)));
+  document.documentElement.classList.toggle("dopt-on",open);if(open){const x=d.querySelector(".dopt-x");if(x)x.focus()}}
+document.addEventListener("click",e=>{if(e.target.closest("[data-dopt]")){e.preventDefault();dopt(true)}else if(e.target.closest("[data-dopt-close]"))dopt(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("dopt").hidden)dopt(false)});
 window.addEventListener("hashchange",route);
 
 // ---- one compact row per block
@@ -2538,7 +2623,7 @@ function renderHome(){
   $("hStars").innerHTML=cards(STARS.slice(0,8),"No Standouts right now. New listings are checked every day.");
   $("hPath").innerHTML=cards(PATH.slice(0,8),"None right now.");
   const w=Object.keys(WATCH).map(i=>byId[i]).filter(Boolean);
-  $("hWatchWrap").hidden=!w.length;$("hWatch").innerHTML=w.slice(0,3).map(x=>row(x)).join("");
+  $("hpt-watch").hidden=!w.length;if(!w.length&&$("hpt-watch").getAttribute("aria-selected")==="true")hpTab("stars");$("hWatch").innerHTML=w.slice(0,3).map(x=>row(x)).join("");
   const s90=SOLD.filter(c=>c.sold&&(Date.parse(LATEST)-Date.parse(c.sold))<=90*864e5);
   {const ok=(n)=>`<span class="ok">${n}</span>`;$("dpWhen").textContent=(($("scanned")||{}).textContent||"").replace(/^.*?·\s*/,"")||"today";
   $("dpList").innerHTML=[["Blocks scanned",ok(L.length.toLocaleString("en-AU"))],["Asking price shown",ok(Math.round(100*L.filter(x=>x.p).length/Math.max(1,L.length))+"%")],["Likely sale price",ok(Math.round(100*L.filter(x=>x.fair).length/Math.max(1,L.length))+"%")],["Growth scored",ok(Math.round(100*L.filter(x=>x.gs!=null).length/Math.max(1,L.length))+"%")],["Sales to compare",ok(SOLD.length.toLocaleString("en-AU"))],["Page checks",ok("passed")]].map(r=>`<li><span>${r[0]}</span>${r[1]}</li>`).join("")}
@@ -2548,15 +2633,16 @@ function renderHome(){
   if(P){const e=$("hPulse");e.hidden=false;e.innerHTML=`<span><b>Market:</b> ${esc(P.verdict.split(":")[0])}<br><span>${esc((P.verdict.split(":")[1]||"").trim())}</span></span>`}
 }
 document.addEventListener("click",e=>{const t=e.target.closest("[data-tile]");if(!t)return;const k=t.dataset.tile;
-  if(k==="sold"){go("insights");setTimeout(()=>{const d=$("tsold").closest("details");d.open=true;d.scrollIntoView({behavior:"smooth"})},50)}else{setPreset(k);go("search")}});
+  if(k==="sold"){go("insights");ptab("insights","sold");setTimeout(()=>{$("tsold").closest(".tsec").scrollIntoView({behavior:"smooth"})},50)}else{setPreset(k);go("search")}});
 document.addEventListener("click",e=>{const a=e.target.closest("[data-preset]");if(!a)return;e.preventDefault();setPreset(a.dataset.preset);go("search")});
 
 // ---- SEARCH
 const PRESETS=[["all","All"],["star","★ Standouts"],["ok","Must-haves ✓"],["path","Growth path"],["great","Great deals"],["new","New"],["drop","Price cuts"],["mine","My rules"]];
-let preset=pref.preset||"all",alimit=30;
+const PAGE_ROWS=matchMedia("(max-width:759px)").matches?12:15;
+let preset=pref.preset||"all",alimit=PAGE_ROWS;
 $("qchips").innerHTML=PRESETS.map(([k,t])=>`<button type="button" class="chip" data-q="${k}">${t}</button>`).join("");
 $("qchips").onclick=e=>{const b=e.target.closest("[data-q]");if(b){setPreset(b.dataset.q)}};
-function setPreset(k){preset=k;pref.preset=k;save();alimit=30;renderSearch()}
+function setPreset(k){preset=k;pref.preset=k;save();alimit=PAGE_ROWS;renderSearch()}
 STATES.forEach(s=>$("as").insertAdjacentHTML("beforeend",`<option>${s}</option>`));
 const FIDS=["as","amax","amin","av","awater","acity","ags","asort","ahouse","aclean","agone"];
 // extra filters: water on the block, drive time to a city, growth score
@@ -2565,12 +2651,12 @@ const l5f=(x,f)=>{const ft=x.feats||[],g=x.gx||{},cr=ft.includes("creek")||!!g.m
   if(+f.acity&&!(g.city&&g.city[1]<=+f.acity))return false;if(+f.ags&&!(x.gs!=null&&x.gs>=+f.ags))return false;return true};
 const FDEF={as:"",amax:"0",amin:"0",av:"",awater:"",acity:"0",ags:"0",asort:"ratio",ahouse:false,aclean:false,agone:false};
 const sf=pref.sf||{};FIDS.forEach(k=>{const el=$(k),v=k in sf?sf[k]:FDEF[k];if(el.type==="checkbox")el.checked=!!v;else el.value=v;
-  el.addEventListener("change",()=>{alimit=30;renderSearch()})});
-$("aq").addEventListener("input",()=>{alimit=30;renderSearch()});
+  el.addEventListener("change",()=>{alimit=PAGE_ROWS;renderSearch()})});
+$("aq").addEventListener("input",()=>{alimit=PAGE_ROWS;renderSearch()});
 $("fBtn").onclick=()=>{const p=$("fPanel");p.hidden=!p.hidden;$("fBtn").setAttribute("aria-expanded",!p.hidden)};
 $("fDone").onclick=()=>{$("fPanel").hidden=true;$("fBtn").setAttribute("aria-expanded","false")};
-$("fReset").onclick=()=>{FIDS.forEach(k=>{const el=$(k);if(el.type==="checkbox")el.checked=FDEF[k];else el.value=FDEF[k]});alimit=30;renderSearch()};
-$("amore").onclick=()=>{alimit+=30;renderSearch()};
+$("fReset").onclick=()=>{FIDS.forEach(k=>{const el=$(k);if(el.type==="checkbox")el.checked=FDEF[k];else el.value=FDEF[k]});alimit=PAGE_ROWS;renderSearch()};
+$("amore").onclick=()=>{alimit+=PAGE_ROWS;renderSearch()};
 function renderSearch(){
   const f={};FIDS.forEach(k=>{const el=$(k);f[k]=el.type==="checkbox"?el.checked:el.value});pref.sf=f;save();
   const changed=FIDS.filter(k=>k!=="asort"&&String(f[k])!==String(FDEF[k])).length;$("fCount").textContent=changed||"";
@@ -2725,7 +2811,7 @@ function blockPage(x){
   <div class="bp-hero"><div class="bp-head"><div class="pills">${pills}</div><h2>${esc(name)}</h2><div class="bp-loc">${esc(x.sub)} ${x.s} ${esc(x.pc)}${x.lga?" · "+esc(x.lga)+" council":""}${x.type?" · "+esc(x.type.split(",")[0]):""}</div>
    <div class="bp-price"><b>${x.p?short(x.p):"Price on request"}</b><span>${esc((x.pt||"").slice(0,40))}</span></div></div>
   <div class="kf">${kf}</div></div>${window.L5?L5.blockAerial(x):""}${take}${priceRuler(x)}
-  <div class="tabs2" role="tablist">${["Overview","Price","Area","Checklist"].map((t,i)=>`<button type="button" role="tab" data-tab="${i}" aria-selected="${i===0}">${t}</button>`).join("")}</div>
+  <div class="tabs2" role="tablist">${["Overview","Price","Area","Checklist","Workings"].map((t,i)=>`<button type="button" role="tab" data-tab="${i}" aria-selected="${i===0}">${t}</button>`).join("")}</div>
   <div class="tabp" data-p="0">
   ${sec(I("growth")+"Growth outlook",growth+growthRank(x))}
   ${sec(I("compass")+"Future: growth path and planning",fut)}
@@ -2739,15 +2825,15 @@ function blockPage(x){
   </div><div class="tabp" data-p="3" hidden>
   ${sec(I("chat")+"Ask the agent",before)}
   ${sec(I("doc")+"The listing",listing)}
-  </div>
-  <div class="layer"><span class="ln">03</span><b>How we worked this out</b><small>The workings behind this block's numbers.</small></div>
+  </div><div class="tabp" data-p="4" hidden>
   ${blockMethod(x)}
+  </div>
   <div class="actbar"><div class="ab-sum"><small>Asking</small><b>${x.p?short(x.p):"Price on request"}</b>${x.fair?`<div class="ab-kv"><span>Likely sale</span><b>${short(x.fair)}</b></div>`:""}${x.offer?`<div class="ab-kv"><span>Open your offer at</span><b>${short(x.offer)}</b></div><div class="ab-kv"><span>Walk away above</span><b>${short(x.walk)}</b></div>`:""}${x.gs!=null?`<div class="ab-kv"><span>Growth score</span><b>${x.gs}/100</b></div>`:""}</div><a class="go" href="${esc(x.u)}" target="_blank" rel="noopener">Open the listing ↗</a><button type="button" class="watch" data-w="${esc(x.id)}" aria-pressed="${!!WATCH[x.id]}">${WATCH[x.id]?"★ Saved":"☆ Save"}</button><button type="button" class="watch cmpbtn" data-c="${esc(x.id)}" aria-pressed="${CMP.includes(String(x.id))}">${CMP.includes(String(x.id))?"✓ Comparing":"Compare"}</button>${window.L5?L5.shareBtn(x):""}${x.ag?`<p class="ab-ag">Listed by ${esc(x.ag)}</p>`:""}</div>`;
 }
 
 
 $("hSearch").addEventListener("submit",e=>{e.preventDefault();$("aq").value=$("hq").value.trim();$("amax").value=$("hmax").value;setPreset("all");go("search")});
-window.__search=()=>{if(preset==="mine"){alimit=30;renderSearch()}};
+window.__search=()=>{if(preset==="mine"){alimit=PAGE_ROWS;renderSearch()}};
 // market pulse and track record
 (function(){
   const P=D.pulse;if(!P||!P.latest)return;$("pulseBox").hidden=false;
@@ -2814,6 +2900,7 @@ function pageReads(){
   const H=window.HISTORY_DATA,P=D.pulse&&D.pulse.latest;
   if(H)$("iRead").innerHTML=ro([[money(H.national.median/2.471),"farmland per acre"],[H.national.cagr20+"%","a year, 20 years"],[P?esc(P.verdict.split(":")[0]):"–","market now"]]);
   $("mRead").innerHTML=ro([[n(SOLD.length),"sales to compare"],[n(A.length),"blocks to compare"]]);
+  if($("hwRead"))$("hwRead").innerHTML=ro([[n(L.length),"blocks scanned"],[n(SOLD.length),"sales to compare"],["25 yrs","of sales tested"]]);
   savedRead()}
 function savedRead(){const ids=Object.keys(WATCH),r=getRules(),ro=a=>a.map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join("");
   const ch=ids.filter(i=>byId[i]&&byId[i].p&&WATCH[i].p&&byId[i].p!==WATCH[i].p).length;
@@ -2840,7 +2927,7 @@ function homeCharts(){homeCounts();pageReads();
   const c6=fig("Drive to the nearest city","Blocks by drive time to a city of 50,000+",hbars(cb.map(o=>({l:o.l,v:o.v,hl:o.l==="35–90 min"})),v=>v.toLocaleString("en-AU")),
     `In NSW sales since 2001, cheap areas 35–90 minutes from a city went up tenfold about 2.5 times as often as the rest: close enough to drive in, far enough to stay cheap.`);
   $("hCharts").innerHTML=c1+c2+c3+c4+c5+c6;
-  $("hMethod").innerHTML=methodCards()+sourcesCard();
+  $("hMethod").innerHTML=methodCards();
 }
 function methodCards(){
   const B=D.bt,A=L.filter(x=>!gone(x));
@@ -2903,7 +2990,7 @@ function insightsGlance(){
   $("iGlance").innerHTML=fig("At a glance","Australian farmland, Bendigo Bank values to 2025",k,`Land has grown about ${N.cagr20}% a year for 20 years, so it roughly doubles every ${Math.round(72/N.cagr20)} years. ${P?esc((P.verdict.split(":")[1]||"").trim()):""}`)
    +fig("Growth a year by state","Average over the last 10 years",hbars(st.map(r=>({l:r.state,v:r.cagr10,hl:r===st[0]})),v=>v.toFixed(1)+"%"),`${st[0].name} grew fastest over 10 years. Past growth is a guide, not a promise: the cheap areas that hadn't boomed yet grew most.`);
 }
-function moreSources(){$("mSources").innerHTML=sourcesCard()+methodCards()}
+function moreSources(){$("mSources").innerHTML=sourcesCard()}
 
 
 // ---- look and feel: 27 colour themes and 5 style choices, each with 5 options
@@ -2921,6 +3008,14 @@ function moreSources(){$("mSources").innerHTML=sourcesCard()+methodCards()}
     $("lookRows").innerHTML=ROWS.map(([f,n,o])=>`<div class="look-r"><h4>${n}</h4><div class="look-row">${o.map(([v,l])=>`<button type="button" class="look-b" data-look="${f}" data-v="${v}" aria-pressed="${(k[f]||"")===v}">${l}</button>`).join("")}</div></div>`).join("")};
   $("lookBox").addEventListener("click",e=>{const b=e.target.closest("[data-look]");if(!b)return;const f=b.dataset.look,v=b.dataset.v;if(v&&!(f==="th"&&v==="land"))k[f]=v;else delete k[f];save()});
   $("lookReset").onclick=()=>{k={};save()};
+  // Save this look: 6 slots on this device
+  const SLOTS=()=>{try{const a=JSON.parse(localStorage.getItem("af-looks")||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}};
+  const setSlots=a=>{try{localStorage.setItem("af-looks",JSON.stringify(a))}catch(e){}};
+  const lookName=o=>{const t=AF_THEMES.find(t=>t[0]===(o.th||"land")),n=Object.keys(o).filter(f=>f!=="th").length;return (t?t[1]:"Land")+(n?` + ${n} change${n>1?"s":""}`:"")};
+  const drawSlots=()=>{const a=SLOTS();$("doptSlots").innerHTML=[0,1,2,3,4,5].map(i=>{const o=a[i];return o?`<div class="slot"><b>Look ${i+1}</b><small>${esc(lookName(o))}</small><span><button type="button" class="look-b" data-slot-use="${i}">Use</button><button type="button" class="look-b" data-slot-save="${i}">Replace</button></span></div>`:`<div class="slot empty"><b>Look ${i+1}</b><small>Empty</small><span><button type="button" class="look-b" data-slot-save="${i}">Save this look here</button></span></div>`}).join("")};
+  $("doptSlots").addEventListener("click",e=>{const u=e.target.closest("[data-slot-use]"),sv=e.target.closest("[data-slot-save]"),a=SLOTS();
+    if(u){k=Object.assign({},a[+u.dataset.slotUse]||{});save()}else if(sv){a[+sv.dataset.slotSave]=Object.assign({},k);setSlots(a);drawSlots()}});
+  drawSlots();
   draw()})();
 labelTables();renderHome();renderSearch();renderSaved();route();try{homeCharts();insightsGlance();moreSources()}catch(e){console.error(e)}{const sp=document.getElementById("splash");if(sp){sp.classList.add("done");setTimeout(()=>sp.remove(),450)}}if(location.hash==="#compare")renderCompare();drawCmpBar();
 })();
