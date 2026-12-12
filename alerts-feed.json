@@ -1,6 +1,60 @@
 {
 "alerts": [
 {
+"id": "414148",
+"when": "2026-12-12T18:20+00:00",
+"title": "New block for your rules: Buchan VIC",
+"text": "94 acres, asking $400,000, Growth 24/100, likely sale $771,000",
+"url": "https://farmbuy.com/lot-1-303-basin-road-buchan-vic-3885-414148",
+"def": 0,
+"m": {
+"p": 400000.0,
+"a": 93.9,
+"tk": 42,
+"ck": 325,
+"rain": 804,
+"s": "VIC",
+"house": 0,
+"v": "great",
+"water": 1,
+"flood": 0,
+"veg": 1,
+"fire": 1,
+"stay": 0,
+"lots": 0,
+"gok": 0,
+"gs": 24,
+"star": 0
+}
+},
+{
+"id": "441513",
+"when": "2026-12-12T18:20+00:00",
+"title": "New block for your rules: Nurran VIC",
+"text": "65 acres, asking $260,000, Growth 31/100, likely sale $527,000",
+"url": "https://farmbuy.com/5140-bonang-road-nurran-vic-3888-441513",
+"def": 0,
+"m": {
+"p": 260000.0,
+"a": 65.0,
+"tk": 47,
+"ck": 303,
+"rain": 910,
+"s": "VIC",
+"house": 0,
+"v": "great",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 1,
+"stay": 0,
+"lots": 0,
+"gok": 0,
+"gs": 31,
+"star": 0
+}
+},
+{
 "id": "398628",
 "when": "2026-12-11T18:23+00:00",
 "title": "New block for your rules: Blue Rocks TAS",
@@ -10745,61 +10799,7 @@
 "gs": 38,
 "star": 0
 }
-},
-{
-"id": "383157",
-"when": "2026-11-16T02:14+00:00",
-"title": "New block for your rules: Girgarre VIC",
-"text": "155 acres, asking $1,350,000, Growth 48/100, likely sale $1,319,000",
-"url": "https://farmbuy.com/2506-henderson-road-girgarre-vic-3624-383157",
-"def": 0,
-"m": {
-"p": 1350000.0,
-"a": 155.0,
-"tk": 18,
-"ck": 92,
-"rain": 440,
-"s": "VIC",
-"house": 1,
-"v": "good",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 0,
-"stay": 0,
-"lots": 0,
-"gok": 0,
-"gs": 48,
-"star": 0
-}
-},
-{
-"id": "397794",
-"when": "2026-11-16T02:14+00:00",
-"title": "New block for your rules: Cundare North VIC",
-"text": "78 acres, asking $535,000, Growth 47/100, likely sale $592,000",
-"url": "https://farmbuy.com/215-cundare-duverney-road-cundare-north-vic-3251-397794",
-"def": 0,
-"m": {
-"p": 535000.0,
-"a": 77.5,
-"tk": 35,
-"ck": 84,
-"rain": 535,
-"s": "VIC",
-"house": 0,
-"v": "good",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 0,
-"stay": 1,
-"lots": 0,
-"gok": 0,
-"gs": 47,
-"star": 0
-}
 }
 ],
-"updated": "2026-12-11T18:23+00:00"
+"updated": "2026-12-12T18:20+00:00"
 }
