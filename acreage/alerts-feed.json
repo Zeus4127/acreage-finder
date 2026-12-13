@@ -1,6 +1,87 @@
 {
 "alerts": [
 {
+"id": "300876",
+"when": "2026-12-13T19:18+00:00",
+"title": "New block for your rules: Balmoral VIC",
+"text": "635 acres, asking $1,200,000, Growth 30/100, likely sale $1,578,000",
+"url": "https://farmbuy.com/smiths-road-balmoral-vic-3407-300876",
+"def": 0,
+"m": {
+"p": 1200000.0,
+"a": 635.0,
+"tk": 69,
+"ck": 237,
+"rain": 555,
+"s": "VIC",
+"house": 0,
+"v": "great",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 1,
+"lots": 0,
+"gok": 0,
+"gs": 30,
+"star": 0
+}
+},
+{
+"id": "415834",
+"when": "2026-12-13T19:18+00:00",
+"title": "New block for your rules: Nurcoung VIC",
+"text": "462 acres, asking $385,000, likely sale $731,000",
+"url": "https://farmbuy.com/lot-2-mitre-road-nurcoung-vic-3401-415834",
+"def": 0,
+"m": {
+"p": 385000.0,
+"a": 462.0,
+"tk": 9999,
+"ck": 9999,
+"rain": 0,
+"s": "VIC",
+"house": 0,
+"v": "great",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 0,
+"lots": 0,
+"gok": 0,
+"gs": 0,
+"star": 0
+}
+},
+{
+"id": "441115",
+"when": "2026-12-13T19:18+00:00",
+"title": "New block for your rules: Inverell NSW",
+"text": "65 acres, asking $399,000, Growth 35/100, likely sale $685,000",
+"url": "https://farmbuy.com/lot-4-943-old-bundarra-road-inverell-nsw-2360-441115",
+"def": 0,
+"m": {
+"p": 399000.0,
+"a": 64.6,
+"tk": 5,
+"ck": 341,
+"rain": 755,
+"s": "NSW",
+"house": 0,
+"v": "great",
+"water": 0,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 0,
+"lots": 26,
+"gok": 0,
+"gs": 35,
+"star": 0
+}
+},
+{
 "id": "414148",
 "when": "2026-12-12T18:20+00:00",
 "title": "New block for your rules: Buchan VIC",
@@ -10718,88 +10799,7 @@
 "gs": 26,
 "star": 0
 }
-},
-{
-"id": "433115",
-"when": "2026-11-16T02:14+00:00",
-"title": "New block for your rules: Neergabby WA",
-"text": "216 acres, asking $950,000, likely sale $995,000",
-"url": "https://farmbuy.com/lot-101-chitna-road-neergabby-wa-6503-433115",
-"def": 0,
-"m": {
-"p": 950000.0,
-"a": 216.0,
-"tk": 9999,
-"ck": 9999,
-"rain": 0,
-"s": "WA",
-"house": 0,
-"v": "good",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 0,
-"stay": 0,
-"lots": 0,
-"gok": 0,
-"gs": 0,
-"star": 0
-}
-},
-{
-"id": "438975",
-"when": "2026-11-16T02:14+00:00",
-"title": "New block for your rules: South Quairading WA",
-"text": "120 acres, asking $370,000, Growth 19/100, likely sale $512,000",
-"url": "https://farmbuy.com/7156-old-beverley-road-south-quairading-wa-6383-438975",
-"def": 0,
-"m": {
-"p": 370000.0,
-"a": 120.0,
-"tk": 84,
-"ck": 190,
-"rain": 317,
-"s": "WA",
-"house": 0,
-"v": "good",
-"water": 0,
-"flood": 0,
-"veg": 0,
-"fire": 0,
-"stay": 0,
-"lots": 0,
-"gok": 0,
-"gs": 19,
-"star": 0
-}
-},
-{
-"id": "438970",
-"when": "2026-11-16T02:14+00:00",
-"title": "New block for your rules: Bamawm VIC",
-"text": "163 acres, asking $1,950,000, Growth 38/100, likely sale $1,276,000",
-"url": "https://farmbuy.com/963-prairie-rochester-road-bamawm-vic-3561-438970",
-"def": 0,
-"m": {
-"p": 1950000.0,
-"a": 163.0,
-"tk": 17,
-"ck": 74,
-"rain": 416,
-"s": "VIC",
-"house": 1,
-"v": "high",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 0,
-"stay": 0,
-"lots": 0,
-"gok": 1,
-"gs": 38,
-"star": 0
-}
 }
 ],
-"updated": "2026-12-12T18:20+00:00"
+"updated": "2026-12-13T19:18+00:00"
 }
