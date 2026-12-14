@@ -10,7 +10,7 @@
  },
  "live_score_on_tuning_decade": {
   "areas": 204,
-  "rank_match": 0.41,
+  "rank_match": 0.4,
   "shuffled_best": 0.16,
   "p": 0.0005,
   "top_fifth": 13.05,
@@ -19,7 +19,7 @@
  },
  "3_fit_on_older_predict_newer": {
   "areas": 204,
-  "rank_match": 0.38,
+  "rank_match": 0.39,
   "shuffled_best": 0.15,
   "p": 0.0005,
   "top_fifth": 13.29,
@@ -28,12 +28,12 @@
  },
  "older_decade_weights": {
   "city": -1.45,
-  "hol": -0.02,
-  "coast": 0.13,
-  "sua": -0.28,
-  "town": -0.25,
+  "hol": -0.01,
+  "coast": 0.12,
+  "sua": -0.29,
+  "town": -0.26,
   "hosp": -0.47,
-  "park": -0.2,
+  "park": -0.18,
   "wine": 0.29,
   "cheap": -3.45
  },
@@ -49,12 +49,12 @@
  "factors": {
   "city": {
    "older": -0.04,
-   "newer": 0.19,
+   "newer": 0.18,
    "holds_up": false
   },
   "hol": {
    "older": -0.11,
-   "newer": 0.1,
+   "newer": 0.11,
    "holds_up": false
   },
   "coast": {
@@ -63,18 +63,18 @@
    "holds_up": false
   },
   "sua": {
-   "older": -0.15,
+   "older": -0.14,
    "newer": -0.1,
    "holds_up": false
   },
   "town": {
    "older": -0.17,
-   "newer": -0.06,
+   "newer": -0.05,
    "holds_up": false
   },
   "hosp": {
    "older": 0.1,
-   "newer": -0.04,
+   "newer": -0.03,
    "holds_up": false
   },
   "park": {
@@ -84,12 +84,12 @@
   },
   "wine": {
    "older": -0.09,
-   "newer": 0.01,
+   "newer": 0.0,
    "holds_up": false
   },
   "cheap": {
    "older": 0.56,
-   "newer": 0.26,
+   "newer": 0.27,
    "holds_up": true
   }
  }

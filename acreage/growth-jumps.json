@@ -6,19 +6,13 @@
  "belt_areas": 60,
  "belt_rate": 23,
  "top_start": 3165,
- "other_start": 6578,
+ "other_start": 6559,
  "top": [
   [
    "Sussex Inlet",
    25.3,
    4342,
    109927
-  ],
-  [
-   "Gloucester",
-   24.2,
-   2429,
-   58721
   ],
   [
    "Bombay",
@@ -37,6 +31,12 @@
    22.0,
    53880,
    1185528
+  ],
+  [
+   "Gloucester",
+   21.9,
+   2429,
+   53246
   ],
   [
    "Roseberry Creek",
@@ -93,10 +93,10 @@
    63043
   ],
   [
-   "Goulburn",
+   "Windeyer",
    16.2,
-   3483,
-   56574
+   433,
+   7005
   ]
  ]
 }
