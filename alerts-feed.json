@@ -1,6 +1,87 @@
 {
 "alerts": [
 {
+"id": "441721",
+"when": "2026-12-15T18:22+00:00",
+"title": "New block for your rules: Codrington NSW",
+"text": "131 acres, asking $1,650,000, Growth 44/100, likely sale $1,384,000",
+"url": "https://farmbuy.com/125-codrington-lane-codrington-nsw-2471-441721",
+"def": 0,
+"m": {
+"p": 1650000.0,
+"a": 131.3,
+"tk": 8,
+"ck": 110,
+"rain": 1235,
+"s": "NSW",
+"house": 1,
+"v": "fair",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 1,
+"stay": 1,
+"lots": 0,
+"gok": 1,
+"gs": 44,
+"star": 0
+}
+},
+{
+"id": "438237",
+"when": "2026-12-15T18:22+00:00",
+"title": "New block for your rules: Pinnacle NSW",
+"text": "413 acres, asking $1,200,000, Growth 31/100, likely sale $1,075,000",
+"url": "https://farmbuy.com/pinnacle-nsw-2810-438237",
+"def": 0,
+"m": {
+"p": 1200000.0,
+"a": 413.4,
+"tk": 34,
+"ck": 265,
+"rain": 543,
+"s": "NSW",
+"house": 0,
+"v": "good",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 0,
+"lots": 0,
+"gok": 0,
+"gs": 31,
+"star": 0
+}
+},
+{
+"id": "436471",
+"when": "2026-12-15T18:22+00:00",
+"title": "New block for your rules: Winya QLD",
+"text": "890 acres, asking $1,100,000, Growth 48/100, likely sale $1,318,000",
+"url": "https://farmbuy.com/lot-1-kennedys-road-winya-qld-4515-436471",
+"def": 0,
+"m": {
+"p": 1100000.0,
+"a": 890.0,
+"tk": 4,
+"ck": 79,
+"rain": 962,
+"s": "QLD",
+"house": 0,
+"v": "great",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 1,
+"lots": 0,
+"gok": 0,
+"gs": 48,
+"star": 0
+}
+},
+{
 "id": "436744",
 "when": "2026-12-15T07:17+00:00",
 "title": "New block for your rules: Harvey WA",
@@ -10718,88 +10799,7 @@
 "gs": 45,
 "star": 0
 }
-},
-{
-"id": "363679",
-"when": "2026-11-16T19:36+00:00",
-"title": "New block for your rules: Peak Hill NSW",
-"text": "519 acres, asking $875,000, Growth 31/100, likely sale $865,000",
-"url": "https://farmbuy.com/part-rosewood-taweni-road-peak-hill-nsw-2869-363679",
-"def": 0,
-"m": {
-"p": 875000.0,
-"a": 519.2,
-"tk": 58,
-"ck": 374,
-"rain": 530,
-"s": "NSW",
-"house": 0,
-"v": "good",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 0,
-"stay": 0,
-"lots": 0,
-"gok": 0,
-"gs": 31,
-"star": 0
-}
-},
-{
-"id": "413507",
-"when": "2026-11-16T19:36+00:00",
-"title": "New block for your rules: Bungendore NSW",
-"text": "10 acres, asking $840,000, Growth 40/100, likely sale $793,000",
-"url": "https://farmbuy.com/255a-mathews-lane-bungendore-nsw-2621-413507",
-"def": 0,
-"m": {
-"p": 840000.0,
-"a": 10.0,
-"tk": 4,
-"ck": 27,
-"rain": 646,
-"s": "NSW",
-"house": 0,
-"v": "good",
-"water": 0,
-"flood": 0,
-"veg": 0,
-"fire": 1,
-"stay": 0,
-"lots": 0,
-"gok": 0,
-"gs": 40,
-"star": 0
-}
-},
-{
-"id": "379931",
-"when": "2026-11-16T19:36+00:00",
-"title": "New block for your rules: Whiteman Creek NSW",
-"text": "50 acres, asking $825,000, Growth 36/100, likely sale $797,000",
-"url": "https://farmbuy.com/40-whiteman-creek-road-whiteman-creek-nsw-2460-379931",
-"def": 0,
-"m": {
-"p": 825000.0,
-"a": 50.0,
-"tk": 13,
-"ck": 216,
-"rain": 1005,
-"s": "NSW",
-"house": 1,
-"v": "good",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 1,
-"stay": 1,
-"lots": 0,
-"gok": 0,
-"gs": 36,
-"star": 0
-}
 }
 ],
-"updated": "2026-12-15T07:17+00:00"
+"updated": "2026-12-15T18:22+00:00"
 }
