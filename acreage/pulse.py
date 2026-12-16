@@ -153,6 +153,15 @@ def main():
     try: d["jump"] = json.load(open(P("growth-jumps.json")))   # what the 10x areas had in common
     except Exception: pass
     open(P("acreage-data.js"), "w").write("window.ACREAGE_DATA=" + json.dumps(d, separators=(",", ":")) + ";\n")
+    # monthly accuracy: blocks that sold in the last 30 days, against the likely sale we last showed for them
+    from datetime import timedelta
+    since = (date.fromisoformat(today[:10]) - timedelta(days=30)).isoformat()
+    rs = [(h["lfair"], h["sold_price"]) for h in hist.values() if h.get("sold_price") and h.get("lfair") and (h.get("sold_date") or "") >= since]
+    if rs:
+        e = [abs(f / s - 1) for f, s in rs]
+        d["acc"] = {"since": since, "n": len(e), "within10": round(sum(x <= .1 for x in e) / len(e), 3), "within20": round(sum(x <= .2 for x in e) / len(e), 3)}
+        print(f"Accuracy (last 30 days): {len(e)} sold, {d['acc']['within10']:.0%} within 10% and {d['acc']['within20']:.0%} within 20% of our likely sale")
+        open(P("acreage-data.js"), "w").write("window.ACREAGE_DATA=" + json.dumps(d, separators=(",", ":")) + ";\n")
     print("Pulse:", pulse["latest"]["verdict"], "| picks tracked:", len(picks), "| sold so far:", len(done))
 
 

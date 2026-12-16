@@ -126,3 +126,14 @@ weighted average; real sales counted once or twice; asking-to-sale 0.82, 0.86 or
 was 16 comparisons with a weighted median. On the 585 newest sales it did worse (38% within 20%) than the current method
 (42% within 20%), so the method stayed the same. Signals tried as a confidence level (how near the comparisons are, how
 spread out, how many real sales) barely changed accuracy, so no confidence label was added.
+
+## 16 Dec 2026: likely sale price now learns from real sales
+- Problem: "great" picks sold near their asking price, far below our likely sale (only 5% within 10%).
+- Change: likely sale = mix of the block's own asking price (times how far under asking blocks really sell)
+  and what similar blocks point to. `backtest.py --tune` (Mondays) re-learns the mix from blocks we watched
+  until they sold, and keeps it only if it beats the old way on the newest sales. The deal verdict
+  (great/good/fair) still compares with similar blocks, unchanged.
+- Honest test (learned on 52 older watched sales, tested on the 35 newest): within 10% of the real sale
+  20% -> 83%, within 20% 37% -> 91%, typical miss 28% -> 4.5%. Learned mix: asking 0.9, sells at 96.6% of asking.
+- Caveat: tested only on blocks that sold; some sale prices are the last asking price when the agent hides it.
+- New: `pulse.py` prints a monthly accuracy line (sales in the last 30 days vs the likely sale we showed).

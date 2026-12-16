@@ -222,6 +222,13 @@ def _tuned_k():
     try: return str(json.load(open(os.path.join(HERE, "backtest.json"))).get("tuned_k") or "0.82")
     except Exception: return "0.82"
 ASK_TO_SALE = float(os.environ.get("ACREAGE_ASK_TO_SALE") or _tuned_k())   # learned weekly by backtest.py --tune
+def _tuned_blend():
+    """How much the block's own asking price counts in the likely sale price (w), and how far under its last
+    asking blocks really sell (r). Learned weekly by backtest.py --tune from blocks we watched until they sold."""
+    try: b = json.load(open(os.path.join(HERE, "backtest.json"))).get("blend") or {}
+    except Exception: b = {}
+    return float(b.get("w") or 0.0), float(b.get("r") or 1.0)
+ASK_W, ASK_R = _tuned_blend()
 STATION_ACRES = 20_000   # bigger holdings are mostly pastoral stations: priced as their own market
 
 def solve(XtX, Xty):
@@ -532,6 +539,7 @@ def track_history(rows, scanned, sold_by_id):
         h["last"] = today; h.pop("gone", None); seen.add(r["id"])
         if r["p"] and (not h["prices"] or h["prices"][-1][1] != r["p"]): h["prices"].append([today, r["p"]])
         h.update(sub=r["sub"], s=r["s"], a=r["a"], u=r["u"])
+        if r["p"] and r.get("cfair"): h.update(ask=r["p"], cfair=r["cfair"], lfair=r.get("fair"))   # kept so later sales can teach the price model
         r["first"] = h["first"]
         if len(h["prices"]) > 1 and h["prices"][-1][1] < h["prices"][-2][1]:
             r["drop"] = [h["prices"][-2][1], h["prices"][-1][1], h["prices"][-1][0]]
@@ -566,7 +574,7 @@ def main():
         old = json.loads(open(pth).read().split("=", 1)[1].rstrip().rstrip(";"))
         rows = old["listings"]
         for r in rows:
-            for k in ("fair", "ratio", "v", "offer", "walk", "comps", "cids", "lvl", "lo", "hi", "nsold", "drop"): r.pop(k, None)
+            for k in ("fair", "cfair", "ratio", "v", "offer", "walk", "comps", "cids", "lvl", "lo", "hi", "nsold", "drop"): r.pop(k, None)
             r["flags"] = [f for f in r.get("flags") or [] if f != "station"]
             if r.get("pt"): r["p"] = parse_price(r["pt"])
             low = ((r.get("desc") or "") + " " + (r.get("pt") or "")).lower()   # pick up flag rules added since the scan
@@ -797,6 +805,7 @@ def finish(rows, scanned, keep_prev=True):
     for r in rows:
         fair, cs, level = price_one(r, model, pool)
         r["fair"] = round(fair, -3) if fair else None; r["comps"] = len(cs); r["lvl"] = level
+        r["cfair"] = r["fair"]   # what similar blocks point to; the deal verdict uses this
         r["cids"] = [c["id"] for c in cs[:6]]; r["q"] = quality(r)
         r["nsold"] = sum(1 for c in cs if c.get("is_sold"))
         if r["p"] and fair:
@@ -806,6 +815,8 @@ def finish(rows, scanned, keep_prev=True):
             r["ratio"] = round(ratio, 3); r["v"] = verdict(r["p"] * k, r["_lo"], r["_hi"])
             r["lo"] = round(r["_lo"] / k, -3); r["hi"] = round(r["_hi"] / k, -3)
             if level == "state" and r["v"] == "great": r["v"] = "good"   # few nearby comparisons: soften
+            if ASK_W > 0:   # likely sale: mix in the block's own asking price, as real sales showed (backtest.py --tune)
+                fair = (r["p"] * ASK_R) ** ASK_W * fair ** (1 - ASK_W); r["fair"] = round(fair, -3)
             r["offer"] = round(min(r["p"], fair) * 0.93, -3)
             r["walk"] = round(min(r["p"], fair * 1.08), -3)
         r["ppa"] = round(r["p"] / r["a"]) if r["p"] else None

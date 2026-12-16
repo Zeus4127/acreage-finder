@@ -249,5 +249,25 @@
   "within20": 0.397,
   "within35": 0.588,
   "offer_band_ok": 0.307
+ },
+ "blend": {
+  "w": 0.9,
+  "r": 0.966,
+  "learned_on": "52 watched sales to 2026-12-07",
+  "tested_on": "35 newest watched sales",
+  "old_way": {
+   "n": 35,
+   "median_err": 0.282,
+   "within10": 0.2,
+   "within20": 0.371
+  },
+  "new_way": {
+   "n": 35,
+   "median_err": 0.045,
+   "within10": 0.829,
+   "within20": 0.914
+  },
+  "kept": true,
+  "tuned_on": "2026-12-15"
  }
 }

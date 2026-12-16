@@ -11,6 +11,34 @@ import scan_acreage as S
 
 def band(a): return "10-50" if a < 50 else "50-200" if a < 200 else "200-1000" if a < 1000 else "1000+"
 
+def prev_blend():
+    try: return json.load(open(os.path.join(HERE, "backtest.json"))).get("blend")
+    except Exception: return None
+
+def acc(rs, w, r):
+    """How close the likely sale came to the real sale: rs = (asking, comparison value, sold)."""
+    e = [abs((a * r) ** w * c ** (1 - w) / s - 1) for a, c, s in rs]
+    return {"n": len(e), "median_err": round(statistics.median(e), 3), "within10": round(sum(x <= .1 for x in e) / len(e), 3),
+            "within20": round(sum(x <= .2 for x in e) / len(e), 3)}
+
+def learn_blend(prev):
+    """Blocks we saw for sale, then saw sell: how much should the block's own asking price count, next to what
+    similar blocks point to? Learn on the older sales, keep it only if it beats the old way on the newest sales."""
+    hist = json.load(open(os.path.join(HERE, "listings-history.json")))
+    rows = sorted([(h.get("sold_date") or h["gone"], h["ask"], h["cfair"], h["sold_price"]) for h in hist.values()
+                   if h.get("sold_price") and h.get("ask") and h.get("cfair") and (h.get("sold_date") or h.get("gone"))])
+    if len(rows) < 30:
+        print("blend: only", len(rows), "watched sales; keeping", prev); return prev
+    cut = int(len(rows) * 0.6); older, newest = [x[1:] for x in rows[:cut]], [x[1:] for x in rows[cut:]]
+    r = round(statistics.median(s / a for a, c, s in older), 3)
+    w = min((acc(older, w, r)["median_err"], w) for w in [i / 20 for i in range(19)])[1]   # up to 0.9: comparisons always count
+    old, new = acc(newest, 0, 1), acc(newest, w, r)
+    keep = new["median_err"] < old["median_err"] and new["within20"] >= old["within20"]
+    out = {"w": w if keep else 0.0, "r": r if keep else 1.0, "learned_on": f"{len(older)} watched sales to {rows[cut - 1][0]}",
+           "tested_on": f"{len(newest)} newest watched sales", "old_way": old, "new_way": new, "kept": keep, "tuned_on": rows[-1][0]}
+    print("blend:", out, flush=True)
+    return out
+
 def main():
     d = json.loads(open(os.path.join(HERE, "acreage-data.js")).read().split("=", 1)[1].strip().rstrip(";"))
     rows = d["listings"]; model = d["model"]
@@ -61,6 +89,10 @@ def main():
             if best is None or abs(m - 1) + err < best[0]: best = (abs(m - 1) + err, k)
         res["tuned_k"] = best[1]; res["tuned_on"] = d["scanned"][:10]
         print("tuned ask-to-sale:", best[1])
+    if "--tune" in ARGS:   # learn the likely-sale mix from blocks we watched until they sold
+        res["blend"] = learn_blend(prev_blend())
+    else:
+        if prev_blend(): res["blend"] = prev_blend()
     # honest test, the Track Edge way: learn the asking-to-sale gap on older sales only, then judge on the newest
     # fifth of sales, each priced only with sales that happened before it (no peeking at the future)
     dated = sorted([t for t in test if (t.get("sold") or t.get("date"))], key=lambda t: t.get("sold") or t.get("date"))

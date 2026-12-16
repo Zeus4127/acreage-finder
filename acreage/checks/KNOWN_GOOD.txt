@@ -11,3 +11,4 @@
 2026-11-17 look and feel: 5 colour themes, corners, headings (More > Look and feel): RELEASE PASSED, all themes screenshotted
 2026-11-17 app download links (hero, top bar, More, footer), app file published with the site; app 3.3: RELEASE PASSED, phone screenshot ok
 2026-11-17 look v2: 27 colour themes + corners/headings/cards/header/text size (5 each): RELEASE PASSED, combos screenshotted
+2026-12-16 likely sale learns from watched sales (asking mix, weekly re-tune) + monthly accuracy line: RELEASE PASSED, phone screenshot ok
