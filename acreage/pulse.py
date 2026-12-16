@@ -162,6 +162,8 @@ def main():
         d["acc"] = {"since": since, "n": len(e), "within10": round(sum(x <= .1 for x in e) / len(e), 3), "within20": round(sum(x <= .2 for x in e) / len(e), 3)}
         print(f"Accuracy (last 30 days): {len(e)} sold, {d['acc']['within10']:.0%} within 10% and {d['acc']['within20']:.0%} within 20% of our likely sale")
         open(P("acreage-data.js"), "w").write("window.ACREAGE_DATA=" + json.dumps(d, separators=(",", ":")) + ";\n")
+    drops = sorted([r for r in L if r.get("drop") and r["drop"][2] == today and r["drop"][0]], key=lambda r: r["drop"][1] / r["drop"][0])
+    print(f"Price drops today: {len(drops)}" + "".join(f" | {r.get('sub')} {r['s']} {round(r['a'])} ac ${r['drop'][0]:,.0f} -> ${r['drop'][1]:,.0f} ({1 - r['drop'][1] / r['drop'][0]:.0%} off) {r.get('u')}" for r in drops[:3]))
     print("Pulse:", pulse["latest"]["verdict"], "| picks tracked:", len(picks), "| sold so far:", len(done))
 
 

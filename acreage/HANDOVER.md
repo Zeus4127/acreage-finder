@@ -38,7 +38,7 @@ Wait with one background until-loop. Only on "RELEASE PASSED": republish the pag
 Don't commit while a run is going (files are half-written).
 
 ## Known weak spots (optional fixes, ask the owner first)
-- SA likely-sale estimates are often off, and some Farm Property place names are garbled.
+- SA likely-sale estimates were often off (fixed 16 Dec: likely sale learns from real sales; SA capped at "good"). Garbled place names cleaned 16 Dec.
 - Some "great" deals have likely-sale estimates far above asking (40-80%); always flag these as possible pricing mistakes.
 - A monthly accuracy line (how close likely-sale was to real sales) could be added to the reports.
 - Price accuracy can't go much higher without paid sales data; coverage is limited because Domain and realestate.com.au are off-limits.

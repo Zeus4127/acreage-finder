@@ -229,6 +229,14 @@ def _tuned_blend():
     except Exception: b = {}
     return float(b.get("w") or 0.0), float(b.get("r") or 1.0)
 ASK_W, ASK_R = _tuned_blend()
+def _weak_states():
+    """States where the price test finds under a quarter of sales within 20% (SA so far): too few good comparisons
+    to call a block "great", so it shows as "good". Re-checked weekly by backtest.py."""
+    try:
+        t = json.load(open(os.path.join(HERE, "backtest.json")))["tests"][-1]["by_state"]
+        return {s for s, v in t.items() if v and v["n"] >= 30 and v["within20"] < 0.25}
+    except Exception: return set()
+WEAK_STATES = _weak_states()
 STATION_ACRES = 20_000   # bigger holdings are mostly pastoral stations: priced as their own market
 
 def solve(XtX, Xty):
@@ -659,6 +667,51 @@ def match_rules(x, r):
     if r.get("split") and not (x.get("lots") or 0) >= 2: return False
     return True
 
+ROADS = r"road|rd|street|st|boulevard|close|place|pl|lane|ln|court|ct|drive|dr|highway|hwy|avenue|ave|track|way|crescent"
+_KNOWN = None
+def known_places(cent):
+    """Clean locality names: Farmbuy's suburb field (sales and NSW government sales), QLD's official list, and
+    map points whose name looks like a plain locality."""
+    global _KNOWN
+    if _KNOWN is None:
+        _KNOWN = set()
+        def add(st, name):
+            if st and name: _KNOWN.add("%s|%s" % (st, name.strip().upper()))
+        try:
+            for x in json.load(open(os.path.join(HERE, "sold-cache.json"))).values(): add(x.get("s"), x.get("sub"))
+        except Exception: pass
+        try:
+            for x in json.load(open(os.path.join(HERE, "nsw-sales.json"))).get("sales", []): add("NSW", x.get("sub"))
+        except Exception: pass
+        try:
+            for n in json.load(open(os.path.join(HERE, "qld-localities.json"))): add("QLD", n)
+        except Exception: pass
+        for k in cent:
+            st, name = k.split("|", 1)
+            if re.fullmatch(r"[A-Z][A-Z' -]{1,30}", name) and len(name.split()) <= 3 and not re.search(r"\b(%s|lot|via)\b" % ROADS, name, re.I):
+                _KNOWN.add(k)
+    return _KNOWN
+
+def clean_sub(sub, st, cent):
+    """Some listings put road names or notes in the place name ("Lot 603 Wellington Boulevard Collie",
+    ", Boonanarring Gingin", "Tresco,"). Keep the real locality when one is in there."""
+    sub = (sub or "").strip()
+    known = known_places(cent)
+    if not sub or "%s|%s" % (st, sub.upper()) in known: return sub
+    if not re.search(r"\d|[,()'\".&]|\s[-\u2013]\s|\b(%s|lot|via|or)\b" % ROADS.replace("|st|", "|"), sub, re.I) and len(sub.split()) <= 3:
+        return sub   # looks like a normal place name, even if it isn't in our list ("St Helens", "Ensay North")
+    sub = re.split(r"\bvia\b", sub, flags=re.I)[0].strip() if re.match(r"[,\s]*[A-Za-z]", sub) and re.search(r"[A-Za-z]{3}.*\bvia\b", sub, re.I) else sub
+    words = re.findall(r"[A-Za-z']+(?:-[A-Za-z']+)*", sub)
+    for n in range(min(4, len(words)), 0, -1):
+        for i in range(len(words) - n, -1, -1):
+            name = " ".join(words[i:i + n])
+            if "%s|%s" % (st, name.upper()) in known: return name.title() if name.isupper() or name.islower() else name
+    t = re.split(r"\b(?:%s)\b|,|\(|\bvia\b|\s[-\u2013]\s" % ROADS, sub, flags=re.I)   # unknown: text after the last road word or comma
+    t = [x.strip(" ,.&'()-\u2013") for x in t if re.search(r"[A-Za-z]{3}", x or "")]
+    name = (t[-1] if t else sub).strip()
+    name = re.sub(r"^\d+\s+", "", name); name = re.sub(r"\b(\w+)(\s+\1\b)+", r"\1", name, flags=re.I)   # "Beaufort Beaufort"
+    return (name.title() if name.isupper() else name) or sub
+
 def finish(rows, scanned, keep_prev=True):
     try: cent = json.load(open(os.path.join(HERE, "suburb-centroids.json")))
     except Exception: cent = {}
@@ -790,6 +843,7 @@ def finish(rows, scanned, keep_prev=True):
                          "nights": round(statistics.median(b[3] for b in booked)), "rev": round(statistics.median(b[4] for b in booked), -2),
                          "top": round(pctl(sorted(b[4] for b in booked), 0.75), -2)}
     for r in rows:
+        r["sub"] = clean_sub(r.get("sub"), r["s"], cent)
         r["house"] = r.get("bed", 0) > 0
         if r["house"] and "house" not in r.setdefault("feats", []): r["feats"].insert(0, "house")
         if not r["house"] and "house" in r.get("feats", []): r["feats"].remove("house")
@@ -815,6 +869,7 @@ def finish(rows, scanned, keep_prev=True):
             r["ratio"] = round(ratio, 3); r["v"] = verdict(r["p"] * k, r["_lo"], r["_hi"])
             r["lo"] = round(r["_lo"] / k, -3); r["hi"] = round(r["_hi"] / k, -3)
             if level == "state" and r["v"] == "great": r["v"] = "good"   # few nearby comparisons: soften
+            if r["s"] in WEAK_STATES and r["v"] == "great": r["v"] = "good"   # prices hard to call in this state: soften
             if ASK_W > 0:   # likely sale: mix in the block's own asking price, as real sales showed (backtest.py --tune)
                 fair = (r["p"] * ASK_R) ** ASK_W * fair ** (1 - ASK_W); r["fair"] = round(fair, -3)
             r["offer"] = round(min(r["p"], fair) * 0.93, -3)

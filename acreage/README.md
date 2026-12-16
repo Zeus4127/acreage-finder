@@ -137,3 +137,10 @@ spread out, how many real sales) barely changed accuracy, so no confidence label
   20% -> 83%, within 20% 37% -> 91%, typical miss 28% -> 4.5%. Learned mix: asking 0.9, sells at 96.6% of asking.
 - Caveat: tested only on blocks that sold; some sale prices are the last asking price when the agent hides it.
 - New: `pulse.py` prints a monthly accuracy line (sales in the last 30 days vs the likely sale we showed).
+
+## 16 Dec 2026 (later): place names, SA, price drops
+- Place names: listings that put road names or notes in the place name ("Lot 603 Wellington Boulevard Collie",
+  ", Boonanarring Gingin") now show the real locality (`clean_sub` in scan_acreage.py). Normal names are left alone.
+- SA: the price test finds only 21% of SA sales within 20% (worst state), so SA blocks top out at "good", not
+  "great". Data-driven: any state under 25% with 30+ test sales is softened; re-checked weekly.
+- Price drops: pulse.py prints today's price drops (count and the 3 biggest) for the reports.
