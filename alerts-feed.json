@@ -1,6 +1,33 @@
 {
 "alerts": [
 {
+"id": "441954",
+"when": "2026-12-17T18:31+00:00",
+"title": "New block for your rules: Toolburra QLD",
+"text": "10 acres, asking $1,150,000, Growth 42/100, likely sale $1,079,000",
+"url": "https://farmbuy.com/40-kay-lane-toolburra-qld-4370-441954",
+"def": 0,
+"m": {
+"p": 1150000.0,
+"a": 10.0,
+"tk": 9,
+"ck": 88,
+"rain": 605,
+"s": "QLD",
+"house": 1,
+"v": "fair",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 0,
+"lots": 0,
+"gok": 1,
+"gs": 42,
+"star": 0
+}
+},
+{
 "id": "441912",
 "when": "2026-12-17T07:20+00:00",
 "title": "New block for your rules: Apollo Bay TAS",
@@ -10772,34 +10799,7 @@
 "gs": 34,
 "star": 0
 }
-},
-{
-"id": "432036",
-"when": "2026-11-17T07:15+00:00",
-"title": "New block for your rules: Kangaroo Valley NSW",
-"text": "57 acres, asking $2,350,000, Growth 53/100, likely sale $1,493,000",
-"url": "https://farmbuy.com/788-bugong-road-budgong-kangaroo-valley-nsw-2577-432036",
-"def": 0,
-"m": {
-"p": 2350000.0,
-"a": 56.8,
-"tk": 10,
-"ck": 65,
-"rain": 1004,
-"s": "NSW",
-"house": 1,
-"v": "fair",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 1,
-"stay": 0,
-"lots": 0,
-"gok": 1,
-"gs": 53,
-"star": 0
-}
 }
 ],
-"updated": "2026-12-17T07:20+00:00"
+"updated": "2026-12-17T18:31+00:00"
 }
