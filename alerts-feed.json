@@ -1,6 +1,87 @@
 {
 "alerts": [
 {
+"id": "441971",
+"when": "2026-12-18T02:19+00:00",
+"title": "New block for your rules: Smoky Bay SA",
+"text": "1649 acres, asking $800,000, Growth 16/100, likely sale $816,000",
+"url": "https://farmbuy.com/36360-flinders-highway-smoky-bay-sa-5680-441971",
+"def": 0,
+"m": {
+"p": 800000.0,
+"a": 1649.4,
+"tk": 40,
+"ck": 675,
+"rain": 300,
+"s": "SA",
+"house": 1,
+"v": "good",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 0,
+"lots": 0,
+"gok": 0,
+"gs": 16,
+"star": 0
+}
+},
+{
+"id": "421426",
+"when": "2026-12-18T02:19+00:00",
+"title": "New block for your rules: Bogan Gate NSW",
+"text": "1034 acres, asking $1,750,000, Growth 40/100, likely sale $1,712,000",
+"url": "https://farmbuy.com/366-mercadool-lane-bogan-gate-nsw-2876-421426",
+"def": 0,
+"m": {
+"p": 1750000.0,
+"a": 1033.9,
+"tk": 46,
+"ck": 361,
+"rain": 501,
+"s": "NSW",
+"house": 0,
+"v": "good",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 0,
+"lots": 0,
+"gok": 0,
+"gs": 40,
+"star": 0
+}
+},
+{
+"id": "438335",
+"when": "2026-12-18T02:19+00:00",
+"title": "New block for your rules: Bathurst NSW",
+"text": "51 acres, asking $1,480,000, Growth 41/100, likely sale $1,398,000",
+"url": "https://farmbuy.com/1461-mid-western-highway-bathurst-nsw-2795-438335",
+"def": 0,
+"m": {
+"p": 1480000.0,
+"a": 51.1,
+"tk": 17,
+"ck": 188,
+"rain": 648,
+"s": "NSW",
+"house": 1,
+"v": "fair",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 1,
+"stay": 0,
+"lots": 0,
+"gok": 1,
+"gs": 41,
+"star": 0
+}
+},
+{
 "id": "441954",
 "when": "2026-12-17T18:31+00:00",
 "title": "New block for your rules: Toolburra QLD",
@@ -10718,88 +10799,7 @@
 "gs": 16,
 "star": 0
 }
-},
-{
-"id": "435074",
-"when": "2026-11-17T07:15+00:00",
-"title": "New block for your rules: Murlong SA",
-"text": "3829 acres, asking $1,500,000, Growth 9/100, likely sale $1,992,000",
-"url": "https://farmbuy.com/lot-44-birdseye-highway-murlong-sa-5642-435074",
-"def": 0,
-"m": {
-"p": 1500000.0,
-"a": 3828.8,
-"tk": 108,
-"ck": 364,
-"rain": 330,
-"s": "SA",
-"house": 0,
-"v": "great",
-"water": 0,
-"flood": 0,
-"veg": 0,
-"fire": 0,
-"stay": 0,
-"lots": 0,
-"gok": 0,
-"gs": 9,
-"star": 0
-}
-},
-{
-"id": "439176",
-"when": "2026-11-17T07:15+00:00",
-"title": "New block for your rules: Toora North VIC",
-"text": "41 acres, asking $820,000, Growth 36/100, likely sale $944,000",
-"url": "https://farmbuy.com/560-creamery-valley-road-toora-north-vic-3962-439176",
-"def": 0,
-"m": {
-"p": 820000.0,
-"a": 41.0,
-"tk": 16,
-"ck": 178,
-"rain": 1028,
-"s": "VIC",
-"house": 1,
-"v": "great",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 1,
-"stay": 0,
-"lots": 0,
-"gok": 0,
-"gs": 36,
-"star": 0
-}
-},
-{
-"id": "439172",
-"when": "2026-11-17T07:15+00:00",
-"title": "New block for your rules: Myrtleford VIC",
-"text": "42 acres, asking $749,000, Growth 34/100, likely sale $1,151,000",
-"url": "https://farmbuy.com/504-clemens-lane-myrtleford-vic-3737-439172",
-"def": 0,
-"m": {
-"p": 749000.0,
-"a": 42.0,
-"tk": 5,
-"ck": 269,
-"rain": 980,
-"s": "VIC",
-"house": 1,
-"v": "great",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 1,
-"stay": 0,
-"lots": 0,
-"gok": 1,
-"gs": 34,
-"star": 0
-}
 }
 ],
-"updated": "2026-12-17T18:31+00:00"
+"updated": "2026-12-18T02:19+00:00"
 }
