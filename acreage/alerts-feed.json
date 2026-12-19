@@ -1,6 +1,33 @@
 {
 "alerts": [
 {
+"id": "442071",
+"when": "2026-12-19T18:30+00:00",
+"title": "Matches your rules: Tolmie VIC",
+"text": "12 acres, asking $295,000, Growth 25/100, likely sale $301,000",
+"url": "https://farmbuy.com/243-tolmie-mahaikah-road-tolmie-vic-3723-442071",
+"def": 1,
+"m": {
+"p": 295000.0,
+"a": 12.2,
+"tk": 26,
+"ck": 195,
+"rain": 1178,
+"s": "VIC",
+"house": 0,
+"v": "great",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 1,
+"stay": 0,
+"lots": 0,
+"gok": 0,
+"gs": 25,
+"star": 0
+}
+},
+{
 "id": "fp36454",
 "when": "2026-12-18T18:34+00:00",
 "title": "New block for your rules: Bora Ridge NSW",
@@ -10772,34 +10799,7 @@
 "gs": 54,
 "star": 0
 }
-},
-{
-"id": "439395",
-"when": "2026-11-18T18:21+00:00",
-"title": "New block for your rules: Darraweit Guim VIC",
-"text": "53 acres, asking $1,500,000, Growth 47/100, likely sale $1,082,000",
-"url": "https://farmbuy.com/67-the-boreen-darraweit-guim-vic-3756-439395",
-"def": 0,
-"m": {
-"p": 1500000.0,
-"a": 53.0,
-"tk": 14,
-"ck": 73,
-"rain": 587,
-"s": "VIC",
-"house": 1,
-"v": "fair",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 0,
-"stay": 1,
-"lots": 0,
-"gok": 1,
-"gs": 47,
-"star": 0
-}
 }
 ],
-"updated": "2026-12-18T18:34+00:00"
+"updated": "2026-12-19T18:30+00:00"
 }
