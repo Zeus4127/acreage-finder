@@ -1,12 +1,12 @@
 {
- "areas": 594,
+ "areas": 593,
  "median_multiple": 4.3,
  "ten_x": 54,
  "base_rate": 9,
- "belt_areas": 60,
- "belt_rate": 23,
+ "belt_areas": 58,
+ "belt_rate": 24,
  "top_start": 3165,
- "other_start": 6559,
+ "other_start": 6561,
  "top": [
   [
    "Sussex Inlet",
@@ -81,6 +81,12 @@
    14023
   ],
   [
+   "Rainbow Flat",
+   17.1,
+   5560,
+   94900
+  ],
+  [
    "Mulloon",
    16.9,
    3132,
@@ -91,12 +97,6 @@
    16.6,
    3796,
    63043
-  ],
-  [
-   "Windeyer",
-   16.2,
-   433,
-   7005
   ]
  ]
 }

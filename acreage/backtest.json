@@ -3,271 +3,271 @@
   {
    "pool": "asking prices only",
    "all": {
-    "n": 2931,
-    "median_ratio": 0.859,
-    "median_abs_err": 0.349,
-    "within20": 0.313,
-    "within35": 0.502
+    "n": 2998,
+    "median_ratio": 0.91,
+    "median_abs_err": 0.35,
+    "within20": 0.299,
+    "within35": 0.5
    },
    "by_state": {
     "NSW": {
-     "n": 1558,
-     "median_ratio": 0.841,
-     "median_abs_err": 0.359,
-     "within20": 0.304,
-     "within35": 0.49
+     "n": 1578,
+     "median_ratio": 0.898,
+     "median_abs_err": 0.366,
+     "within20": 0.276,
+     "within35": 0.478
     },
     "NT": {
      "n": 16,
-     "median_ratio": 0.674,
-     "median_abs_err": 0.494,
+     "median_ratio": 0.709,
+     "median_abs_err": 0.491,
      "within20": 0.062,
      "within35": 0.188
     },
     "New South Wales": null,
     "QLD": {
-     "n": 570,
-     "median_ratio": 0.906,
-     "median_abs_err": 0.351,
-     "within20": 0.316,
-     "within35": 0.498
+     "n": 592,
+     "median_ratio": 0.949,
+     "median_abs_err": 0.34,
+     "within20": 0.321,
+     "within35": 0.512
     },
     "SA": {
-     "n": 72,
-     "median_ratio": 0.869,
-     "median_abs_err": 0.401,
-     "within20": 0.25,
-     "within35": 0.403
+     "n": 74,
+     "median_ratio": 0.912,
+     "median_abs_err": 0.371,
+     "within20": 0.216,
+     "within35": 0.446
     },
     "TAS": {
-     "n": 64,
-     "median_ratio": 0.841,
-     "median_abs_err": 0.297,
-     "within20": 0.359,
-     "within35": 0.562
+     "n": 67,
+     "median_ratio": 0.89,
+     "median_abs_err": 0.262,
+     "within20": 0.373,
+     "within35": 0.567
     },
     "VIC": {
-     "n": 439,
-     "median_ratio": 0.857,
-     "median_abs_err": 0.281,
+     "n": 456,
+     "median_ratio": 0.904,
+     "median_abs_err": 0.266,
      "within20": 0.371,
      "within35": 0.601
     },
     "Vic": null,
     "Victoria": null,
     "WA": {
-     "n": 208,
-     "median_ratio": 0.879,
-     "median_abs_err": 0.422,
-     "within20": 0.284,
-     "within35": 0.438
+     "n": 211,
+     "median_ratio": 0.936,
+     "median_abs_err": 0.41,
+     "within20": 0.275,
+     "within35": 0.431
     },
     "sa": null
    },
    "by_size": {
     "10-50": {
-     "n": 1663,
-     "median_ratio": 0.838,
+     "n": 1698,
+     "median_ratio": 0.886,
      "median_abs_err": 0.324,
-     "within20": 0.331,
-     "within35": 0.526
+     "within20": 0.315,
+     "within35": 0.531
     },
     "50-200": {
-     "n": 764,
-     "median_ratio": 0.934,
-     "median_abs_err": 0.323,
-     "within20": 0.342,
-     "within35": 0.537
+     "n": 772,
+     "median_ratio": 1.004,
+     "median_abs_err": 0.325,
+     "within20": 0.335,
+     "within35": 0.541
     },
     "200-1000": {
-     "n": 364,
-     "median_ratio": 0.924,
-     "median_abs_err": 0.445,
-     "within20": 0.228,
-     "within35": 0.401
+     "n": 383,
+     "median_ratio": 0.939,
+     "median_abs_err": 0.458,
+     "within20": 0.209,
+     "within35": 0.363
     },
     "1000+": {
-     "n": 140,
-     "median_ratio": 0.592,
-     "median_abs_err": 0.593,
-     "within20": 0.164,
-     "within35": 0.286
+     "n": 145,
+     "median_ratio": 0.635,
+     "median_abs_err": 0.572,
+     "within20": 0.145,
+     "within35": 0.276
     }
    },
    "by_source": {
     "farmbuy": {
-     "n": 1660,
-     "median_ratio": 0.876,
-     "median_abs_err": 0.307,
-     "within20": 0.359,
-     "within35": 0.554
+     "n": 1728,
+     "median_ratio": 0.924,
+     "median_abs_err": 0.298,
+     "within20": 0.351,
+     "within35": 0.561
     },
     "fp": {
-     "n": 471,
-     "median_ratio": 1.01,
+     "n": 470,
+     "median_ratio": 1.064,
      "median_abs_err": 0.411,
-     "within20": 0.268,
-     "within35": 0.439
+     "within20": 0.262,
+     "within35": 0.43
     },
     "nsw": {
      "n": 800,
-     "median_ratio": 0.749,
-     "median_abs_err": 0.409,
-     "within20": 0.245,
-     "within35": 0.43
+     "median_ratio": 0.752,
+     "median_abs_err": 0.426,
+     "within20": 0.206,
+     "within35": 0.409
     }
    }
   },
   {
    "pool": "asking + sales (what the app uses)",
    "all": {
-    "n": 3419,
-    "median_ratio": 0.99,
-    "median_abs_err": 0.284,
-    "within20": 0.367,
-    "within35": 0.582
+    "n": 3498,
+    "median_ratio": 1.009,
+    "median_abs_err": 0.287,
+    "within20": 0.358,
+    "within35": 0.579
    },
    "by_state": {
     "NSW": {
-     "n": 1674,
-     "median_ratio": 1.001,
-     "median_abs_err": 0.291,
-     "within20": 0.357,
-     "within35": 0.572
+     "n": 1697,
+     "median_ratio": 1.018,
+     "median_abs_err": 0.296,
+     "within20": 0.345,
+     "within35": 0.564
     },
     "NT": {
      "n": 24,
      "median_ratio": 1.061,
-     "median_abs_err": 0.215,
-     "within20": 0.458,
+     "median_abs_err": 0.207,
+     "within20": 0.5,
      "within35": 0.542
     },
     "New South Wales": null,
     "QLD": {
-     "n": 759,
-     "median_ratio": 0.986,
-     "median_abs_err": 0.283,
-     "within20": 0.347,
-     "within35": 0.582
+     "n": 785,
+     "median_ratio": 1.0,
+     "median_abs_err": 0.278,
+     "within20": 0.346,
+     "within35": 0.592
     },
     "Queensland": null,
     "SA": {
-     "n": 85,
-     "median_ratio": 0.965,
-     "median_abs_err": 0.391,
-     "within20": 0.212,
-     "within35": 0.447
+     "n": 88,
+     "median_ratio": 0.99,
+     "median_abs_err": 0.423,
+     "within20": 0.227,
+     "within35": 0.42
     },
     "TAS": {
-     "n": 90,
-     "median_ratio": 1.061,
-     "median_abs_err": 0.22,
-     "within20": 0.422,
-     "within35": 0.644
+     "n": 94,
+     "median_ratio": 1.07,
+     "median_abs_err": 0.223,
+     "within20": 0.404,
+     "within35": 0.66
     },
     "VIC": {
-     "n": 547,
-     "median_ratio": 0.966,
-     "median_abs_err": 0.23,
-     "within20": 0.455,
-     "within35": 0.66
+     "n": 565,
+     "median_ratio": 0.984,
+     "median_abs_err": 0.238,
+     "within20": 0.439,
+     "within35": 0.657
     },
     "Vic": null,
     "Victoria": null,
     "WA": {
-     "n": 235,
-     "median_ratio": 1.015,
-     "median_abs_err": 0.35,
-     "within20": 0.328,
-     "within35": 0.498
+     "n": 240,
+     "median_ratio": 1.03,
+     "median_abs_err": 0.359,
+     "within20": 0.317,
+     "within35": 0.487
     },
     "sa": null
    },
    "by_size": {
     "10-50": {
-     "n": 2151,
-     "median_ratio": 0.997,
-     "median_abs_err": 0.259,
-     "within20": 0.392,
-     "within35": 0.621
+     "n": 2197,
+     "median_ratio": 1.011,
+     "median_abs_err": 0.261,
+     "within20": 0.386,
+     "within35": 0.616
     },
     "50-200": {
-     "n": 764,
-     "median_ratio": 0.952,
-     "median_abs_err": 0.309,
-     "within20": 0.357,
-     "within35": 0.563
+     "n": 772,
+     "median_ratio": 0.996,
+     "median_abs_err": 0.285,
+     "within20": 0.363,
+     "within35": 0.571
     },
     "200-1000": {
-     "n": 364,
-     "median_ratio": 1.013,
-     "median_abs_err": 0.38,
-     "within20": 0.291,
-     "within35": 0.475
+     "n": 383,
+     "median_ratio": 1.02,
+     "median_abs_err": 0.404,
+     "within20": 0.235,
+     "within35": 0.446
     },
     "1000+": {
-     "n": 140,
-     "median_ratio": 0.985,
-     "median_abs_err": 0.497,
-     "within20": 0.221,
-     "within35": 0.364
+     "n": 146,
+     "median_ratio": 0.984,
+     "median_abs_err": 0.448,
+     "within20": 0.226,
+     "within35": 0.411
     }
    },
    "by_source": {
     "farmbuy": {
-     "n": 2073,
-     "median_ratio": 0.982,
-     "median_abs_err": 0.264,
-     "within20": 0.393,
+     "n": 2151,
+     "median_ratio": 1.001,
+     "median_abs_err": 0.261,
+     "within20": 0.389,
      "within35": 0.617
     },
     "fp": {
-     "n": 546,
-     "median_ratio": 1.029,
-     "median_abs_err": 0.355,
-     "within20": 0.317,
-     "within35": 0.493
+     "n": 547,
+     "median_ratio": 1.07,
+     "median_abs_err": 0.358,
+     "within20": 0.305,
+     "within35": 0.484
     },
     "nsw": {
      "n": 800,
-     "median_ratio": 0.999,
+     "median_ratio": 1.015,
      "median_abs_err": 0.307,
-     "within20": 0.334,
-     "within35": 0.551
+     "within20": 0.31,
+     "within35": 0.541
     }
    }
   }
  ],
- "tuned_k": 0.82,
- "tuned_on": "2026-12-14",
- "honest": {
-  "learned_on": "2588 sales before 2026-10-27",
-  "tested_on": "648 newest sales from 2026-10-27",
-  "k": 0.86,
-  "median_ratio": 1.023,
-  "median_abs_err": 0.284,
-  "within20": 0.397,
-  "within35": 0.588,
-  "offer_band_ok": 0.307
- },
+ "tuned_k": 0.78,
+ "tuned_on": "2026-12-21",
  "blend": {
   "w": 0.9,
-  "r": 0.966,
-  "learned_on": "52 watched sales to 2026-12-07",
-  "tested_on": "35 newest watched sales",
+  "r": 0.967,
+  "learned_on": "67 watched sales to 2026-12-10",
+  "tested_on": "45 newest watched sales",
   "old_way": {
-   "n": 35,
-   "median_err": 0.282,
-   "within10": 0.2,
-   "within20": 0.371
+   "n": 45,
+   "median_err": 0.286,
+   "within10": 0.244,
+   "within20": 0.4
   },
   "new_way": {
-   "n": 35,
-   "median_err": 0.045,
-   "within10": 0.829,
-   "within20": 0.914
+   "n": 45,
+   "median_err": 0.044,
+   "within10": 0.778,
+   "within20": 0.911
   },
   "kept": true,
-  "tuned_on": "2026-12-15"
+  "tuned_on": "2026-12-21"
+ },
+ "honest": {
+  "learned_on": "2651 sales before 2026-11-01",
+  "tested_on": "663 newest sales from 2026-11-01",
+  "k": 0.86,
+  "median_ratio": 1.012,
+  "median_abs_err": 0.285,
+  "within20": 0.391,
+  "within35": 0.591,
+  "offer_band_ok": 0.306
  }
 }
