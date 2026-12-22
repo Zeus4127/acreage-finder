@@ -1,6 +1,33 @@
 {
 "alerts": [
 {
+"id": "442254",
+"when": "2026-12-22T18:33+00:00",
+"title": "New block for your rules: Netherby QLD",
+"text": "13 acres, asking $560,000, Growth 43/100, likely sale $550,000",
+"url": "https://farmbuy.com/lot-8-deborah-road-netherby-qld-4650-442254",
+"def": 0,
+"m": {
+"p": 560000.0,
+"a": 12.8,
+"tk": 42,
+"ck": 140,
+"rain": 974,
+"s": "QLD",
+"house": 0,
+"v": "great",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 0,
+"lots": 0,
+"gok": 1,
+"gs": 43,
+"star": 0
+}
+},
+{
 "id": "442227",
 "when": "2026-12-22T07:21+00:00",
 "title": "New block for your rules: Gooramadda VIC",
@@ -10772,34 +10799,7 @@
 "gs": 40,
 "star": 0
 }
-},
-{
-"id": "439775",
-"when": "2026-11-23T07:15+00:00",
-"title": "New block for your rules: Stoters Hill QLD",
-"text": "10 acres, asking $895,000, Growth 34/100, likely sale $820,000",
-"url": "https://farmbuy.com/stoters-hill-qld-4860-439775",
-"def": 0,
-"m": {
-"p": 895000.0,
-"a": 10.1,
-"tk": 8,
-"ck": 98,
-"rain": 3478,
-"s": "QLD",
-"house": 1,
-"v": "good",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 0,
-"stay": 0,
-"lots": 0,
-"gok": 0,
-"gs": 34,
-"star": 0
-}
 }
 ],
-"updated": "2026-12-22T07:21+00:00"
+"updated": "2026-12-22T18:33+00:00"
 }
