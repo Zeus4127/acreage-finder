@@ -15,6 +15,9 @@ if [ ! -e "$WT/.git" ]; then
     git -C "$REPO" worktree add -f --detach "$WT" && git -C "$WT" checkout -q --orphan gh-pages && { git -C "$WT" rm -rq --cached . 2>/dev/null || true; }
     find "$WT" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
   fi
+else
+  # Another computer may have published since this copy was made. Start from the live site, or the push is refused.
+  git -C "$WT" fetch -q origin gh-pages && git -C "$WT" reset -q --hard FETCH_HEAD || { echo "SITE: couldn't fetch the live site; the last good website stays up"; exit 1; }
 fi
 # The website is built from site.html (acreage.html is the phone app's page). A site that fails its check is never published.
 NEW="$(mktemp -d)"; trap 'rm -rf "$NEW"' EXIT
