@@ -2130,6 +2130,7 @@ html body #cResult a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:759px){html body :is(.steps-lite,.steps-lite>*,.ptab,.ptab>*){min-width:0;max-width:100%}
  html body [data-ptp="steps"] .mx-steps{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;overflow:visible!important;margin-inline:0!important;padding-inline:0!important}
  html body .steps-lite{grid-template-columns:minmax(0,1fr)!important}}
+html body #pChart svg{overflow:visible}html body #pChart{padding-top:8px}
 
 </style>
 <script>if(location.protocol==="file:"&&/Android/.test(navigator.userAgent))document.documentElement.classList.add("in-app")</script>
@@ -3245,7 +3246,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-preset]");
 
 // ---- SEARCH
 const PRESETS=[["all","All"],["star","★ Standouts"],["ok","Must-haves ✓"],["path","Growth path"],["great","Great deals"],["new","New"],["drop","Price cuts"],["mine","My rules"]];
-const PAGE_ROWS=matchMedia("(max-width:759px)").matches?12:15;
+const PAGE_ROWS=30;
 let preset=pref.preset||"all",alimit=PAGE_ROWS;
 $("qchips").innerHTML=PRESETS.map(([k,t])=>`<button type="button" class="chip" data-q="${k}">${t}</button>`).join("");
 $("qchips").onclick=e=>{const b=e.target.closest("[data-q]");if(b){setPreset(b.dataset.q)}};
@@ -3450,7 +3451,7 @@ window.__search=()=>{if(preset==="mine"){alimit=PAGE_ROWS;renderSearch()}};
   $("pVerdict").textContent=P.latest.verdict;
   $("pNotes").innerHTML=(P.latest.notes||[]).map(n=>`<li>${esc(n)}</li>`).join("");
   const m=(P.nsw_months||[]).slice(-24);
-  if(m.length>3){const W=640,H=200,pd={l:52,r:10,t:12,b:28},v=m.map(x=>x.ppa),lo=Math.min(...v)*.95,hi=Math.max(...v)*1.05;
+  if(m.length>3){const W=640,H=200,pd={l:matchMedia("(max-width:759px)").matches?72:52,r:10,t:12,b:28},v=m.map(x=>x.ppa),lo=Math.min(...v)*.95,hi=Math.max(...v)*1.05;
     const X=i=>pd.l+i*(W-pd.l-pd.r)/(m.length-1),Y=y=>H-pd.b-(y-lo)/(hi-lo)*(H-pd.t-pd.b);
     const path=m.map((x,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(x.ppa).toFixed(1)).join(" ");
     const ticks=[lo,(lo+hi)/2,hi].map(t=>`<text x="${pd.l-6}" y="${Y(t)+4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".7">$${Math.round(t/1000)}k</text>`).join("");
