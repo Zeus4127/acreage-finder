@@ -1,6 +1,60 @@
 {
 "alerts": [
 {
+"id": "fp78965",
+"when": "2026-12-23T18:33+00:00",
+"title": "New block for your rules: Ravensthorpe WA",
+"text": "94 acres, asking $950,000, Growth 18/100, likely sale $937,000",
+"url": "https://www.farmproperty.com.au/property/78965/4035-hopetoun-ravensthorpe-road-ravensthorpe-wa-6346",
+"def": 0,
+"m": {
+"p": 950000.0,
+"a": 93.9,
+"tk": 216,
+"ck": 564,
+"rain": 425,
+"s": "WA",
+"house": 1,
+"v": "good",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 1,
+"stay": 0,
+"lots": 0,
+"gok": 0,
+"gs": 18,
+"star": 0
+}
+},
+{
+"id": "442336",
+"when": "2026-12-23T18:33+00:00",
+"title": "New block for your rules: Woolsthorpe VIC",
+"text": "93 acres, asking $887,000, Growth 43/100, likely sale $849,000",
+"url": "https://farmbuy.com/96-100-wickham-road-woolsthorpe-vic-3276-442336",
+"def": 0,
+"m": {
+"p": 887000.0,
+"a": 93.3,
+"tk": 18,
+"ck": 186,
+"rain": 719,
+"s": "VIC",
+"house": 0,
+"v": "fair",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 1,
+"lots": 0,
+"gok": 1,
+"gs": 43,
+"star": 0
+}
+},
+{
 "id": "429592",
 "when": "2026-12-23T07:21+00:00",
 "title": "New block for your rules: Stratham WA",
@@ -10745,61 +10799,7 @@
 "gs": 11,
 "star": 0
 }
-},
-{
-"id": "439803",
-"when": "2026-11-23T19:41+00:00",
-"title": "New block for your rules: Green Valley WA",
-"text": "118 acres, asking $2,300,000, Growth 43/100, likely sale $1,206,000",
-"url": "https://farmbuy.com/927-millbrook-road-green-valley-wa-6330-439803",
-"def": 0,
-"m": {
-"p": 2300000.0,
-"a": 118.0,
-"tk": 16,
-"ck": 477,
-"rain": 770,
-"s": "WA",
-"house": 1,
-"v": "over",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 1,
-"stay": 1,
-"lots": 0,
-"gok": 1,
-"gs": 43,
-"star": 0
-}
-},
-{
-"id": "438229",
-"when": "2026-11-23T19:41+00:00",
-"title": "New block for your rules: Sandy Creek VIC",
-"text": "23 acres, asking $550,000, Growth 21/100, likely sale $545,000",
-"url": "https://farmbuy.com/454-sandy-creek-road-sandy-creek-vic-3695-438229",
-"def": 0,
-"m": {
-"p": 550000.0,
-"a": 22.8,
-"tk": 25,
-"ck": 277,
-"rain": 883,
-"s": "VIC",
-"house": 0,
-"v": "good",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 0,
-"stay": 0,
-"lots": 0,
-"gok": 0,
-"gs": 21,
-"star": 0
-}
 }
 ],
-"updated": "2026-12-23T07:21+00:00"
+"updated": "2026-12-23T18:33+00:00"
 }
