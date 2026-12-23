@@ -16,7 +16,10 @@ if [ ! -e "$WT/.git" ]; then
     find "$WT" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
   fi
 fi
-cp acreage.html "$WT/index.html"; cp acreage-data.js history-data.js aus-map.js alerts-feed.json "$WT/"; mkdir -p "$WT/media" && cp media/*.jpg media/CREDITS.md "$WT/media/"
+# The website is built from site.html (acreage.html is the phone app's page). A site that fails its check is never published.
+NEW="$(mktemp -d)"; trap 'rm -rf "$NEW"' EXIT
+python3 -I build_site.py "$NEW" && node checks/check_site.js "$NEW" || { echo "SITE: check failed; the last good website stays up"; exit 1; }
+mkdir -p "$WT/media"; cp "$NEW"/*.html "$NEW"/*.js "$NEW"/*.json "$WT/"; cp "$NEW"/media/* "$WT/media/"
 [ -s android/out/AcreageFinder.apk ] && cp android/out/AcreageFinder.apk "$WT/AcreageFinder.apk"   # the app download link on the site
 touch "$WT/.nojekyll"
 cd "$WT"
