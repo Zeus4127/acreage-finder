@@ -22,7 +22,7 @@ for v, (f, t) in PAGES.items():
         q, n = re.subn(rf'(id="v-{v}") hidden', r"\1", q, count=1)
         if not n: sys.exit(f"build_site: no {v} section in site.html")
         q = re.sub("<title>.*?</title>", f"<title>{t}</title>", q, count=1)
-    open(os.path.join(out, f), "w", encoding="utf-8").write(q)
+    open(os.path.join(out, f), "w", encoding="utf-8", newline="\n").write(q)
 for f in ("acreage-data.js", "history-data.js", "aus-map.js", "alerts-feed.json"):
     shutil.copy(os.path.join(HERE, f), out)
 for f in glob.glob(os.path.join(HERE, "media", "*.jpg")) + [os.path.join(HERE, "media", "CREDITS.md")] + glob.glob(os.path.join(HERE, "site-media", "*")):
