@@ -2297,7 +2297,7 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
     <div class="words4">
       <h2 id="hTitle">Every dot <span class="w5"></span>is land <br>you can buy.</h2>
       <form class="hsearch" id="hSearch" role="search">
-        <label><span>Where</span><input id="hq" list="townL" placeholder="Town, postcode, council" autocomplete="off"></label>
+        <label><span>Where</span><input id="hq" list="townL" placeholder="Town or postcode" autocomplete="off"></label>
         <label><span>Up to</span><select id="hmax"><option value="0">Any price</option><option value="300000">$300k</option><option value="500000">$500k</option><option value="750000">$750k</option><option value="1000000">$1M</option><option value="2000000">$2M</option></select></label>
         <div class="rg" id="hRange"></div>
         <button type="submit" id="go4">Find blocks</button>
@@ -2638,7 +2638,7 @@ function aer(x,cls){
 function thumb(x,cls){return x&&x.lat&&x.lng?aer(x,cls):(cls==="ri-ph"?'<span class="ri-ph aer-none" aria-hidden="true"></span>':"")}
 function fill(el){
   if(el.dataset.on)return;const r=el.getBoundingClientRect();if(r.width<8||r.height<8)return;el.dataset.on="1";
-  const ll=el.dataset.ll.split(",").map(Number),lat=ll[0],lng=ll[1],k=r.width>=420&&(window.devicePixelRatio||1)>1.4?2:1;
+  const ll=el.dataset.ll.split(",").map(Number),lat=ll[0],lng=ll[1],hd=(window.devicePixelRatio||1)>1.4,big=!!el.closest(".bp-aer"),k=hd&&(big||r.width>=420)?2:big?1.5:1;
   const z=Math.min(SRC.sat.max,zoomFor(lat,+el.dataset.ac,r.width,!!el.dataset.ap)+(k>1?1:0)),T=TILE/k,n=2**z,f=tileXY(lat,lng,z),hw=r.width/2/T+.05,hh=r.height/2/T+.05;
   let h="";
   for(let ty=Math.floor(f[1]-hh);ty<=Math.floor(f[1]+hh);ty++)for(let tx=Math.floor(f[0]-hw);tx<=Math.floor(f[0]+hw);tx++){
@@ -2928,7 +2928,7 @@ const newSince=x=>LASTV&&x.first&&x.first>LASTV;
 if(D.scanned){const d=new Date(D.scanned);$("scanned").textContent=L.length.toLocaleString("en-AU")+" tracked · "+L.filter(x=>!gone(x)).length.toLocaleString("en-AU")+" for sale · "+d.toLocaleDateString("en-AU",{day:"numeric",month:"short"})}else $("scanned").textContent="no scan data";
 const live=L.filter(x=>x.p&&!gone(x));
 const deals=live.filter(x=>x.v==="great"||x.v==="good"||x.v==="why");
-$("facts").innerHTML=[[L.length,"blocks tracked, incl. sold"],[live.filter(x=>x.p<=300000).length,"for sale under $300k"],[L.filter(x=>x.gok&&!gone(x)).length,"tick the must-haves"],[live.length?short(median(live.map(x=>x.p/x.a)))+"":"–","median per acre"]].map(f=>`<div><b>${typeof f[0]==="number"?f[0].toLocaleString("en-AU"):f[0]}</b><small>${f[1]}</small></div>`).join("");
+$("facts").innerHTML=[[L.length,"blocks tracked, incl. under offer"],[live.filter(x=>x.p<=300000).length,"for sale under $300k"],[L.filter(x=>x.gok&&!gone(x)).length,"tick the must-haves"],[live.length?short(median(live.map(x=>x.p/x.a)))+"":"–","median per acre"]].map(f=>`<div><b>${typeof f[0]==="number"?f[0].toLocaleString("en-AU"):f[0]}</b><small>${f[1]}</small></div>`).join("");
 function km(a,b){const r=Math.PI/180,dl=(b.lat-a.lat)*r,dg=(b.lng-a.lng)*r,h=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dg/2)**2;return 12742*Math.asin(Math.sqrt(h))}
 function median(a){if(!a.length)return null;a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2}
 $("facts").lastChild.querySelector("b").textContent=live.length?"$"+Math.round(median(live.map(x=>x.p/x.a))).toLocaleString("en-AU"):"–";
@@ -3496,7 +3496,7 @@ function renderHome(){
   const s90=SOLD.filter(c=>c.sold&&(Date.parse(LATEST)-Date.parse(c.sold))<=90*864e5);
   {const ok=(n)=>`<span class="ok">${n}</span>`;$("dpWhen").textContent=(($("scanned")||{}).textContent||"").split("·").pop().trim()||"today";
   $("dpList").innerHTML=[["Blocks scanned",ok(L.length.toLocaleString("en-AU"))],["Asking price shown",ok(Math.round(100*L.filter(x=>x.p).length/Math.max(1,L.length))+"%")],["Likely sale price",ok(Math.round(100*L.filter(x=>x.fair).length/Math.max(1,L.length))+"%")],["Growth scored",ok(Math.round(100*L.filter(x=>x.gs!=null).length/Math.max(1,L.length))+"%")],["Sales to compare",ok(SOLD.length.toLocaleString("en-AU"))],["Page checks",ok("passed")]].map(r=>`<li><span>${r[0]}</span>${r[1]}</li>`).join("")}
-  $("hTiles").innerHTML=[["new",NEWL.length,"new in 3 days"],["drop",DROPS.length,"price drops"],["sold",s90.length,"sold in 90 days"]]
+  $("hTiles").innerHTML=[["new",NEWL.length,"new in 3 days"],["drop",DROPS.length,"price drops"],["sold",s90.length,"sales recorded in 90 days"]]
     .map(([k,n,t])=>`<button type="button" class="tile" data-tile="${k}"><b>${n.toLocaleString("en-AU")}</b><small>${t}</small></button>`).join("");
   const P=D.pulse&&D.pulse.latest;
   if(P){const e=$("hPulse");e.hidden=false;e.innerHTML=`<span><b>Market:</b> ${esc(P.verdict.split(":")[0])}<br><span>${esc(cap((P.verdict.split(":")[1]||"").trim()))}</span></span>`}
@@ -3925,7 +3925,13 @@ function pins(){
   const pick=[];for(const x of stars){if(pick.every(y=>Math.hypot(x.lng-y.lng,x.lat-y.lat)>7))pick.push(x);if(pick.length===3)break}
   // left label for the most western block, bottom right for the most southern, so the lines don't cross
   if(ph)pick.length=Math.min(2,pick.length);pick.sort((a,b)=>a.lng-b.lng);if(!ph&&pick[2]&&pick[2].lat<pick[1].lat)pick.push(pick.splice(1,1)[0]);
-  const H4=h.clientHeight,at=ph?[[W*.04,188],[W*.56,126]]:[[W*.36,H4*.17],[W*.85,H4*(W<1300?.52:.7)],[W*.7,H4*.13]];
+  /* labels sit in open sea, each in the free spot nearest its own block, so no line runs across the country */
+  const H4=h.clientHeight,X=g=>(g-L0)*k+mx,Y=t=>(-9-t)*k+my,wb=h.querySelector(".words4").getBoundingClientRect(),hb=h.getBoundingClientRect(),
+    BW=212,sea=[[127,-34.6],[131.5,-36.2],[134,-38.2],[137,-39.5],[147.4,-37.9],[151.6,-34.5],[154.3,-29],[153.6,-24],[149.5,-17.5],[146.6,-13],[138.2,-11],[119,-15.5],[112,-20],[108.5,-28],[122,-37.5],[150,-41.5]].map(([g,t])=>[Math.max(8,Math.min(X(g),W-BW-10)),Math.max(84,Math.min(Y(t),H4-70))]).filter(([x,y])=>!(x<wb.right-hb.left+14&&x+BW>wb.left-hb.left-14&&y+62>wb.top-hb.top-14));
+  const at=ph?[[W*.04,188],[W*.56,126]]:[[W*.36,H4*.17],[W*.85,H4*(W<1300?.52:.7)],[W*.7,H4*.13]];
+  if(!ph){const P=pick.map(x=>[X(x.lng),Y(x.lat)]),hit=(q,p)=>p[0]>q[0]-14&&p[0]<q[0]+BW+14&&p[1]>q[1]-14&&p[1]<q[1]+72;let best=[1e9,null];
+    const go=(i,u,d)=>{if(d>=best[0])return;if(i===P.length){best=[d,u];return}sea.forEach(q=>{if(hit(q,P[i])||u.some(v=>Math.abs(v[0]-q[0])<BW+10&&Math.abs(v[1]-q[1])<72))return;const cx=Math.max(q[0],Math.min(P[i][0],q[0]+BW)),cy=Math.max(q[1],Math.min(P[i][1],q[1]+58));go(i+1,[...u,q],d+Math.hypot(cx-P[i][0],cy-P[i][1])+(P.some((p,j)=>j!==i&&hit(q,p))?400:0))})};
+    go(0,[],0);if(best[1])best[1].forEach((q,i)=>at[i]=q)}
   pick.forEach((x,i)=>{if(!at[i])return;const a=document.createElement("a");a.className="pin4";a.href="#"+key(x);a.innerHTML=`<b>${money(x.p)}</b>${esc(x.sub)} ${x.s}${ph?"":", "+Math.round(x.a)+" acres"}`;box.append(a);
     const w=a.offsetWidth,ht=a.offsetHeight,ax=Math.min(at[i][0],W-w-10),ay=at[i][1];a.style.left=ax+"px";a.style.top=ay+"px";
     const px=(x.lng-L0)*k+mx,py=(-9-x.lat)*k+my,cx=Math.max(ax,Math.min(px,ax+w)),cy=Math.max(ay,Math.min(py,ay+ht));sv+=`<path d="M${cx} ${cy}L${px} ${py}"/><circle cx="${px}" cy="${py}" r="${ph?5:8}"/>`});
