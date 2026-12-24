@@ -2132,6 +2132,28 @@ html body #cResult a{display:inline-flex;align-items:center;min-height:44px}
  html body .steps-lite{grid-template-columns:minmax(0,1fr)!important}}
 html body #pChart svg{overflow:visible}html body #pChart{padding-top:8px}
 
+/* 24 Dec: home headline clear of the dots */
+@media(min-width:760px){html body .words4 h2{font-size:clamp(56px,6vw,104px)}html body .words4 .w5{display:block}}
+@media(max-width:759px){html body .hero4{height:706px}}
+/* 24 Dec: Search on a phone is a list you can scan, not one big card each */
+@media(max-width:759px){
+ html body #alist .ri,html body #alist .ri.has-ph{grid-template-columns:92px minmax(0,1fr);grid-template-rows:84px auto auto;gap:0 12px;padding:10px;align-items:start}
+ html body #alist .ri>.ri-ph{grid-column:1;grid-row:1;width:92px;height:84px;border-radius:6px 6px 0 0}
+ html body #alist .ri>.gsb{grid-column:1;grid-row:2;width:92px;height:30px;margin:0;border-radius:0 0 6px 6px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:19px!important}
+ html body #alist .ri>.ri-main{grid-column:2;grid-row:1/span 2;padding:0}
+ html body #alist .ri>.ri-p{grid-column:2;grid-row:3;padding:6px 0 0;border:0;flex-wrap:wrap;gap:0 8px}
+ html body #alist .ri>.ri-p b{font-size:23px;line-height:1.15}
+ html body #alist .ri>.ri-note{margin:8px 0 0}
+ html body #alist{gap:10px}
+}
+@media(min-width:761px) and (max-width:999px){
+ html body .hero4{height:880px}
+ html body .words4 h2{white-space:nowrap}html body .words4 h2 br{display:none}html body .words4 .w5{display:inline}
+ html body .words4{bottom:60px}.note4{right:auto;left:clamp(20px,5vw,80px);text-align:left}
+}
+html body #gchart svg{overflow:visible}html body #gchart{padding-top:8px}
+@media(max-width:759px){html body .actbar .go{white-space:normal;flex:1 1 0;min-width:0;line-height:1.1;text-align:center}}
+
 </style>
 <script>if(location.protocol==="file:"&&/Android/.test(navigator.userAgent))document.documentElement.classList.add("in-app")</script>
 
@@ -2162,7 +2184,7 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
     <div class="map4" id="m4"><img src="media/land.jpg" alt="Australia from space, with a dot on every block for sale"><canvas id="c4"></canvas></div>
     <svg class="lines4" id="s4" aria-hidden="true"></svg><div id="pins4"></div><div class="tip4" id="tip4"></div>
     <div class="words4">
-      <h2 id="hTitle">Every dot is land <br>you can buy.</h2>
+      <h2 id="hTitle">Every dot <span class="w5"></span>is land <br>you can buy.</h2>
       <form class="hsearch" id="hSearch" role="search">
         <label><span>Where</span><input id="hq" placeholder="Town, postcode, council" autocomplete="off"></label>
         <label><span>Up to</span><select id="hmax"><option value="0">Any price</option><option value="300000">$300k</option><option value="500000">$500k</option><option value="750000">$750k</option><option value="1000000">$1M</option><option value="2000000">$2M</option></select></label>
@@ -2635,7 +2657,14 @@ window.L5={ok:!!LF,use,get app(){return app},aer,thumb,blockAerial,blockMapBox,b
 <script>
 (function(){
 const D=window.ACREAGE_DATA||{listings:[],guide:{},model:{}};
-const L=D.listings;
+// The same block is sometimes advertised twice (same address, size and price). It shows once, with every ad linked on its page.
+const AKA={},RAWN=D.listings.length;
+const L=(()=>{const g={},nm=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+  D.listings.forEach(x=>{const a=nm(x.addr),k=/^(lot )?\d/.test(a)?[a,x.a,x.p||nm(x.pt),!!x.uo].join("|"):"id"+x.id;(g[k]=g[k]||[]).push(x)});
+  return Object.values(g).map(v=>{if(v.length<2)return v[0];
+    v.sort((a,b)=>(b.bed?1:0)-(a.bed?1:0)||String(b.listed||"").localeCompare(String(a.listed||"")));const m=v[0];m.ads=v.slice(1);
+    ["feats","flags"].forEach(f=>m[f]=[...new Set(v.flatMap(x=>x[f]||[]))]);v.slice(1).forEach(x=>AKA[x.id]=m);return m})})();
+D.listings=L;
 const STATES=["QLD","NSW","VIC","SA","WA","NT","TAS"];
 const VN={why:"Unusually cheap: find out why",great:"Great deal",good:"Good deal",fair:"Fair price",high:"A bit high",over:"Overpriced",none:"No price shown",gone:"Under offer / sold"};
 const FEAT={house:"House or cabin",dam:"Dam",bore:"Bore",creek:"Creek or river",power:"Power",solar:"Solar",shed:"Shed",fenced:"Fenced",bitumen:"Sealed road",rain:"Good rainfall",vendor:"Vendor finance",titles:"More than one title",subdiv:"Mentions subdivision",bush:"Bush block"};
@@ -2646,7 +2675,9 @@ const money=n=>n==null?"–":"$"+Math.round(n).toLocaleString("en-AU");
 const short=n=>n==null?"–":n>=1e6?"$"+(n/1e6).toFixed(n>=1e7?0:2).replace(/\.?0+$/,"")+"M":"$"+Math.round(n/1e3)+"k";
 const acres=a=>(a>=1000?Math.round(a).toLocaleString("en-AU"):(+a.toFixed(1)))+" ac";
 const gone=x=>x.uo||x.sold;
-const byId={};L.forEach(x=>byId[x.id]=x);const SOLD=D.sold||[];SOLD.forEach(x=>byId[x.id]=x);
+// the ad only hints at a price ("High $1m"): show its own words, never a made-up figure
+const noP=x=>x.rough?"No set price":"Price on request",adSays=x=>`Ad says “${x.pt}”`;
+const byId={};L.forEach(x=>byId[x.id]=x);Object.keys(AKA).forEach(i=>byId[i]=AKA[i]);const SOLD=D.sold||[];SOLD.forEach(x=>byId[x.id]=x);
 const vkey=x=>gone(x)?"gone":(x.v||"none");
 // "$250,000", "300k" and "1.2m" all read as numbers; anything else is NaN
 const num=v=>{const m=String(v).replace(/[\s,$]/g,"").match(/^(\d*\.?\d+)(k|m|mil|million)?$/i);return m?+m[1]*(m[2]?(/^k/i.test(m[2])?1e3:1e6):1):NaN};
@@ -2662,6 +2693,7 @@ let pref={dst:"All",dmax:"300000",dmin:"10",dhouse:false,dclean:false,dok:true,t
 try{const sv=JSON.parse(localStorage.getItem("acreage-pref")||"{}");if(sv.pv!==2)delete sv.dmin;Object.assign(pref,sv);pref.pv=2}catch(e){}
 const save=()=>{try{localStorage.setItem("acreage-pref",JSON.stringify(pref))}catch(e){}};
 let WATCH={};try{WATCH=JSON.parse(localStorage.getItem("acreage-watch")||"{}")}catch(e){}
+Object.keys(WATCH).forEach(i=>{if(AKA[i]){const n=AKA[i].id;WATCH[n]=WATCH[n]||WATCH[i];delete WATCH[i]}});
 const saveWatch=()=>{try{localStorage.setItem("acreage-watch",JSON.stringify(WATCH))}catch(e){}};
 let LASTV="";try{LASTV=localStorage.getItem("acreage-lastvisit")||"";localStorage.setItem("acreage-lastvisit",(D.scanned||"").slice(0,10))}catch(e){}
 const newSince=x=>LASTV&&x.first&&x.first>LASTV;
@@ -2907,6 +2939,7 @@ function areaLine(x){
 // card
 function why(x){
   const r=[];
+  if(x.rough)r.push(`The ad gives no set price, only “${x.pt}”. So there is no deal rating or offer figure here. The likely sale price comes from similar blocks alone: ask the agent for the seller's figure.`);
   if(x.v==="why")r.push("This is less than half the low end of what similar blocks nearby ask. Land this cheap usually has a catch: scrub you can't clear, a covenant, no right to build, no legal access, or poor country. Find out which before you get excited.");
   if(x.ratio){const pct=Math.round((1-x.ratio)*100);r.push((pct>=0?`Asking is ${pct}% under what similar blocks usually ask.`:`Asking is ${-pct}% over what similar blocks usually ask.`)+` Likely sale price is about ${money(x.fair)}: blocks here usually sell about ${Math.round((1-(D.ask_to_sale||.82))*100)}% under their asking price.`)}
   if(!x.fair){r.push("This is a big pastoral station. Stations trade as their own market, so there is no fair price for it here.");return r}
@@ -3022,7 +3055,7 @@ let on=new Set(["QLD","NSW","VIC","SA","WA","TAS"]);
 const gc=$("gchips");ORDER.forEach(s=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=s;b.onclick=()=>{on.has(s)?on.delete(s):on.add(s);draw()};gc.appendChild(b)});
 function draw(){
   [...gc.children].forEach(b=>b.setAttribute("aria-pressed",on.has(b.textContent)));
-  const W=640,Hh=300,P={l:56,r:46,t:12,b:30},x0=2004,x1=2025;
+  const W=640,Hh=300,P={l:matchMedia("(max-width:759px)").matches?74:56,r:matchMedia("(max-width:759px)").matches?64:46,t:matchMedia("(max-width:759px)").matches?26:14,b:matchMedia("(max-width:759px)").matches?48:30},x0=2004,x1=2025;
   const series=st.filter(r=>on.has(r.state)).map(r=>({s:r.state,pts:Object.entries(r.path).map(([y,v])=>[+y,pa(v)]).sort((a,b)=>a[0]-b[0])}));
   const ymax=Math.max(1000,...series.flatMap(s=>s.pts.map(p=>p[1])))*1.08;
   const X=y=>P.l+(y-x0)/(x1-x0)*(W-P.l-P.r),Y=v=>Hh-P.b-v/ymax*(Hh-P.t-P.b);
@@ -3030,7 +3063,9 @@ function draw(){
   let g=`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Median farmland price per acre by state">`;
   for(let v=0;v<=ymax;v+=step)g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${P.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)">$${(v/1000).toFixed(v%1000?1:0)}k</text>`;
   [2004,2008,2012,2016,2020,2025].forEach(y=>g+=`<text x="${X(y)}" y="${Hh-10}" text-anchor="middle" font-size="11" fill="var(--muted)">${y}</text>`);
-  series.forEach(se=>{const d=se.pts.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join(" ");g+=`<path d="${d}" fill="none" stroke="${COL[se.s]}" stroke-width="2.2"/>`;se.pts.forEach(p=>g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3" fill="${COL[se.s]}"><title>${se.s} ${p[0]}: ${money(p[1])}/acre</title></circle>`);const l=se.pts[se.pts.length-1];g+=`<text x="${X(l[0])+6}" y="${Y(l[1])+4}" font-size="11" font-weight="700" fill="${COL[se.s]}">${se.s}</text>`});
+  const gap=matchMedia("(max-width:759px)").matches?25:16,ends=series.filter(e=>e.pts.length).map(e=>({s:e.s,y:Y(e.pts[e.pts.length-1][1])+4})).sort((a,b)=>a.y-b.y);
+  ends.forEach((e,i)=>{if(i)e.y=Math.max(e.y,ends[i-1].y+gap)});for(let i=ends.length-1,b=Hh-P.b+4;i>=0;i--){ends[i].y=Math.min(ends[i].y,b);b=ends[i].y-gap}const LY={};ends.forEach(e=>LY[e.s]=e.y);
+  series.forEach(se=>{const d=se.pts.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join(" ");g+=`<path d="${d}" fill="none" stroke="${COL[se.s]}" stroke-width="2.2"/>`;se.pts.forEach(p=>g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3" fill="${COL[se.s]}"><title>${se.s} ${p[0]}: ${money(p[1])}/acre</title></circle>`);const l=se.pts[se.pts.length-1];g+=`<text x="${X(l[0])+6}" y="${LY[se.s]}" font-size="11" font-weight="700" fill="${COL[se.s]}">${se.s}</text>`});
   $("gchart").innerHTML=g+"</svg>";
 }
 draw();
@@ -3134,7 +3169,7 @@ rulesChanged();
 const VIEWS=["home","search","saved","insights","more","compare","how"];
 const navBtns=[...document.querySelectorAll("#bnav [data-v],#dnav [data-v]")];
 const blockKey=x=>"block-"+String(x.id).replace(/[^A-Za-z0-9-]/g,"-");
-const byKey={};L.forEach(x=>byKey[blockKey(x)]=x);
+const byKey={};L.forEach(x=>byKey[blockKey(x)]=x);Object.keys(AKA).forEach(i=>byKey[blockKey({id:i})]=AKA[i]);
 if(window.L5)L5.use({L,byId,esc,short,acres,gone,blockKey,row,setSview,renderSearch}); // Level 5 maps and pictures use these helpers
 let lastList="home";
 function setView(v){
@@ -3206,7 +3241,7 @@ function row(x,note){
   const near=g.city&&g.city[1]<=150?`${g.city[0]} ${g.city[1]} min`:g.hol&&g.hol[1]<=60?`${g.hol[0]} ${g.hol[1]} min`:x.town?`${x.town[0]}`:"";
   return `<a class="ri${window.L5?" has-ph":""}" href="#${blockKey(x)}">${window.L5?L5.thumb(x,"ri-ph"):""}<span class="gsb ${gsClass(x.gs)}" title="Growth score out of 100">${x.gs==null?"–":x.gs}<small>growth</small></span>
    <span class="ri-main"><span class="ri-t">${esc(x.sub)} ${x.s} · ${acres(x.a)}</span><span class="ri-s">${near?esc(near)+" · ":""}${x.fair?"likely sale "+short(x.fair):esc(x.type?x.type.split(",")[0]:"")}</span>${tags.length?`<span class="ri-tags">${tags.slice(0,3).join("")}</span>`:""}</span>
-   <span class="ri-p"><b>${x.p?short(x.p):"–"}</b><small>${x.ppa?money(x.ppa)+"/ac":esc(cut(x.pt,24))}</small></span>${note?`<span class="ri-note">${note}</span>`:""}</a>`}
+   <span class="ri-p"><b>${x.p?short(x.p):x.rough?noP(x):"–"}</b><small>${x.ppa?money(x.ppa)+"/ac":x.rough?esc(adSays(x)):esc(cut(x.pt,24))}</small></span>${note?`<span class="ri-note">${note}</span>`:""}</a>`}
 function card(x){
   const vk=vkey(x),g=x.gx||{},t=[];
   if(x.gstar)t.push('<span class="pill star">★ Standout</span>');else if(x.gok)t.push('<span class="pill v-great">Must-haves ✓</span>');
@@ -3215,7 +3250,7 @@ function card(x){
   const near=g.city&&g.city[1]<=150?`${g.city[0]} · ${g.city[1]} min`:g.hol&&g.hol[1]<=60?`${g.hol[0]} · ${g.hol[1]} min`:x.town?x.town[0]:"";
   return `<a class="pc" href="#${blockKey(x)}">${window.L5?L5.thumb(x,"pc-ph"):""}<span class="pc-top"><span class="pc-st">${esc(x.s)}</span><span class="pc-gs ${gsClass(x.gs)}"><b>${x.gs==null?"–":x.gs}</b>growth</span></span>
   <span class="pc-t">${esc(x.sub)}</span><span class="pc-s">${acres(x.a)}${near?" · "+esc(near):""}</span>
-  <span class="pc-p"><b>${x.p?short(x.p):"–"}</b><small>${x.ppa?money(x.ppa)+"/ac":""}</small></span>
+  <span class="pc-p"><b>${x.p?short(x.p):x.rough?noP(x):"–"}</b><small>${x.ppa?money(x.ppa)+"/ac":x.rough?esc(adSays(x)):""}</small></span>
   <span class="pc-f">${x.fair?"Likely sale <b>"+short(x.fair)+"</b>":"&nbsp;"}</span>
   <span class="pc-tags">${t.slice(0,2).join("")}</span></a>`}
 const cards=(list,empty)=>list.length?list.map(card).join(""):`<div class="empty-row">${empty}</div>`;
@@ -3246,11 +3281,11 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-preset]");
 
 // ---- SEARCH
 const PRESETS=[["all","All"],["star","★ Standouts"],["ok","Must-haves ✓"],["path","Growth path"],["great","Great deals"],["new","New"],["drop","Price cuts"],["mine","My rules"]];
-const PAGE_ROWS=30;
-let preset=pref.preset||"all",alimit=PAGE_ROWS;
+const PAGE_ROWS=30,FIRST_ROWS=matchMedia("(max-width:759px)").matches?10:PAGE_ROWS;
+let preset=pref.preset||"all",alimit=FIRST_ROWS;
 $("qchips").innerHTML=PRESETS.map(([k,t])=>`<button type="button" class="chip" data-q="${k}">${t}</button>`).join("");
 $("qchips").onclick=e=>{const b=e.target.closest("[data-q]");if(b){setPreset(b.dataset.q)}};
-function setPreset(k){preset=k;pref.preset=k;save();alimit=PAGE_ROWS;renderSearch()}
+function setPreset(k){preset=k;pref.preset=k;save();alimit=FIRST_ROWS;renderSearch()}
 function freshSearch(){FIDS.forEach(k=>{const el=$(k);if(el.type==="checkbox")el.checked=FDEF[k];else el.value=FDEF[k]});$("aq").value="";delete SY.search;
   const a=$("l5AreaX");if(a)a.click();$("fPanel").hidden=true;$("fBtn").setAttribute("aria-expanded","false")}
 STATES.forEach(s=>$("as").insertAdjacentHTML("beforeend",`<option>${s}</option>`));
@@ -3261,8 +3296,8 @@ const l5f=(x,f)=>{const ft=x.feats||[],g=x.gx||{},cr=ft.includes("creek")||!!g.m
   if(+f.acity&&!(g.city&&g.city[1]<=+f.acity))return false;if(+f.ags&&!(x.gs!=null&&x.gs>=+f.ags))return false;return true};
 const FDEF={as:"",amax:"0",amin:"0",av:"",awater:"",acity:"0",ags:"0",asort:"ratio",ahouse:false,aclean:false,agone:false};
 const sf=pref.sf||{};FIDS.forEach(k=>{const el=$(k),v=k in sf?sf[k]:FDEF[k];if(el.type==="checkbox")el.checked=!!v;else el.value=v;
-  el.addEventListener("change",()=>{alimit=PAGE_ROWS;renderSearch()})});
-$("aq").addEventListener("input",()=>{alimit=PAGE_ROWS;renderSearch()});
+  el.addEventListener("change",()=>{alimit=FIRST_ROWS;renderSearch()})});
+$("aq").addEventListener("input",()=>{alimit=FIRST_ROWS;renderSearch()});
 $("fBtn").onclick=()=>{const p=$("fPanel");p.hidden=!p.hidden;$("fBtn").setAttribute("aria-expanded",!p.hidden)};
 $("fDone").onclick=()=>{$("fPanel").hidden=true;$("fBtn").setAttribute("aria-expanded","false")};
 $("fReset").onclick=()=>{freshSearch();setPreset("all")};
@@ -3316,6 +3351,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(
 
 // ---- COMPARE: up to 3 blocks side by side
 let CMP=[];try{CMP=JSON.parse(localStorage.getItem("acreage-cmp")||"[]")}catch(e){}
+CMP=[...new Set(CMP.map(i=>AKA[i]?String(AKA[i].id):i))];
 const saveCmp=()=>{try{localStorage.setItem("acreage-cmp",JSON.stringify(CMP))}catch(e){};drawCmpBar()};
 function drawCmpBar(){const n=CMP.filter(i=>byId[i]).length,b=$("cmpbar");b.hidden=n<2||!["home","search","saved"].includes(curView)||location.hash.startsWith("#block");b.textContent=`Compare ${n} blocks →`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;const i=String(b.dataset.c);
@@ -3328,7 +3364,7 @@ function renderCompare(){
   const g=x=>x.gx||{},yn=v=>v?'<span class="yes">Yes</span>':'<span class="no">No</span>';
   const rowsC=[["Asking",x=>x.p?short(x.p):"–"],["Likely sale",x=>x.fair?short(x.fair):"–"],["Open offer at",x=>x.offer?short(x.offer):"–"],["Walk away above",x=>x.walk?short(x.walk):"–"],
     ["Size",x=>acres(x.a)],["Per acre",x=>x.ppa?money(x.ppa):"–"],["Growth score",x=>x.gs==null?"–":`<b>${x.gs}</b>/100`],["Ticks must-haves",x=>yn(x.gok)],["Standout",x=>yn(x.gstar)],
-    ["Price verdict",x=>VN[vkey(x)]],["Growth path",x=>g(x).path&&g(x).path.length?esc(g(x).path[0].split(":")[0]):"–"],
+    ["Price verdict",x=>x.rough&&vkey(x)==="none"?"Rough price only":VN[vkey(x)]],["Growth path",x=>g(x).path&&g(x).path.length?esc(g(x).path[0].split(":")[0]):"–"],
     ["Nearest city",x=>g(x).city?`${esc(g(x).city[0])} ${g(x).city[1]} min`:"–"],["Holiday area",x=>g(x).hol?`${esc(g(x).hol[0])} ${g(x).hol[1]} min`:"–"],["Town",x=>g(x).town?`${esc(g(x).town[0])} ${g(x).town[1]} min`:"–"],
     ["Water",x=>{const f=x.feats||[];return f.includes("creek")||f.includes("river")||g(x).mapcreek?"Creek or river":f.includes("dam")||f.includes("bore")?"Dam or bore":"–"}],
     ["Rain a year",x=>x.rain?x.rain+" mm":"–"],["Risks",x=>{const c=x.chk||{},r=[...(g(x).bad||[]),c.flood&&"mapped flood area",c.fire&&"bushfire prone",c.veg&&"protected vegetation",c.burnt&&"burnt recently",c.scl&&"strategic cropping land"].filter(Boolean);return r.length?esc([...new Set(r)].join(", ")):"None found"}],["For sale",x=>x.dom!=null?(x.dom<45?x.dom+" days":Math.round(x.dom/30.4)+" months"):"–"],
@@ -3386,7 +3422,7 @@ function blockPage(x){
   const vk=vkey(x),g=x.gx||{},t=myTake(x),W=ticksFor(x),yes=W.filter(w=>w[0]),no=W.filter(w=>!w[0]);
   const name=(x.addr||"").replace(/,?\s*(QLD|NSW|VIC|SA|WA|TAS|NT)\s*\d{4}$/,"")||x.sub;
   const pills=[x.gstar?'<span class="pill star">★ Standout</span>':x.gok?'<span class="pill v-great">Ticks your must-haves</span>':'<span class="pill v-none">Misses a must-have</span>',
-    `<span class="pill v-${vk}">${VN[vk]}</span>`,`<span class="pill st">${x.s}</span>`,(g.path&&g.path.length)?'<span class="pill star">Growth path</span>':"",(isNew(x)||newSince(x))?'<span class="pill v-great">New</span>':"",x.drop?`<span class="pill v-high">Cut ${short(x.drop[0])} → ${short(x.drop[1])}</span>`:""].join("");
+    `<span class="pill v-${vk}">${x.rough&&vk==="none"?"Rough price only":VN[vk]}</span>`,`<span class="pill st">${x.s}</span>`,(g.path&&g.path.length)?'<span class="pill star">Growth path</span>':"",(isNew(x)||newSince(x))?'<span class="pill v-great">New</span>':"",x.drop?`<span class="pill v-high">Cut ${short(x.drop[0])} → ${short(x.drop[1])}</span>`:""].join("");
   const kf=[["Size",acres(x.a)],["Likely sale",x.fair?short(x.fair):"–"],["Per acre",x.ppa?money(x.ppa):"–"],["Offer from",x.offer?short(x.offer):"–"],["Walk away",x.walk?short(x.walk):"–"],["For sale",x.dom!=null?(x.dom<45?x.dom+" days":Math.round(x.dom/30.4)+" mths"):"–"]]
     .map(([a,b])=>`<div><small>${a}</small><span>${b}</span></div>`).join("");
   const take=t?`<div class="take"><b>${esc(t.head.replace(/^[^A-Za-z]+/,""))}</b>${t.good.length?`<div class="minis">${t.good.slice(0,5).map(s=>`<span class="mini">${esc(s)}</span>`).join("")}</div>`:""}${t.bad.length?`<div class="minis">${t.bad.slice(0,5).map(s=>`<span class="mini bad">${esc(s)}</span>`).join("")}</div>`:""}</div>`:"";
@@ -3416,11 +3452,11 @@ function blockPage(x){
   const area=[placeLine(x),areaLine(x)].join("");
   // listing
   const tags=(x.feats||[]).map(f=>`<span class="tag">${FEAT[f]||f}</span>`).join("")+(x.flags||[]).map(f=>`<span class="tag bad">${FLAG[f]||f}</span>`).join("");
-  const listing=(tags?`<div class="tags">${tags}</div>`:"")+(x.desc?`<p class="desc">${esc(x.desc)}</p>`:"")+`<div class="muted" style="font-size:16px">${x.ag?esc(x.ag)+" · ":""}${esc(x.pt||"")}${x.q!=null?" · how complete the listing is: "+x.q+"/100":""}</div>`;
+  const listing=(tags?`<div class="tags">${tags}</div>`:"")+(x.desc?`<p class="desc">${esc(x.desc)}</p>`:"")+`<div class="muted" style="font-size:16px">${x.ag?esc(x.ag)+" · ":""}${esc(x.pt||"")}${x.q!=null?" · how complete the listing is: "+x.q+"/100":""}</div>`+(x.ads?`<div class="loc"><b>Also advertised:</b> ${x.ads.map(o=>`<a href="${esc(o.u)}" target="_blank" rel="noopener">${o.ag?esc(o.ag.trim()):"another ad"}${o.listed?", since "+fmon(o.listed):""}</a>${o.desc&&o.desc!==x.desc?`: “${esc(o.desc)}”`:""}`).join("<br>")}<br>Same address, size and price, so the block is listed once here.</div>`:"");
   const before=`<ol class="plain">${AGENT_QS.map(q=>`<li>${q}</li>`).join("")}</ol><div class="loc"><b>Before you offer:</b> look at it on Google Maps satellite, drive the road in, get a title search (about $30), ring the council about the zone and any approvals, and book a building and pest check if there's a house.</div>`;
   return `<div class="bp-bar"><button type="button" class="back" onclick="history.length>1?history.back():location.hash='home'">Back</button></div>
   <div class="bp-hero"><div class="bp-head"><div class="pills">${pills}</div><h2>${esc(name)}</h2><div class="bp-loc">${esc(x.sub)} ${x.s} ${esc(x.pc)}${x.lga?" · "+esc(x.lga)+" council":""}${x.type?" · "+esc(x.type.split(",")[0]):""}</div>
-   <div class="bp-price"><b>${x.p?short(x.p):"Price on request"}</b><span>${esc(cut(x.pt,60))}</span></div></div>
+   <div class="bp-price"><b>${x.p?short(x.p):noP(x)}</b><span>${x.rough?esc(adSays(x)):esc(cut(x.pt,60))}</span></div></div>
   <div class="kf">${kf}</div></div>${window.L5?L5.blockAerial(x):""}${take}${priceRuler(x)}
   <div class="tabs2" role="tablist">${["Overview","Price","Area","Checklist","Workings"].map((t,i)=>`<button type="button" role="tab" data-tab="${i}" aria-selected="${i===0}">${t}</button>`).join("")}</div>
   <div class="tabp" data-p="0">
@@ -3439,12 +3475,12 @@ function blockPage(x){
   </div><div class="tabp" data-p="4" hidden>
   ${blockMethod(x)}
   </div>
-  <div class="actbar"><div class="ab-sum"><small>Asking</small><b>${x.p?short(x.p):"Price on request"}</b>${x.fair?`<div class="ab-kv"><span>Likely sale</span><b>${short(x.fair)}</b></div>`:""}${x.offer?`<div class="ab-kv"><span>Open your offer at</span><b>${short(x.offer)}</b></div><div class="ab-kv"><span>Walk away above</span><b>${short(x.walk)}</b></div>`:""}${x.gs!=null?`<div class="ab-kv"><span>Growth score</span><b>${x.gs}/100</b></div>`:""}</div><a class="go" href="${esc(x.u)}" target="_blank" rel="noopener">Open the listing ↗</a><button type="button" class="watch" data-w="${esc(x.id)}" aria-pressed="${!!WATCH[x.id]}">${WATCH[x.id]?"★ Saved":"☆ Save"}</button><button type="button" class="watch cmpbtn" data-c="${esc(x.id)}" aria-pressed="${CMP.includes(String(x.id))}">${CMP.includes(String(x.id))?"✓ Comparing":"Compare"}</button>${window.L5?L5.shareBtn(x):""}${x.ag?`<p class="ab-ag">Listed by ${esc(x.ag)}</p>`:""}</div>`;
+  <div class="actbar"><div class="ab-sum"><small>Asking</small><b>${x.p?short(x.p):noP(x)}</b>${x.fair?`<div class="ab-kv"><span>Likely sale</span><b>${short(x.fair)}</b></div>`:""}${x.offer?`<div class="ab-kv"><span>Open your offer at</span><b>${short(x.offer)}</b></div><div class="ab-kv"><span>Walk away above</span><b>${short(x.walk)}</b></div>`:""}${x.gs!=null?`<div class="ab-kv"><span>Growth score</span><b>${x.gs}/100</b></div>`:""}</div><a class="go" href="${esc(x.u)}" target="_blank" rel="noopener">Open the listing ↗</a><button type="button" class="watch" data-w="${esc(x.id)}" aria-pressed="${!!WATCH[x.id]}">${WATCH[x.id]?"★ Saved":"☆ Save"}</button><button type="button" class="watch cmpbtn" data-c="${esc(x.id)}" aria-pressed="${CMP.includes(String(x.id))}">${CMP.includes(String(x.id))?"✓ Comparing":"Compare"}</button>${window.L5?L5.shareBtn(x):""}${x.ag?`<p class="ab-ag">Listed by ${esc(x.ag)}</p>`:""}</div>`;
 }
 
 
 $("hSearch").addEventListener("submit",e=>{e.preventDefault();freshSearch();$("aq").value=$("hq").value.trim();$("amax").value=$("hmax").value;setPreset("all");go("search")});
-window.__search=()=>{if(preset==="mine"){alimit=PAGE_ROWS;renderSearch()}};
+window.__search=()=>{if(preset==="mine"){alimit=FIRST_ROWS;renderSearch()}};
 // market pulse and track record
 (function(){
   const P=D.pulse;if(!P||!P.latest)return;$("pulseBox").hidden=false;
@@ -3542,7 +3578,7 @@ function homeCharts(){homeCounts();pageReads();
 }
 function methodCards(){
   const B=D.bt,A=L.filter(x=>!gone(x));
-  const steps=[["Scan",`${L.length.toLocaleString("en-AU")} listings read every day from Farmbuy and Farm Property`],["Check",`Each scan must pass data and page checks before the site updates`],["Locate",`Drive times, towns, hospitals, water, rain, slope, flood, fire and zoning for each block`],["Score",`Growth score from 25 years of sales: cheap, not yet boomed, near a city or holiday town`],["Price",`Likely sale price from the 12 most similar blocks, real sales counted first`],["Publish",`Only when every check passes; the last good version stays up otherwise`]];
+  const steps=[["Scan",`${RAWN.toLocaleString("en-AU")} listings read every day from Farmbuy and Farm Property`],["Check",`Each scan must pass data and page checks before the site updates`],["Locate",`Drive times, towns, hospitals, water, rain, slope, flood, fire and zoning for each block`],["Score",`Growth score from 25 years of sales: cheap, not yet boomed, near a city or holiday town`],["Price",`Likely sale price from the 12 most similar blocks, real sales counted first`],["Publish",`Only when every check passes; the last good version stays up otherwise`]];
   const pipe=fig("The daily process","From listing to score, every morning",`<ol class="pipe">${steps.map(([a,b],i)=>`<li><span>${String(i+1).padStart(2,"0")}</span><b>${a}</b><small>${b}</small></li>`).join("")}</ol>`);
   const acc=B?fig("How accurate is the likely sale price?",`Tested on the ${esc(String(B.tested_on).replace(/\d{4}-\d\d-\d\d/g,fdate))}, priced only with older sales`,hbars([{l:"Within 20%",v:B.within20},{l:"Within 35%",v:B.within35},{l:"In the offer range",v:B.offer_band_ok}],pct,1)+`<div class="kv"><span>Typical miss</span><b>${pct(B.median_abs_err)}</b><span>On average</span><b>${Math.abs(Math.round((1-B.median_ratio)*100))}% ${B.median_ratio<1?"under":"over"}</b></div>`,
     `Rural land is hard to price: no two blocks are alike and few sell. Use the likely sale price as a guide for your opening offer, then check the agent's recent sales nearby.`):"";
@@ -3642,7 +3678,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";")
 const h=$("h4"),m=$("m4"),c=$("c4");let k=1,mx=0,my=0,W=0,placed=[];
 function layout(){
   W=h.clientWidth;if(!W)return false;const ph=W<=760;
-  const mw=ph?W*1.04:Math.min(W*.86,(h.clientHeight-74)*43.75/35.4);mx=ph?-W*.02:W-mw-Math.max(0,(W-mw)*.08);my=ph?20:8;
+  const mw=ph?W*1.04:W<1000?Math.min(W*.86,680):Math.min(W*.86,(h.clientHeight-74)*43.75/35.4);mx=ph?-W*.02:W-mw-Math.max(0,(W-mw)*.08);my=ph?2:8;
   Object.assign(m.style,{width:mw+"px",left:mx+"px",top:my+"px"});k=mw/DEG;
   const dp=Math.max(2,devicePixelRatio||1),H=mw*1580/1920;c.width=mw*dp;c.height=H*dp;const g=c.getContext("2d");g.setTransform(dp,0,0,dp,0,0);
   /* every block gets its own spot on a fine honeycomb, so the crowded east coast reads as a texture instead of a white crust */
