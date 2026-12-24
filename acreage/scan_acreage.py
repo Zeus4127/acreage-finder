@@ -58,9 +58,18 @@ def search_state(code):
     return out
 
 NUM = r"\$?\s*(\d[\d,]*(?:\.\d+)?)\s*(k|m|mil|million)?\b"
-def parse_price(t):
-    """Lowest sensible dollar figure in a price string, or None."""
+# "High $1m", "Low to mid $2m", "Mid $800,000's", "the $900k's": a rough band, not a price. "High $1m" means close to
+# $2m, so reading it as $1,000,000 made dear blocks look like great deals.
+ROUGH = re.compile(r"\b(?:high|upper|mid|middle|low|lower|early|late)\b[\s-]*(?:end\s+of\s+)?(?:the\s+)?(?:\$\s*\d|\d[\d,.]*\s*(?:k|m|mil|million)(?:['’]?s)?\b|\d{3},?\d{3}\b)"
+                   r"|\$?\d[\d,.]*\s*(?:k|m|mil|million)?['’]s\b|\$?\d[\d,.]*\s*(?:k|m|mil|million)s\b", re.I)
+def rough_price(t):
+    """True when the ad only gives a rough price band, so there is no clear figure to read."""
+    return bool(ROUGH.search(html.unescape(t or "")))
+
+def parse_price(t, rough_ok=False):
+    """Lowest sensible dollar figure in a price string, or None (also None for a rough band, see ROUGH)."""
     if not t: return None
+    if not rough_ok and rough_price(t): return None
     t = html.unescape(t).lower().replace("–", "-")
     if re.search(r"\b(priced from|from \$|lots? from|per lot|each|per block|lots? \d+\s*(?:&|and|,)\s*\d+|\blot\s*\d+[a-z]?\s*[:\-–]?\s*\$)", t): return None
     if re.search(r"\bper\s*(acre|ac|ha|hectare)\b|/\s*(ac|acre|ha)\b|per week|/wk|p\.?w\b", t): return None
@@ -545,6 +554,10 @@ def track_history(rows, scanned, sold_by_id):
     for r in rows:
         h = hist.setdefault(r["id"], {"first": today, "prices": []})
         h["last"] = today; h.pop("gone", None); seen.add(r["id"])
+        if rough_price(r.get("pt")):   # an older scan read "High $1m" as $1,000,000: take that figure out again
+            wrong = parse_price(r["pt"], rough_ok=True)
+            h["prices"] = [e for e in h["prices"] if e[1] != wrong]
+            if h.get("ask") == wrong: h.pop("ask", None)
         if r["p"] and (not h["prices"] or h["prices"][-1][1] != r["p"]): h["prices"].append([today, r["p"]])
         h.update(sub=r["sub"], s=r["s"], a=r["a"], u=r["u"])
         if r["p"] and r.get("cfair"): h.update(ask=r["p"], cfair=r["cfair"], lfair=r.get("fair"))   # kept so later sales can teach the price model
@@ -585,6 +598,7 @@ def main():
             for k in ("fair", "cfair", "ratio", "v", "offer", "walk", "comps", "cids", "lvl", "lo", "hi", "nsold", "drop"): r.pop(k, None)
             r["flags"] = [f for f in r.get("flags") or [] if f != "station"]
             if r.get("pt"): r["p"] = parse_price(r["pt"])
+            if rough_price(r.get("pt")): r.pop("hist", None)
             low = ((r.get("desc") or "") + " " + (r.get("pt") or "")).lower()   # pick up flag rules added since the scan
             for k, _, rx, _ in FLAGS:
                 if re.search(rx, low) and k not in r["flags"]: r["flags"].append(k)
@@ -617,7 +631,7 @@ def main():
         cp = os.path.join(HERE, "details-cache.json")
         try: cache = json.load(open(cp))
         except Exception: cache = {}
-        todo = [r for r in rows if r["p"] and r["p"] <= DETAIL_MAX]
+        todo = [r for r in rows if (r["p"] or (rough_price(r["pt"]) and parse_price(r["pt"], rough_ok=True)) or DETAIL_MAX + 1) <= DETAIL_MAX]
         print("Reading", len(todo), "detail pages (", sum(1 for r in todo if r["id"] in cache), "cached )")
         for i, r in enumerate(todo, 1):
             d = cache.get(r["id"])
@@ -851,6 +865,9 @@ def finish(rows, scanned, keep_prev=True):
         if r.get("minlot_ha"):
             lots = int((r["a"] / 2.471) // r["minlot_ha"])
             r["lots"] = lots if lots >= 2 else 0
+    for r in rows:   # the page says "rough price only" instead of showing a figure
+        if rough_price(r.get("pt")): r["rough"] = 1
+        else: r.pop("rough", None)
     priced = [r for r in rows if r["p"]]
     model = fit(priced)
     sold = load_sold()
