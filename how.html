@@ -2153,6 +2153,117 @@ html body #pChart svg{overflow:visible}html body #pChart{padding-top:8px}
 }
 html body #gchart svg{overflow:visible}html body #gchart{padding-top:8px}
 @media(max-width:759px){html body .actbar .go{white-space:normal;flex:1 1 0;min-width:0;line-height:1.1;text-align:center}}
+/* ===== SEARCH MAP: the whole screen is the map, with the blocks beside it ===== */
+html body .mp-stage{position:relative;min-width:0}
+html body .mp-b{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border:0;border-radius:6px;background:var(--surface);color:var(--ink);font:700 16px/1.2 B,sans-serif;cursor:pointer;white-space:nowrap}
+html body .mp-b[aria-pressed="true"],html body .mp-b.on{background:var(--navy);color:var(--cream);box-shadow:inset 0 0 0 2px var(--cream)!important}
+html body .mp-sel{padding-right:4px}html body .mp-sel span{font-weight:600}
+html body .mp-sel select{border:0;background:transparent;color:inherit;font:700 16px B,sans-serif;min-height:44px;width:auto;padding:0 28px 0 4px}
+html body .mp-b:focus-visible,html body .mp-sel:focus-within{outline:3px solid var(--navy);outline-offset:2px}
+html body .mp-bt{display:flex;flex-wrap:wrap;gap:8px}html body .mp-bt .btn{min-height:46px;flex:1 1 auto}
+html body .mp-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:16px;font-weight:600;color:var(--ink)}
+html body .mp-legend span{display:inline-flex;align-items:center;gap:7px}html body .mp-legend i{width:15px;height:15px;border-radius:50%;border:1.5px solid #062f37;flex:none}
+html body .mp-lab{width:0!important;height:0!important}
+html body .mp-lab span{position:absolute;transform:translate(-50%,calc(-100% - 7px));padding:6px 9px;border-radius:6px;font:700 16px/1.1 B,sans-serif;white-space:nowrap;box-shadow:0 1px 5px #0009}
+html body .mp-lab:hover{z-index:9999!important}html body .mp-lab:is(:hover,:focus-visible) span{outline:3px solid #fff}
+html body .mp-card{background:var(--navy);color:var(--cream);border-radius:12px;padding:18px}
+html body .mp-card h3{font:800 28px/1 BC,sans-serif;margin:0 0 14px;color:var(--cream)}
+html body .mp-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px}
+html body .mp-st b{display:block;font:800 29px/1 BC,sans-serif;white-space:nowrap}html body .mp-st small{font-size:16px;line-height:1.2;color:#fbeed3d9;white-space:nowrap}
+html body .mp-card .mp-bt{margin-top:16px}html body .mp-card .btn.ghost{color:var(--cream);box-shadow:inset 0 0 0 1.5px #fbeed380}
+html body #lmapList .rows{margin-top:12px}html body #mpMore{width:100%;margin-top:12px;min-height:46px}
+html body .mp-go{min-height:44px}html body .mapon .mp-go,html body .mapon>.sumstrip,html body .mapon>#amore{display:none!important}
+html body #v-search.mapon{display:grid}html body #v-search.mapon[hidden]{display:none}
+html body .rbar .rb2{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+@media(max-width:999px){
+ html body #v-search.mapon{grid-template-columns:minmax(0,1fr);gap:10px 0;align-content:start}
+ html body #v-search.mapon>*{margin-block:0;min-width:0}html body #v-search.mapon>.searchbar{margin-top:12px}
+ html body #v-search.mapon>.pg-band{order:3}html body #v-search.mapon>:is(#aChartsW){order:4}html body #v-search.mapon>#amap{order:1}
+ html body #lmapWrap{display:grid;gap:12px}html body .mp-stage{display:grid;gap:10px}
+ html body .mp-tools{display:contents}html body .mp-stage{grid-template-columns:1fr 1fr}html body .mp-stage>*{grid-column:1/-1}html body .mp-tools .mp-b{justify-content:center;min-width:0;white-space:normal}html body .mp-key{display:contents}html body .mp-sel{grid-column:1/-1;order:4}html body .mp-sel select{flex:1}html body .mp-legend{grid-column:1/-1;order:1;gap:5px 14px}html body .mp-stage>.lmap{order:2}html body .mp-b{border:1.5px solid var(--line2)}html body #mpDraw,html body .mp-b.on{border-color:transparent}
+ html body #v-search .lmap{height:clamp(340px,calc(100svh - 330px),620px)}
+}
+@media(min-width:1000px){
+ html body #v-search.mapon{width:auto;margin-inline:calc(50% - 50vw);grid-template-columns:392px minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);column-gap:0;row-gap:0;grid-auto-rows:auto;padding:0;align-items:start}
+ html body #v-search.mapon>*{grid-column:1!important}
+ html body #v-search.mapon>.searchbar{grid-row:1;margin:14px 16px 10px;display:flex}
+ html body #v-search.mapon>.qchips{grid-row:2;margin:0 16px 8px;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ html body #v-search.mapon>.qchips .chip{flex:none}
+ html body #v-search.mapon>.rbar{grid-row:3;margin:0 16px 10px}
+ html body #v-search.mapon #fBtn{display:inline-flex;align-items:center}
+ html body #v-search.mapon>#amap,html body #v-search.mapon #lmapWrap{display:contents}
+ html body #v-search.mapon .mp-stage{grid-column:2;grid-row:1/5;height:calc(100vh - 66px);min-height:560px}
+ html body #v-search.mapon .lmap{height:100%;max-height:none;border-radius:0}
+ html body #v-search.mapon #lmapList{grid-column:1;grid-row:4;height:0;min-height:100%;overflow-y:auto;padding:2px 16px 18px;scrollbar-width:thin}
+ html body #v-search.mapon .mp-key{position:absolute;z-index:800;left:16px;bottom:36px;background:var(--surface);border-radius:8px;padding:4px 15px 12px;max-width:min(720px,calc(100% - 100px));box-shadow:0 2px 10px #062f3766}html body .mp-key .mp-sel{padding:0;background:none}
+ html body #v-search.mapon .l5-note{position:absolute;z-index:830;left:16px;right:16px;top:78px;margin:0}
+ html body #v-search.mapon .leaflet-top.leaflet-right{margin:6px 6px 0 0}
+ html body #v-search.mapon>#fPanel{display:grid!important;position:relative;top:auto;grid-column:2!important;grid-row:1/5;align-self:start;justify-self:start;z-index:850;margin:76px 0 0 16px;width:min(560px,calc(100% - 32px));max-height:calc(100vh - 170px);overflow:auto;box-shadow:0 8px 30px #062f3780}
+ html body #v-search.mapon>#fPanel[hidden]{display:none!important}
+ html body #v-search.mapon>#fPanel .grid2{grid-template-columns:1fr 1fr}html body #v-search.mapon>#fPanel #fDone{display:inline-flex}
+ html body #v-search.mapon>.pg-band{grid-column:1/-1!important;grid-row:5;margin:0}
+ html body #v-search.mapon>#aChartsW{grid-column:1/-1!important;grid-row:6;margin:18px max(20px,calc(50vw - 680px)) 0}
+ html body #v-search.mapon .ausov{grid-column:1/-1;grid-row:7;margin:12px max(20px,calc(50vw - 680px)) 24px}
+}
+
+/* the block rows beside the map: small picture, name, price under it */
+html body #lmapList .ri,html body #lmapList .ri.has-ph{display:grid;grid-template-columns:92px minmax(0,1fr);grid-template-rows:84px auto auto;gap:0 12px;padding:12px;align-items:start;background:var(--surface)}
+html body #lmapList .ri>.ri-ph{display:block!important;grid-column:1;grid-row:1;width:92px;height:84px;border-radius:6px 6px 0 0}
+html body #lmapList .ri>.gsb{grid-column:1;grid-row:2;width:92px;height:30px;margin:0;border-radius:0 0 6px 6px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:19px!important}
+html body #lmapList .ri>.gsb>small{font-size:16px!important}
+html body #lmapList .ri>.ri-main{grid-column:2;grid-row:1/span 2;padding:0}
+html body #lmapList .ri .ri-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+html body #lmapList .ri>.ri-p{grid-column:2;grid-row:3;padding:6px 0 0;border:0;text-align:left;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px}
+html body #lmapList .ri>.ri-p b{font-size:23px;line-height:1.15}
+html body #lmapList .ri-t{display:block;-webkit-line-clamp:none;overflow:visible}
+html body #lmapList .ri:is(:hover,:focus-visible){background:#fff4dc}
+/* the page band sits under the map here, so it is a slim strip */
+html body #v-search.mapon>.pg-band .mx-w{padding-block:20px;align-items:center}
+html body #v-search.mapon>.pg-band :is(.mx-ey,.pg-l){display:none}html body #v-search.mapon>.pg-band .pg-h{font-size:44px}
+/* no hairlines between satellite tiles at half zooms */
+html body #lmap .leaflet-tile[style*="width: 256px"]{width:256.8px!important;height:256.8px!important;mix-blend-mode:normal!important}
+@media(max-width:759px){html body .mp-go .mp-w{display:none}html body .mp-b.mp-go{padding-inline:12px}html body #v-search.mapon>#aChartsW{margin-bottom:16px}html body .rbar .rb2{flex-wrap:nowrap;gap:8px}html body #v-search.mapon>.pg-band .mx-w{padding-block:16px}}
+@media(min-width:1000px) and (max-width:1279px){html body .words4 .mx-ctas .app-only-web{display:none}}
+html body .leaflet-popup-content-wrapper,html body .leaflet-popup-tip{background:var(--surface)}
+html body .leaflet-popup .leaflet-popup-close-button{width:44px;height:44px;font-size:24px;line-height:40px;color:var(--ink)}html body .leaflet-popup-content{margin:14px 40px 14px 18px}
+@media(max-width:759px){html body #v-search.mapon>.pg-band .pg-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}html body .mx-fg>:nth-child(3){grid-row:2/span 2;grid-column:2}html body .mx-fg{grid-template-rows:auto auto 1fr}}
+html body .mp-town{width:0!important;height:0!important}html body .mp-town span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:700 16px/1 B,sans-serif;color:#fff;text-shadow:0 0 3px #062f37,0 0 3px #062f37,0 1px 5px #062f37,0 0 9px #062f37}
+html body #v-search.mapon>.pg-band .pg-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:760px){html body #v-search.mapon>.pg-band .mx-w{display:block}html body #v-search.mapon .pg-read{display:grid;grid-template-columns:repeat(4,1fr)}}
+html body #v-search.mapon>.qchips{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),#0002);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),#0002)}
+html body #lmap{background:#33463f}html body .mp-lab span{outline:1.5px solid #fbeed3b3}
+@media(max-width:999px){html body #v-search.mapon>.searchbar{position:static}}
+html body .mp-count{display:none}
+@media(max-width:999px){html body .mp-count{display:block;position:absolute;z-index:700;border:0;cursor:pointer;min-height:46px;background:var(--navy);color:var(--cream);font:700 16px/1 B,sans-serif;border-radius:6px;padding:14px 12px;order:2;grid-row:auto;margin:10px 0 0 10px;align-self:start;justify-self:start}html body .mp-stage>:is(.lmap,.mp-count){grid-row:4}html body .mp-stage>.mp-legend,html body .mp-key>.mp-legend{grid-row:3}html body .mp-key>.mp-sel{grid-row:5}html body .mp-stage>.l5-note{grid-row:6}}
+@media(max-width:759px){html body.mapv:has(#v-search:not([hidden])) .top .live{display:none}html body.mapv #v-search .lmap{height:clamp(340px,calc(100svh - 292px),620px)}}
+@media(min-width:1000px){html body .mp-card{padding:14px 16px}html body .mp-card h3{font-size:25px;margin-bottom:10px}html body .mp-st{gap:8px 12px}html body .mp-st b{font-size:25px}html body .mp-card .mp-bt{margin-top:11px}html body .mp-card .btn{min-height:44px;padding-block:6px}}
+
+/* ---- the distance slider, on Home and Search ---- */
+html body .rg{flex:1 1 100%;min-width:0;color:var(--ink);padding:4px 9px 0}
+html body .rg>label{display:flex!important;flex-wrap:wrap;justify-content:space-between;gap:0 12px;align-items:baseline;border:0!important;padding:0!important;margin:0;font:600 16px/1.3 B,sans-serif;color:var(--ink)}
+html body .rg .rg-l{font:600 16px/1.3 B,sans-serif!important}html body .rg .rg-v{font:700 18px/1.3 B,sans-serif}html body .rg .rg-v small{font:600 16px/1.3 B,sans-serif;color:var(--muted)}
+html body .rg input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;min-height:44px;margin:0;padding:0;border:0;background:transparent;cursor:pointer;touch-action:pan-y}
+html body .rg input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--gold) var(--f,100%),#d3bd8b var(--f,100%))}
+html body .rg input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--gold) var(--f,100%),#d3bd8b var(--f,100%))}
+html body .rg input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:var(--navy);border:4px solid var(--surface);box-shadow:0 1px 6px #062f3780}
+html body .rg input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--navy);border:4px solid var(--surface);box-shadow:0 1px 6px #062f3780}
+html body .rg input[type=range]:focus-visible{outline:3px solid var(--navy);outline-offset:-4px;border-radius:8px}
+html body .rg-m{margin:-4px 0 6px;font:600 16px/1.3 B,sans-serif;color:#a5331a}html body .rg-m[hidden]{display:none}html body .rg-m.nt{color:var(--muted);font-weight:400}html body .mapon .rg-m.nt{display:none}
+html body :is(#aq,#hq)::-webkit-calendar-picker-indicator{display:none!important}
+html body #v-search .searchbar{flex-wrap:wrap}html body #v-search .searchbar>#aq{flex:1 1 0;min-width:0}
+html body .words4 .hsearch{flex-wrap:wrap}html body .words4 .hsearch .rg{order:3;padding:8px 16px 0;border-top:1px solid var(--line);margin-top:6px}
+.lines4 ellipse{fill:#fbeed326;stroke:#fbeed3;stroke-width:3}.near4 #pins4,.near4 .lines4 path,.near4 .lines4 path+circle{opacity:0;pointer-events:none}
+html body .mp-km{width:0!important;height:0!important}html body .mp-km span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:var(--navy);color:var(--cream);font:700 17px/1 B,sans-serif;padding:9px 13px;border-radius:6px}
+html body .mp-card p{margin:10px 0 0;font-size:16px;line-height:1.3;color:#fbeed3d9}
+@media(max-width:999px){html body #v-search.mapon>:is(.qchips,.rbar){order:-1}html body #v-search.mapon>.searchbar{margin-top:0}}
+@media(max-width:759px){html body .words4 .hsearch .rg{order:0;padding:6px 10px 0;margin-top:4px}html body .words4 .hsearch button{margin-top:0}html body .hero4{height:776px}}
+@media(max-width:999px){html body .mp-stage{align-content:start}html body .mp-stage>.mp-legend,html body .mp-key>.mp-legend{grid-row:1!important}html body .mp-stage>:is(.lmap,.mp-count){grid-row:2!important}html body .mp-key>.mp-sel{grid-row:3!important}html body .mp-stage>.l5-note{grid-row:4!important}}
+@media(min-width:1000px) and (max-width:1279px){html body .words4 .hsearch{width:590px}}
+html body .rbar .l5-chip{white-space:nowrap}
+@media(min-width:760px) and (max-width:999px){html body .words4 .hsearch{width:min(780px,90vw)}}
+html body .mapon .rbar .l5-chip{display:none}
+@media(max-width:999px){html body .mp-count:not(:disabled)::after{content:" \203A";font-size:20px;line-height:.8}}
+@media(max-width:759px){html body.mapv #v-search .lmap{height:clamp(320px,calc(100svh - 402px),620px)}}
 
 </style>
 <script>if(location.protocol==="file:"&&/Android/.test(navigator.userAgent))document.documentElement.classList.add("in-app")</script>
@@ -2186,8 +2297,9 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
     <div class="words4">
       <h2 id="hTitle">Every dot <span class="w5"></span>is land <br>you can buy.</h2>
       <form class="hsearch" id="hSearch" role="search">
-        <label><span>Where</span><input id="hq" placeholder="Town, postcode, council" autocomplete="off"></label>
+        <label><span>Where</span><input id="hq" list="townL" placeholder="Town, postcode, council" autocomplete="off"></label>
         <label><span>Up to</span><select id="hmax"><option value="0">Any price</option><option value="300000">$300k</option><option value="500000">$500k</option><option value="750000">$750k</option><option value="1000000">$1M</option><option value="2000000">$2M</option></select></label>
+        <div class="rg" id="hRange"></div>
         <button type="submit" id="go4">Find blocks</button>
       </form>
       <div class="mx-ctas"><a class="mx-btn" href="search.html" data-preset="star">See top picks</a><a class="mx-btn line" href="search.html" data-preset="all">Browse every block</a><a class="mx-btn line app-only-web" href="https://zeus4127.github.io/acreage-finder/AcreageFinder.apk" rel="noopener">Get the Android app</a></div>
@@ -2226,8 +2338,9 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
 <section class="view" id="v-search" hidden aria-label="Search">
   <div class="pg-band bleed"><div class="mx-w"><div><p class="mx-ey light">Search</p><h2 class="pg-h">Find your <em>block</em>.</h2><p class="pg-l">Every rural block of 10 acres and up. Filter by price, size and state, or start from a shortlist.</p></div><div class="pg-read" id="sRead"></div></div></div>
   <div class="searchbar">
-    <input type="search" id="aq" placeholder="Town, postcode or agent" aria-label="Search by town, postcode or agent">
+    <input type="search" id="aq" list="townL" autocomplete="off" placeholder="Town, postcode or agent" aria-label="Search by town, postcode or agent"><datalist id="townL"></datalist>
     <button type="button" class="fbtn" id="fBtn" aria-expanded="false" aria-controls="fPanel">Filters<span id="fCount"></span></button>
+    <div class="rg" id="sRange"></div>
   </div>
   <div class="qchips" id="qchips" role="group" aria-label="Quick filters"></div>
   <div class="panel filt" id="fPanel" hidden>
@@ -2559,10 +2672,10 @@ function baseMap(el,which,key){
     ly.on("tileload",()=>{ok++;wrap.classList.remove("l5-notiles")});
     ly.on("tileerror",e=>{
       if(k==="sat"&&e.tile&&!e.tile.dataset.f&&e.coords.z<=SRC.sat2.max){e.tile.dataset.f="1";e.tile.src=SRC.sat2.u(e.coords.z,e.coords.x,e.coords.y);return}
-      bad++;if(!ok&&bad>=4){wrap.classList.add("l5-notiles");const ov=el$("amapOvW");if(ov&&wrap.id==="lmapWrap")ov.open=true}});
+      bad++;if(!ok&&bad>=4){wrap.classList.add("l5-notiles");const ov=el$("amapOvW");if(ov&&el.id==="lmap")ov.open=true}});
     return ly};
   const layers={street:mk("street"),sat:mk("sat")};let cur=null,tog=null;
-  const set=k=>{if(!layers[k])k="street";if(cur)m.removeLayer(layers[cur]);cur=k;layers[k].addTo(m);P[key]=k;saveP();if(tog)tog.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ly===k)))};
+  const set=k=>{if(!layers[k])k="street";if(cur)m.removeLayer(layers[cur]);cur=k;layers[k].addTo(m);P[key]=k;saveP();if(key==="m")setTimeout(()=>{labels();under()},0);if(tog)tog.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ly===k)))};
   const T=LF.Control.extend({options:{position:"topright"},onAdd(){
     tog=LF.DomUtil.create("div","l5-tog");tog.innerHTML='<button type="button" data-ly="street">Map</button><button type="button" data-ly="sat">Satellite</button>';
     LF.DomEvent.disableClickPropagation(tog);tog.addEventListener("click",e=>{const b=e.target.closest("[data-ly]");if(b)set(b.dataset.ly)});return tog}});
@@ -2575,40 +2688,152 @@ function pins(grp,list){
   list.filter(x=>x.lat&&x.lng).sort((a,b)=>(a.gstar?2:a.gok?1:0)-(b.gstar?2:b.gok?1:0)).forEach(x=>{
     const st=x.gstar?{radius:7,color:c.navy,weight:2,fillColor:c.gold,fillOpacity:1}:x.gok?{radius:5.5,color:"#fff",weight:1.5,fillColor:c.ok,fillOpacity:.95}:{radius:4.5,color:"#fff",weight:1,fillColor:"#5F7387",fillOpacity:.9};
     const mk=LF.circleMarker([x.lat,x.lng],st);mk.afx=x;grp.addLayer(mk)})}
-function popHtml(xs){
-  return `<div class="l5-pop">${xs.slice(0,5).map(x=>`<a href="#${blockKey(x)}"><b>${esc(x.sub)} ${x.s} · ${acres(x.a)}</b><span>${x.p?short(x.p):"Price on request"}${x.fair?" · likely sale "+short(x.fair):""}</span><span>${x.gs!=null?"Growth "+x.gs+"/100":"No growth score yet"}${x.gstar?" · ★ Standout":x.gok?" · Must-haves ✓":""}${x.approx?" · spot is approximate":""}</span><em>Open this block →</em></a>`).join("")}${xs.length>5?`<div class="more">and ${xs.length-5} more right here. Zoom in, or use the list under the map.</div>`:""}</div>`}
+function popHtml(xs,k=5){
+  return `<div class="l5-pop">${xs.slice(0,k).map(x=>`<a href="#${blockKey(x)}"><b>${esc(x.sub)} ${x.s} · ${acres(x.a)}</b><span>${x.p?short(x.p):"Price on request"}${x.fair?" · likely sale "+short(x.fair):""}</span><span>${x.gs!=null?"Growth "+x.gs+"/100":"No growth score yet"}${x.gstar?" · ★ Standout":x.gok?" · Must-haves ✓":""}${x.approx?" · spot is approximate":""}</span><em>Open this block →</em></a>`).join("")}${xs.length>k?`<div class="more">and ${xs.length-k} more right here. Zoom in to see them apart.</div>`:""}</div>`}
 function popAt(m,e,list){ // several blocks can share one spot (a town centre), so a tap lists every block under the finger
   const p=m.latLngToContainerPoint(e.latlng),near=[];
   for(const x of list){if(!x.lat||!x.lng)continue;const q=m.latLngToContainerPoint([x.lat,x.lng]),d=(q.x-p.x)**2+(q.y-p.y)**2;if(d<=169)near.push([d,x])}
-  near.sort((a,b)=>a[0]-b[0]);const xs=near.length?near.map(n=>n[1]):[e.layer.afx];
-  LF.popup({maxWidth:290,autoPanPadding:[16,16]}).setLatLng(e.layer.getLatLng()).setContent(popHtml(xs)).openOn(m)}
+  near.sort((a,b)=>e.own?(b[1]===e.layer.afx)-(a[1]===e.layer.afx)||a[0]-b[0]:a[0]-b[0]);const xs=near.length?near.map(n=>n[1]):[e.layer.afx];
+  const S=m===sm,big=desk();LF.popup({maxWidth:S&&!big?240:290,maxHeight:S?m.getSize().y-(big?230:130):null,autoPanPaddingTopLeft:[16,S?(big?130:70):16],autoPanPaddingBottomRight:[S?70:16,16]}).setLatLng(e.layer.getLatLng()).setContent(popHtml(xs,xs.length<3?2:e.own?1:S?3:5)).openOn(m)}
 
-// the Search map
-let sm=null,sgrp=null,slist=[],ssig=null,area=null,needFit=false;
+const TOWNS="-32.168,150.893,Aberdeen,0|-34.921,138.589,Adelaide,2|-24.207,151.899,Agnes Water,0|-38.462,144.092,Aireys Inlet - Fairhaven,0|-20.280,148.715,Airlie Beach - Cannonvale,0|-34.997,117.877,Albany,0|-36.050,146.949,Albury,1|-37.194,145.709,Alexandra,0|-19.336,146.601,Alice River,0|-23.757,133.891,Alice Springs,2|-18.696,146.299,Allingham,0|-28.838,153.442,Alstonville,0|-34.503,139.045,Angaston,0|-34.636,138.651,Angle Vale,0|-38.410,144.182,Anglesea,0|-32.781,152.102,Anna Bay - Boat Harbour,1|-38.753,143.667,Apollo Bay,0|-34.202,150.789,Appin,0|-37.282,142.934,Ararat,0|-30.512,151.666,Armidale,1|-30.065,153.194,Arrawarra,0|-17.265,145.482,Atherton,0|-34.326,115.153,Augusta,0|-13.345,141.730,Aurukun,0|-37.087,143.473,Avoca,0|-19.573,147.400,Ayr,0|-17.343,145.921,Babinda,0|-37.668,144.427,Bacchus Marsh,1|-37.823,147.618,Bairnsdale,1|-34.150,138.418,Balaklava,0|-34.987,138.837,Balhannah,0|-37.598,144.228,Ballan,0|-37.566,143.842,Ballarat,1|-28.858,153.566,Ballina,1|-38.385,145.116,Balnarring - Balnarring Beach,0|-34.636,143.559,Balranald,0|-10.894,142.394,Bamaga,0|-28.686,153.524,Bangalow,0|-38.048,144.179,Bannockburn,0|-36.188,146.950,Baranduda,1|-24.852,152.466,Bargara - Innes Park,1|-34.289,150.577,Bargo,0|-35.623,144.132,Barham,0|-34.248,140.469,Barmera,0|-35.906,145.691,Barooga,0|-30.384,150.607,Barraba,0|-35.088,150.562,Basin View,1|-35.718,150.193,Batemans Bay,1|-33.415,149.583,Bathurst,1|-35.520,148.147,Batlow,0|-27.134,153.046,Beachmere,0|-41.200,146.815,Beaconsfield,0|-37.999,145.412,Beaconsfield Upper,0|-27.970,152.998,Beaudesert,0|-37.430,143.383,Beaufort,0|-41.157,146.816,Beauty Point,0|-36.364,146.690,Beechworth,0|-26.862,152.944,Beerwah,0|-36.680,149.838,Bega,0|-30.452,152.899,Bellingen,0|-36.551,145.989,Benalla,0|-36.757,144.285,Bendigo,1|-36.432,150.063,Bermagui,0|-34.277,140.608,Berri,0|-36.368,148.831,Berridale,0|-34.773,150.685,Berry,0|-37.475,144.961,Beveridge,0|-24.395,150.512,Biloela,0|-29.870,150.566,Bingara,0|-33.158,115.691,Binningup,0|-33.626,150.296,Blackheath,0|-23.581,148.886,Blackwater,0|-33.530,149.250,Blayney,0|-38.214,145.338,Blind Bight,0|-33.721,150.380,Blue Mountains,0|-36.910,149.238,Bombala,0|-27.066,153.167,Bongaree - Woorim,0|-31.588,152.838,Bonny Hills,0|-28.003,152.677,Boonah,0|-34.444,148.720,Boorowa,0|-36.312,140.768,Bordertown,0|-30.093,145.937,Bourke,0|-20.023,148.233,Bowen,0|-33.576,150.625,Bowen Mountain,0|-34.477,150.441,Bowral - Mittagong,1|-35.441,149.795,Braidwood,0|-32.657,151.356,Branxton,0|-33.958,116.120,Bridgetown,0|-40.999,147.389,Bridport,0|-36.729,146.957,Bright,0|-27.475,153.012,Brisbane,2|-37.213,145.048,Broadford,0|-31.964,141.456,Broken Hill,1|-17.945,122.223,Broome,1|-35.843,150.175,Broulee - Mossy Point,0|-28.553,153.548,Brunswick Heads,0|-32.407,152.208,Bulahdelah,0|-31.666,116.026,Bullsbrook,0|-33.339,115.676,Bunbury,1|-24.889,152.323,Bundaberg,0|-34.658,150.298,Bundanoon,0|-34.086,151.152,Bundeena,0|-35.252,149.442,Bungendore,0|-38.093,145.722,Bunyip,0|-24.778,152.406,Burnett Heads,0|-41.064,145.896,Burnie - Somerset,0|-34.176,142.197,Buronga,0|-25.188,152.609,Burrum Heads,0|-33.664,115.326,Busselton,0|-34.258,150.532,Buxton (NSW),0|-28.652,153.602,Byron Bay,1|-16.898,145.721,Cairns,2|-31.133,150.950,Calala,1|-35.007,150.703,Callala Bay,1|-24.002,151.201,Calliope,0|-34.822,150.559,Cambewarra Village,1|-27.710,151.865,Cambooya,0|-31.640,152.797,Camden Haven,1|-38.236,143.146,Camperdown,0|-35.303,149.107,Canberra,2|-33.563,148.665,Canowindra,0|-38.527,145.336,Cape Woolamai,0|-33.554,115.564,Capel,0|-18.264,146.025,Cardwell,0|-24.875,113.665,Carnarvon,0|-28.863,153.048,Casino,0|-37.591,141.405,Casterton,0|-37.070,144.214,Castlemaine,1|-27.863,152.985,Cedar Grove,0|-27.882,153.000,Cedar Vale,0|-32.133,133.685,Ceduna,0|-33.366,151.429,Central Coast,1|-32.830,151.348,Cessnock,0|-26.407,146.255,Charleville,0|-20.069,146.268,Charters Towers,0|-26.289,151.936,Cherbourg,0|-25.236,152.276,Childers,0|-36.154,146.595,Chiltern,0|-26.745,150.632,Chinchilla,0|-38.312,146.419,Churchill,0|-33.840,138.614,Clare,0|-22.828,147.641,Clermont,0|-27.933,151.909,Clifton,0|-20.696,140.507,Cloncurry,0|-31.499,145.836,Cobar,0|-38.324,143.074,Cobden,0|-35.917,145.650,Cobram,0|-30.312,153.096,Coffs Harbour,0|-35.809,144.219,Cohuna,0|-38.350,143.587,Colac,1|-33.356,116.163,Collie,0|-20.553,147.844,Collinsville,0|-34.402,150.486,Colo Vale,1|-33.086,147.147,Condobolin,0|-29.011,134.774,Coober Pedy,0|-15.476,145.248,Cooktown,0|-34.816,147.201,Coolamon,0|-25.974,152.985,Cooloola Village,0|-36.233,149.134,Cooma,0|-31.273,149.276,Coonabarabran,0|-30.962,148.381,Coonamble,0|-26.415,152.908,Cooroy,0|-34.638,148.026,Cootamundra,0|-28.993,153.280,Coraki,0|-30.028,153.198,Corindi Beach,0|-38.415,145.431,Corinella,0|-38.433,145.445,Coronet Bay,0|-36.007,146.373,Corowa,0|-36.197,147.900,Corryong,0|-33.850,115.097,Cowaramup,0|-38.456,145.238,Cowes,0|-33.839,148.673,Cowra,0|-35.011,138.727,Crafers - Bridgewater,0|-37.416,143.895,Creswick,0|-34.460,149.467,Crookwell,0|-27.265,152.055,Crows Nest,0|-33.354,138.206,Crystal Brook,0|-34.919,150.760,Culburra Beach - Orient Point,0|-35.666,147.042,Culcairn,0|-28.822,153.535,Cumbalum,1|-43.161,147.077,Cygnet,0|-26.984,152.809,D'Aguilar,0|-27.179,151.255,Dalby,0|-36.169,150.115,Dalmeny,0|-20.664,116.711,Dampier,0|-12.444,130.934,Darwin,2|-27.199,152.819,Dayboro,0|-37.349,144.140,Daylesford - Hepburn Springs,0|-41.526,146.657,Deloraine,0|-35.543,144.955,Deniliquin,0|-32.389,150.681,Denman,0|-34.968,117.353,Denmark,0|-17.329,123.662,Derby,0|-41.196,146.346,Devonport,1|-37.624,144.708,Diggers Rest,0|-36.454,142.031,Dimboola,0|-42.852,147.630,Dodges Ferry - Lewisham,0|-36.369,142.988,Donald,0|-33.577,115.820,Donnybrook (WA),0|-17.941,138.827,Doomadgee,0|-30.341,152.710,Dorrigo,0|-34.186,150.714,Douglas Park,0|-38.123,145.846,Drouin,1|-28.675,114.615,Drummond Cove,1|-38.173,144.562,Drysdale - Clifton Springs,1|-32.245,148.611,Dubbo,1|-32.406,151.750,Dungog,0|-33.610,115.099,Dunsborough,1|-22.585,148.346,Dysart,0|-36.137,144.747,Echuca,1|-37.054,149.905,Eden,0|-23.535,148.163,Emerald,1|-23.281,150.801,Emu Park,0|-27.243,152.414,Esk,0|-33.844,121.893,Esperance,1|-35.068,147.354,Estella,1|-26.482,152.947,Eumundi,0|-36.754,145.571,Euroa,0|-41.570,147.249,Evandale,0|-29.111,153.421,Evans Head,0|-41.308,146.959,Exeter (Tas.),0|-21.948,114.127,Exmouth,0|-37.790,144.555,Eynesbury,0|-27.456,152.657,Fernvale,0|-32.747,152.167,Fingal Bay,1|-35.645,145.571,Finley,0|-18.195,125.569,Fitzroy Crossing,0|-27.807,152.958,Flagstone,0|-10.434,105.674,Flying Fish Cove,0|-33.385,148.006,Forbes,0|-35.156,147.461,Forest Hill (NSW),0|-32.193,152.520,Forster - Tuncurry,1|-38.654,146.204,Foster,0|-31.036,152.874,Frederickton,1|-34.454,138.812,Freeling,0|-33.565,150.781,Freemans Reach,0|-12.024,135.573,Galiwinku,0|-33.650,151.043,Galston,0|-38.090,145.678,Garfield,0|-27.567,152.277,Gatton,0|-34.600,138.735,Gawler (SA),0|-25.625,151.613,Gayndah,0|-38.166,144.357,Geelong,0|-37.952,145.551,Gembrook,0|-41.106,146.828,George Town,0|-28.771,114.647,Geraldton,1|-34.743,150.827,Gerringong,0|-31.704,148.651,Gilgandra,0|-37.480,144.593,Gisborne,1|-23.866,151.245,Gladstone (Qld),1|-26.908,152.964,Glass House Mountains,0|-29.737,151.731,Glen Innes,0|-33.535,150.770,Glossodia,0|-32.015,151.960,Gloucester,0|-27.972,153.351,Gold Coast,0|-35.428,149.234,Googong,0|-35.504,138.801,Goolwa,0|-28.530,150.293,Goondiwindi,0|-17.105,145.775,Gordonvale,0|-34.748,149.728,Goulburn,1|-27.482,151.888,Gowrie Junction,0|-23.456,150.459,Gracemere,1|-29.710,152.933,Grafton,1|-38.402,145.537,Grantville - Pioneer Bay,0|-34.911,150.730,Greenwell Point,0|-33.898,148.155,Grenfell,0|-32.676,151.392,Greta,0|-34.276,146.056,Griffith,1|-32.362,149.534,Gulgong,0|-29.492,153.231,Gulmarrad,0|-12.324,133.042,Gunbalanya (Oenpelli),0|-35.065,148.108,Gundagai,0|-30.966,150.240,Gunnedah,0|-16.659,139.178,Gununa,0|-30.225,151.673,Guyra,0|-26.200,152.668,Gympie,1|-41.505,147.066,Hadspen,0|-35.026,138.808,Hahndorf,0|-32.071,152.534,Hallidays Point - Black Head,0|-37.732,142.028,Hamilton,0|-20.353,148.960,Hamilton Island,0|-34.557,148.362,Harden - Murrumburrah,0|-31.878,152.670,Harrington,0|-33.080,115.903,Harvey,0|-32.661,152.184,Hawks Nest ,0|-34.514,144.838,Hay,0|-21.297,149.274,Hay Point,0|-37.662,145.523,Healesville,0|-36.925,144.714,Heathcote,0|-34.187,150.990,Helensburgh,0|-25.292,152.813,Hervey Bay,1|-37.979,146.787,Heyfield,0|-38.138,141.630,Heywood,0|-27.457,151.941,Highfields,0|-34.354,150.493,Hill Top,0|-33.489,145.530,Hillston,0|-42.846,147.349,Hobart,2|-35.721,147.318,Holbrook,0|-19.662,147.416,Home Hill,0|-36.734,142.192,Horsham,1|-25.318,152.561,Howard,0|-35.983,146.634,Howlong,0|-43.023,147.052,Huonville,0|-29.406,153.353,Iluka,0|-18.661,146.145,Ingham,0|-17.527,146.026,Innisfail,0|-29.781,151.114,Inverell,0|-38.635,145.722,Inverloch,0|-27.788,153.370,Jacobs Well,1|-34.645,150.777,Jamberoo,0|-33.204,138.608,Jamestown,0|-27.846,153.029,Jimboomba,0|-36.419,148.619,Jindabyne,0|-35.957,146.892,Jindera,0|-29.640,152.925,Junction Hill,1|-34.861,147.572,Junee,0|-30.305,115.047,Jurien Bay,0|-33.964,137.707,Kadina,0|-27.710,114.170,Kalbarri,0|-30.759,121.461,Kalgoorlie - Boulder,1|-31.212,121.623,Kambalda West,0|-32.858,149.975,Kandos,0|-34.337,138.916,Kapunda,0|-20.750,116.814,Karratha,1|-32.651,151.960,Karuah,1|-33.683,117.551,Katanning,0|-14.463,132.276,Katherine,0|-31.077,152.799,Kempsey,1|-27.539,152.460,Kensington Grove - Regency Downs,0|-35.739,143.929,Kerang,0|-34.660,150.849,Kiama,0|-26.942,152.556,Kilcoy,0|-37.293,144.956,Kilmore,0|-26.551,151.845,Kingaroy,1|-37.532,145.350,Kinglake,0|-35.661,137.621,Kingscote,0|-27.475,151.824,Kingsthorpe,0|-36.836,139.849,Kingston SE,0|-38.198,145.491,Koo Wee Rup,0|-35.638,144.124,Koondrook,0|-28.084,152.849,Kooralbyn,0|-31.053,151.055,Kootingal,0|-38.295,142.367,Koroit,0|-38.435,145.821,Korumburra,0|-15.773,128.741,Kununurra,0|-16.824,145.625,Kuranda,1|-33.554,150.668,Kurrajong,0|-32.810,151.472,Kurri Kurri,0|-36.317,145.048,Kyabram,0|-37.249,144.456,Kyneton,0|-28.622,152.997,Kyogle,0|-27.635,152.399,Laidley,0|-33.291,146.377,Lake Cargelligo,0|-31.557,152.844,Lake Cathie,0|-37.869,147.991,Lakes Entrance,0|-37.278,144.729,Lancefield,0|-26.816,152.966,Landsborough,1|-38.269,145.568,Lang Lang,0|-38.022,144.401,Lara,0|-41.235,146.421,Latrobe,1|-41.440,147.137,Launceston,1|-34.551,146.405,Leeton,0|-41.361,147.058,Legana,1|-32.734,152.032,Lemon Tree Passage,1|-28.803,153.590,Lennox Head,1|-38.478,145.951,Leongatha,0|-38.187,144.467,Leopold,0|-34.605,138.599,Lewiston,0|-29.429,147.979,Lightning Ridge,0|-28.819,153.293,Lismore (NSW),1|-33.481,150.159,Lithgow,1|-35.075,117.870,Little Grove,1|-34.900,138.880,Lobethal,0|-27.778,153.103,Logan Village,0|-41.601,147.122,Longford,0|-23.439,144.273,Longreach,0|-38.112,145.770,Longwarry,1|-38.538,143.976,Lorne,0|-27.461,152.566,Lowood,0|-34.449,140.576,Loxton,0|-34.601,138.881,Lyndoch,0|-37.416,144.584,Macedon,1|-21.103,149.175,Mackay,1|-30.711,152.917,Macksville,0|-29.457,153.205,Maclean,0|-27.611,153.360,Macleay Island,0|-37.960,146.985,Maffra,0|-32.750,151.587,Maitland (NSW),0|-34.374,137.672,Maitland (SA),0|-17.349,145.601,Malanda,0|-36.992,144.069,Maldon,0|-26.767,152.847,Maleny,0|-35.787,150.227,Malua Bay,1|-30.749,150.724,Manilla,0|-12.057,134.237,Maningrida,0|-34.245,116.152,Manjimup,0|-34.908,139.304,Mannum,0|-37.053,146.090,Mansfield,0|-17.002,145.424,Mareeba,0|-33.958,115.075,Margaret River,0|-43.032,147.267,Margate,0|-21.147,148.954,Marian,0|-25.536,152.693,Maryborough (Qld),1|-37.045,143.738,Maryborough (Vic.),0|-35.207,138.588,McLaren Flat,0|-35.217,138.543,McLaren Vale,0|-35.181,138.759,Meadows,0|-32.740,151.870,Medowie,0|-37.893,145.077,Melbourne,2|-37.694,144.581,Melton,0|-34.168,142.062,Merbein,1|-26.756,153.104,Meridan Plains,0|-36.886,149.910,Merimbula,0|-27.418,151.895,Meringandan West,0|-31.483,118.266,Merredin,0|-32.141,150.361,Merriwa,0|-37.878,147.849,Metung,0|-22.813,148.700,Middlemount,0|-35.512,138.719,Middleton,1|-42.794,147.529,Midway Point,0|-34.194,142.154,Mildura,0|-26.657,150.190,Miles,0|-12.101,134.911,Milingimbi,0|-37.753,145.655,Millgrove,0|-37.595,140.336,Millicent,0|-27.879,151.264,Millmerran,0|-35.319,150.435,Milton,1|-21.162,148.870,Mirani,0|-38.398,146.166,Mirboo North,0|-36.091,144.730,Moama,1|-38.179,146.272,Moe - Newborough,0|-33.093,148.862,Molong,0|-24.866,151.120,Monto,0|-26.762,152.968,Mooloolah,1|-34.068,137.578,Moonta,0|-30.641,115.999,Moora,0|-24.709,152.262,Moore Park,0|-22.000,148.040,Moranbah,0|-29.478,149.841,Moree,0|-33.095,151.490,Morisset - Cooranbong,1|-38.079,142.816,Mortlake,0|-35.914,150.079,Moruya,0|-38.230,146.420,Morwell,0|-34.549,150.382,Moss Vale,0|-16.468,145.375,Mossman,0|-35.073,138.873,Mount Barker (SA),0|-34.628,117.665,Mount Barker (WA),0|-36.730,147.159,Mount Beauty - Tawonga,0|-35.353,138.610,Mount Compass,0|-27.637,153.250,Mount Cotton,0|-37.825,140.781,Mount Gambier,1|-20.711,139.499,Mount Isa,1|-23.631,150.391,Mount Morgan,0|-24.571,149.978,Moura,0|-32.597,149.569,Mudgee,1|-23.192,150.788,Mulambin,1|-28.554,153.489,Mullumbimby,0|-35.989,146.000,Mulwala,0|-32.293,115.993,Mundijong,0|-25.585,151.301,Mundubbera,0|-26.237,151.936,Murgon,0|-35.120,139.276,Murray Bridge,1|-34.973,149.007,Murrumbateman,0|-28.333,153.405,Murwillumbah,0|-32.273,150.891,Muswellbrook,1|-36.562,146.735,Myrtleford,0|-36.789,145.155,Nagambie,0|-35.035,138.911,Nairne,0|-26.632,152.957,Nambour,0|-30.654,152.989,Nambucca Heads,0|-26.679,151.981,Nanango,0|-36.965,140.738,Naracoorte,0|-36.207,150.127,Narooma,0|-30.330,149.775,Narrabri,0|-34.744,146.553,Narrandera,0|-32.940,117.177,Narrogin,0|-32.226,148.237,Narromine,0|-36.057,145.205,Nathalia,0|-38.019,145.956,Neerim South,0|-19.156,146.848,Nelly Bay,0|-32.726,152.134,Nelson Bay,1|-42.775,147.055,New Norfolk,0|-32.951,151.677,Newcastle,1|-23.366,119.737,Newman,0|-14.733,134.744,Ngukurr,0|-36.336,141.651,Nhill,0|-12.181,136.777,Nhulunbuy,0|-35.445,138.318,Normanville,0|-32.678,151.358,North Rothbury,0|-31.653,116.665,Northam,0|-34.878,150.599,Nowra - Bomaderry,1|-36.090,145.445,Numurkah,0|-34.467,138.993,Nuriootpa,0|-31.559,147.198,Nyngan,0|-27.438,151.718,Oakey,0|-33.703,149.861,Oberon,0|-38.262,144.522,Ocean Grove - Barwon Heads,1|-28.520,153.537,Ocean Shores,0|-31.966,152.584,Old Bar,0|-35.089,150.648,Old Erowal Bay,1|-33.275,149.100,Orange,1|-37.701,148.462,Orbost,0|-35.069,142.312,Ouyen,0|-18.738,146.619,Palm Island,0|-26.684,152.956,Palmwoods,0|-36.930,149.885,Pambula,0|-23.201,117.666,Paraburdoo,0|-34.176,140.786,Paringa,0|-33.141,148.176,Parkes,0|-37.909,147.719,Paynesville,0|-41.120,146.070,Penguin,0|-37.377,140.833,Penola,0|-41.571,147.170,Perth (Tas.),0|-32.039,115.872,Perth (WA),2|-32.972,138.839,Peterborough,0|-34.175,150.613,Picton,0|-32.621,115.864,Pinjarra,0|-33.575,150.864,Pitt Town,0|-27.718,151.635,Pittsworth,0|-38.265,144.638,Point Lonsdale - Queenscliff,1|-26.376,152.859,Pomona,0|-32.495,137.793,Port Augusta,1|-33.602,137.933,Port Broughton,0|-29.249,114.929,Port Denison - Dongara,0|-16.512,145.466,Port Douglas - Craiglie,0|-38.379,142.234,Port Fairy,0|-20.360,118.624,Port Hedland,1|-34.723,135.870,Port Lincoln,1|-31.453,152.894,Port Macquarie,1|-33.202,138.003,Port Pirie,1|-41.148,146.536,Port Sorell,0|-38.148,144.684,Portarlington - St Leonards,0|-33.352,149.985,Portland (NSW),0|-38.362,141.605,Portland (Vic.),1|-28.378,153.561,Pottsville,0|-42.886,147.669,Primrose Sands,0|-20.404,148.580,Proserpine,0|-35.366,149.220,Queanbeyan,2|-42.086,145.551,Queenstown,0|-31.508,150.681,Quirindi,0|-25.901,153.087,Rainbow Beach,0|-19.311,146.639,Rangewood,1|-32.776,151.746,Raymond Terrace,0|-34.306,142.193,Red Cliffs,0|-34.176,140.748,Renmark,0|-33.584,150.706,Richmond North,0|-37.450,144.681,Riddells Creek,1|-25.401,152.909,River Heads,0|-37.171,139.768,Robe,0|-34.587,150.601,Robertson,0|-34.592,142.778,Robinvale,0|-36.359,144.701,Rochester,0|-23.345,150.514,Rockhampton,1|-26.561,148.779,Roma,0|-37.353,144.744,Romsey,0|-38.154,146.785,Rosedale,0|-27.635,152.599,Rosewood,0|-30.564,136.900,Roxby Downs,0|-27.673,153.383,Russell Island,0|-36.057,146.460,Rutherglen,0|-32.724,152.076,Salamander Bay - Soldiers Point,1|-38.101,147.066,Sale,1|-27.369,152.846,Samford Valley - Highvale,0|-38.527,145.380,San Remo,0|-27.072,153.079,Sandstone Point - Ningi,0|-30.157,153.190,Sandy Beach - Emerald Beach,1|-21.420,149.219,Sarina,0|-32.044,150.858,Scone,0|-41.158,147.512,Scottsdale,0|-32.374,115.972,Serpentine,0|-37.775,145.459,Seville,0|-37.026,145.155,Seymour,0|-41.384,146.332,Sheffield,0|-36.386,145.404,Shepparton - Mooroopna,1|-34.850,150.741,Shoalhaven Heads,0|-33.900,150.612,Silverdale - Warragamba,0|-32.553,151.163,Singleton,1|-28.828,153.602,Skennars Head,1|-32.373,152.504,Smiths Lake,0|-40.850,145.120,Smithton,0|-43.072,147.260,Snug,0|-42.782,147.557,Sorell,0|-28.496,153.543,South Golden Beach,0|-30.897,153.053,South West Rocks,0|-36.617,143.258,St Arnaud,0|-28.039,148.591,St George,0|-35.098,150.614,St Georges Basin - Sanctuary Point,1|-41.334,148.258,St Helens,0|-28.655,151.940,Stanthorpe,0|-34.239,150.978,Stanwell Park,0|-37.052,142.770,Stawell,0|-37.965,147.088,Stratford,0|-35.256,138.892,Strathalbyn,0|-33.137,151.575,Summerland Point - Gwandalan,0|-37.572,144.723,Sunbury,0|-26.618,153.069,Sunshine Coast,0|-35.172,150.584,Sussex Inlet,0|-35.349,143.544,Swan Hill,1|-33.842,150.967,Sydney,2|-34.220,150.594,Tahmoor,0|-35.255,139.458,Tailem Bend,0|-27.948,153.195,Tamborine Mountain,0|-31.100,150.914,Tamworth,1|-32.733,152.002,Tanilba Bay,1|-23.938,151.330,Tannum Sands - Boyne Island,0|-34.531,138.959,Tanunda,0|-31.893,152.458,Taree,1|-36.716,149.972,Tathra,0|-36.442,145.231,Tatura,0|-32.660,152.151,Tea Gardens,0|-38.026,144.048,Teesdale,0|-34.442,147.526,Temora,0|-19.644,134.189,Tennant Creek,0|-29.050,152.019,Tenterfield,0|-38.243,142.912,Terang,0|-34.080,150.569,The Oaks,0|-34.209,150.565,Thirlmere,0|-31.466,152.832,Thrumster,1|-10.579,142.220,Thursday Island,0|-25.922,152.999,Tin Can Bay,0|-35.808,145.583,Tocumwal,0|-22.689,117.789,Tom Price,0|-35.822,150.189,Tomakin,1|-36.251,144.952,Tongala,0|-27.087,152.373,Toogoolawah,0|-25.257,152.692,Toogoom,0|-38.211,145.380,Tooradin,0|-27.567,151.930,Toowoomba,1|-38.312,144.319,Torquay - Jan Juc,0|-19.275,146.747,Townsville,2|-38.209,146.156,Trafalgar,0|-38.196,146.526,Traralgon,1|-17.930,145.926,Tully,0|-35.773,148.008,Tumbarumba,0|-34.381,136.102,Tumby Bay,0|-35.309,148.220,Tumut,0|-36.054,150.131,Tuross Head,0|-28.222,153.530,Tweed Heads,0|-31.499,115.597,Two Rocks,0|-34.615,138.530,Two Wells,0|-35.355,150.461,Ulladulla,1|-41.159,146.182,Ulverstone,1|-30.642,151.493,Uralla,0|-30.498,153.011,Urunga,0|-30.595,153.007,Valla Beach,0|-35.545,138.629,Victor Harbor,1|-35.072,150.682,Vincentia,1|-35.073,150.656,Vincentia West,1|-34.671,138.556,Virginia,0|-14.244,129.516,Wadeye,0|-35.144,147.362,Wagga Wagga,1|-33.310,117.350,Wagin,0|-36.014,146.401,Wahgunyah,0|-34.183,139.984,Waikerie,0|-30.983,151.594,Walcha,0|-30.026,148.120,Walgett,0|-21.165,149.057,Walkerston,0|-33.869,150.644,Wallacia,0|-37.403,144.988,Wallan,0|-33.928,137.638,Wallaroo,0|-33.403,150.076,Wallerawang,1|-27.602,152.665,Walloon,0|-37.361,145.028,Wandong - Heathcote Junction,0|-36.355,146.307,Wangaratta,1|-37.754,145.700,Warburton (Vic.),0|-29.539,150.575,Warialda,0|-32.845,115.929,Waroona,0|-36.251,142.395,Warracknabeal,0|-38.156,145.935,Warragul,0|-31.701,147.834,Warren,0|-38.376,142.483,Warrnambool,1|-28.216,152.031,Warwick,1|-31.465,152.727,Wauchope,0|-30.223,149.441,Wee Waa,0|-12.642,141.861,Weipa,0|-32.556,148.949,Wellington,0|-34.103,141.919,Wentworth,0|-31.346,150.649,Werris Creek,0|-33.919,147.207,West Wyalong,0|-27.603,151.873,Westbrook,1|-41.529,146.840,Westbury,0|-37.510,145.129,Whittlesea,0|-33.037,137.534,Whyalla,1|-20.678,117.141,Wickham,0|-33.554,150.843,Wilberforce,0|-34.668,138.882,Williamstown,0|-27.665,152.687,Willowbank,0|-35.272,138.554,Willunga,0|-34.230,150.686,Wilton,0|-38.241,143.994,Winchelsea,0|-31.869,152.366,Wingham,1|-27.560,152.019,Withcott,0|-36.123,146.882,Wodonga,1|-28.823,153.420,Wollongbar,0|-34.471,150.846,Wollongong,1|-26.314,151.866,Wondai,0|-37.736,145.274,Wonga Park,0|-17.903,146.091,Wongaling Beach,0|-38.604,145.589,Wonthaggi,0|-37.356,144.531,Woodend,0|-26.956,152.775,Woodford,0|-25.108,152.564,Woodgate,0|-34.950,138.880,Woodside,0|-30.115,153.192,Woolgoolga,1|-37.784,145.545,Woori Yallock - Launching Place,0|-38.109,147.030,Wurruk,1|-11.758,130.625,Wurrumiyanga (Nguiu),0|-33.179,151.480,Wyee,1|-33.145,151.522,Wyee Point,1|-40.990,145.728,Wynyard,1|-27.657,151.862,Wyreema,1|-38.157,146.360,Yallourn North,0|-29.433,153.339,Yamba,0|-31.543,115.643,Yanchep,0|-26.561,152.951,Yandina,0|-37.656,145.375,Yarra Glen,0|-37.781,145.626,Yarra Junction - Wesburn,0|-16.909,145.871,Yarrabah,0|-27.805,153.114,Yarrabilba,0|-38.208,146.062,Yarragon,0|-38.564,146.675,Yarram,0|-36.016,145.995,Yarrawonga,0|-34.838,148.913,Yass,0|-37.214,145.419,Yea,0|-34.249,146.195,Yenda,0|-23.134,150.727,Yeppoon,1|-31.873,116.777,York,0|-34.320,148.297,Young,0|-17.262,145.584,Yungaburra,0";
+// the Search map: a price on every block, a distance slider around any town, and colour by what matters
+let sm=null,sgrp=null,lgrp=null,ring=null,slist=[],ssig=null,area=null,needFit=false;
+// how far to look around a place, in km. 0 is all of Australia.
+const KM=[5,10,20,30,50,75,100,150,200,300,500,750,1000,1500,0],ALL=KM.length-1,K0=KM.indexOf(50);
+let Z={place:null,k:ALL};
+try{const z=JSON.parse(localStorage.getItem("af-range")||"{}");if(z.place&&z.place.n&&isFinite(z.place.lat)&&isFinite(z.place.lng))Z.place=z.place;if(z.k>=0&&z.k<=ALL)Z.k=Math.round(z.k)}catch(e){}
+const saveZ=()=>{try{localStorage.setItem("af-range",JSON.stringify(Z))}catch(e){}};
 const inB=(x,b)=>!!(x.lat&&x.lng)&&x.lat>=b[0]&&x.lat<=b[2]&&x.lng>=b[1]&&x.lng<=b[3];
 const boundsOf=m=>{const B=m.getBounds();return[B.getSouth(),B.getWest(),B.getNorth(),B.getEast()]};
+const kmTo=(a,b)=>{const r=Math.PI/180,h=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lng-a.lng)*r/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+const shaped=()=>!!(Z.place&&KM[Z.k]);
+function inArea(x,view){
+  if(!shaped()&&(!area||view==="map"))return true;
+  if(!x.lat||!x.lng)return false;
+  return(!shaped()||kmTo(x,Z.place)<=KM[Z.k])&&(!area||view==="map"||inB(x,area))}
+const kmT=k=>KM[k]?KM[k].toLocaleString("en-AU")+" km":"All of Australia";
+// straight-line km turned into a rough drive, from the real drive times to 9,700 blocks and towns
+const DRV=[[20,30],[46,60],[78,90],[105,120],[170,180]];
+function driveT(k){const d=KM[k];if(!d||d>170)return"";let a=[0,8],b=DRV[0];for(const q of DRV){b=q;if(d<=q[0])break;a=q}
+  const m=a[1]+(d-a[0])/(b[0]-a[0])*(b[1]-a[1]),h=Math.round(m/30)/2;return m<52?`about ${Math.round(m/5)*5} min by car`:`about ${h} hour${h===1?"":"s"} by car`}
+const areaName=()=>shaped()?`Within ${kmT(Z.k)} of ${Z.place.n}`:"On this part of the map";
+const areaKey=()=>JSON.stringify(Z);
+const noSpot=()=>L.filter(x=>!gone(x)&&!(x.lat&&x.lng)).length;
+function clearArea(quiet){area=null;if(typed())el$("aq").value="";Z={place:null,k:ALL};saveZ();ranges();if(!quiet)renderSearch()}
+
+// ---- what the colours mean. They match the tags in the list: red is a Standout, teal is the good end.
+const K={a:"#c93f1c",b:"#0c7081",c:"#fbeed3",d:"#062f37",e:"#a5d3cc",g:"#a89b7a"};
+const MODES={
+  deal:{n:"Price verdict",k:[["Standout",K.a],["Great deal",K.b],["Good deal",K.e],["High or over",K.d],["Fair",K.c],["No rating",K.g]],f:x=>x.gstar?0:x.v==="great"?1:x.v==="good"?2:x.v==="high"||x.v==="over"?3:x.v==="fair"?4:5},
+  picks:{n:"Shortlists",k:[["Standout",K.a],["Must-haves",K.b],["Other blocks",K.c]],f:x=>x.gstar?0:x.gok?1:2},
+  growth:{n:"Growth score",k:[["60 or more",K.b],["50 to 59",K.e],["40 to 49",K.c],["Under 40",K.g],["No score",K.d]],f:x=>x.gs==null?4:x.gs>=60?0:x.gs>=50?1:x.gs>=40?2:3},
+  ppa:{n:"Price per acre",k:[["Under $5k",K.b],["$5k to $15k",K.e],["$15k to $40k",K.c],["Over $40k",K.g],["No price",K.d]],f:x=>!x.ppa?4:x.ppa<5e3?0:x.ppa<15e3?1:x.ppa<4e4?2:3},
+  fresh:{n:"New and price cuts",k:[["New",K.b],["Price cut",K.e],["Other blocks",K.c]],f:x=>app.fresh(x)?0:x.drop?1:2}};
+const mode=()=>MODES[P.cm]||MODES.deal;
+const ink=c=>c===K.a||c===K.b||c===K.d?"#fff":K.d;
+
+function dots(){
+  const M=mode();sgrp.clearLayers();
+  slist.filter(x=>x.lat&&x.lng).map(x=>[M.f(x),x]).sort((a,b)=>b[0]-a[0]).forEach(([i,x])=>{
+    const mk=LF.circleMarker([x.lat,x.lng],{radius:i===0?6.5:5,color:M.k[i][1]===K.d?K.c:K.d,weight:1.3,fillColor:M.k[i][1],fillOpacity:1});mk.afx=x;sgrp.addLayer(mk)});
+  const lg=el$("mpLegend");if(lg)lg.innerHTML=M.k.map(([t,c])=>`<span><i style="background:${c}"></i>${t}</span>`).join("")}
+// prices go on as many blocks as fit without covering each other, best first; the rest stay as dots until you zoom in
+function labels(){
+  if(!sm||!lgrp)return;lgrp.clearLayers();const s=sm.getSize();if(!s.x)return;
+  const M=mode(),b=boundsOf(sm),used=[],wide=desk(),top=wide?114:44,cap=Math.min(60,Math.round(s.x*s.y/15000));
+  const xs=slist.filter(x=>x.p&&inB(x,b)).map(x=>[M.f(x),x]).sort((p,q)=>p[0]-q[0]||(q[1].gstar||0)-(p[1].gstar||0)||(q[1].gs||0)-(p[1].gs||0));
+  // [middle x, middle y, width] of everything placed so far
+  const free=(x,y,w,gap)=>!(x+w/2>s.x-(wide?200:175)&&y<72)&&!(!wide&&x-w/2<175&&y<72)&&!(x+w/2>s.x-66&&y>s.y-(wide?125:140))&&x>w/2+4&&x<s.x-w/2-4&&!used.some(u=>Math.abs(u[0]-x)<(u[2]+w)/2+4&&Math.abs(u[1]-y)<gap);
+  if(shaped()){const q=sm.latLngToContainerPoint([Z.place.lat+KM[Z.k]/111.2,Z.place.lng]);used.push([q.x,q.y,96])}
+  let made=0,n=0;
+  const price=([i,x])=>{const q=sm.latLngToContainerPoint([x.lat,x.lng]),t=(x.gstar?"★ ":"")+short(x.p),w=t.length*9.2+20;
+    if(made>=cap||q.y<top||q.y>s.y-14||!free(q.x,q.y-22,w,36))return;used.push([q.x,q.y-22,w]);made++;
+    const c=M.k[i][1],mk=LF.marker([x.lat,x.lng],{icon:LF.divIcon({className:"mp-lab",iconSize:[0,0],html:`<span style="background:${c};color:${ink(c)}">${t}</span>`}),title:`${x.sub} ${x.s}, ${acres(x.a)}`,alt:`${x.sub} ${x.s}, ${acres(x.a)}, ${short(x.p)}`,zIndexOffset:500-i*50});
+    mk.afx=x;mk.on("click",e=>popAt(sm,{latlng:mk.getLatLng(),layer:mk,own:1},slist));lgrp.addLayer(mk)};
+  // town names on the satellite picture (the street map has its own)
+  const name=(from,most)=>{if(P.m==="street")return;
+    for(const o of towns()){if(n>=most)break;if(!(o.big>=from)||!inB(o,b))continue;const q=sm.latLngToContainerPoint([o.lat,o.lng]),w=o.n.length*8.6+10;
+      if(q.y<(wide?84:20)||q.y>s.y-(wide?150:52)||!free(q.x,q.y,w,28))continue;
+      used.push([q.x,q.y,w]);n++;lgrp.addLayer(LF.marker([o.lat,o.lng],{interactive:false,keyboard:false,zIndexOffset:-900,icon:LF.divIcon({className:"mp-town",iconSize:[0,0],html:`<span>${esc(o.n)}</span>`})}))}};
+  // Standouts take their spot first, then the big towns, the other prices, and small towns where there is room
+  const far=sm.getZoom()<7;xs.filter(a=>a[1].gstar).forEach(price);name(far?2:1,wide?7:2);xs.filter(a=>!a[1].gstar).forEach(price);if(!far)name(0,wide?18:5)}
+// a wide, soft copy of the satellite picture sits underneath, so the land never goes blank while the slider moves
+let lowR=null;
+function under(){if(!sm)return;if(!lowR){sm.createPane("under").style.zIndex=100;lowR=LF.tileLayer(SRC.sat.t,{pane:"under",maxZoom:18,maxNativeZoom:6,keepBuffer:3})}
+  if(P.m==="street")lowR.remove();else lowR.addTo(sm)}
+function shapes(){
+  if(ring){ring.remove();ring=null}if(!shaped())return;const c=[Z.place.lat,Z.place.lng],km=KM[Z.k];
+  ring=LF.featureGroup([LF.circle(c,{color:K.c,weight:4,fillColor:K.c,fillOpacity:.1,interactive:false,radius:km*1000,dashArray:"10 9"}),
+    LF.circleMarker(c,{radius:7,color:K.c,weight:3,fillColor:K.a,fillOpacity:1,interactive:false}),
+    LF.marker([Z.place.lat+km/111.2,Z.place.lng],{interactive:false,keyboard:false,zIndexOffset:900,icon:LF.divIcon({className:"mp-km",iconSize:[0,0],html:`<span>${kmT(Z.k)}</span>`})})]).addTo(sm)}
 function fit(){
   const el=el$("lmap");if(!el||!el.offsetWidth)return; // hidden right now: the size watcher calls back when it shows
-  needFit=false;sm.invalidateSize();const pts=slist.filter(x=>x.lat&&x.lng).map(x=>[x.lat,x.lng]);
-  if(pts.length)sm.fitBounds(LF.latLngBounds(pts).pad(.08),{maxZoom:11,animate:false});else sm.fitBounds(AUS,{animate:false});areaList()}
+  needFit=false;sm.invalidateSize();const wide=desk(),pad={paddingTopLeft:[14,wide?40:58],paddingBottomRight:[14,wide?document.querySelector(".mp-key").offsetHeight+48:44],animate:false};
+  const pts=slist.filter(x=>x.lat&&x.lng).map(x=>[x.lat,x.lng]);
+  if(shaped())sm.fitBounds(LF.latLngBounds([Z.place.lat,Z.place.lng],[Z.place.lat,Z.place.lng]).extend(LF.latLng(Z.place.lat,Z.place.lng).toBounds(KM[Z.k]*2000)),pad);
+  else if(pts.length)sm.fitBounds(LF.latLngBounds(pts),{...pad,maxZoom:11});else sm.fitBounds(AUS,pad);
+  areaList()}
+const desk=()=>matchMedia("(min-width:1000px)").matches;let shown=30;
 function areaList(){
-  const box=el$("lmapList"),el=el$("lmap");if(!box||!sm||!el||!el.offsetWidth)return;
-  const b=boundsOf(sm),vis=slist.filter(x=>inB(x,b)),n=vis.length;
-  box.innerHTML=`<div class="l5-area"><b>${n.toLocaleString("en-AU")} ${n===1?"block":"blocks"} in this part of the map</b>${n?'<button type="button" class="btn ghost" id="l5AreaBtn">Show them all as a list</button>':""}</div>`
-    +(n?`<div class="rows">${vis.slice(0,5).map(x=>row(x)).join("")}</div>`:'<div class="empty-row">No blocks here. Zoom out or move the map.</div>')}
+  const box=el$("lmapList"),el=el$("lmap");if(!box||!sm||!el||!el.offsetWidth)return;labels();
+  const b=boundsOf(sm),vis=shaped()?slist:slist.filter(x=>inB(x,b)),n=vis.length,Pp=vis.filter(x=>x.p),md=a=>a.length?app.median(a):null;
+  const gs=vis.filter(x=>x.gs!=null).map(x=>x.gs),gd=vis.filter(x=>x.v==="great"||x.v==="good").length,wide=matchMedia("(min-width:1000px)").matches,k=wide?shown:3;
+  const st=[["blocks",n.toLocaleString("en-AU")],["middle price",Pp.length?short(md(Pp.map(x=>x.p))):"–"],["good or great",gd.toLocaleString("en-AU")],["middle size",n?acres(Math.round(md(vis.map(x=>x.a)))):"–"],["per acre",Pp.length?app.money(md(Pp.map(x=>x.ppa).filter(Boolean))):"–"],["middle growth",gs.length?Math.round(md(gs))+"/100":"–"]];
+  el$("mpCount").textContent=n?`See ${n.toLocaleString("en-AU")} block${n===1?"":"s"}`:"No blocks";el$("mpCount").disabled=!n;
+  const y=box.scrollTop,same=box.dataset.k===areaKey()+n;box.dataset.k=areaKey()+n;
+  box.innerHTML=`<div class="mp-card"><h3>${esc(areaName())}</h3><div class="mp-st">${st.map(([l,v])=>`<div><b>${v}</b><small>${l}</small></div>`).join("")}</div>${n||shaped()?`<div class="mp-bt">${n?'<button type="button" class="btn" id="l5AreaBtn">Show as a list</button>':""}${shaped()?'<button type="button" class="btn ghost" id="mpClear">All of Australia</button>':""}</div>`:""}${shaped()&&noSpot()?`<p>${noSpot()} blocks have no map position, so they only show under all of Australia.</p>`:""}</div>`
+    +(n?`<div class="rows">${vis.slice(0,k).map(x=>row(x)).join("")}</div>${wide&&n>k?`<button type="button" class="btn ghost" id="mpMore">Show 30 more</button>`:""}`:`<div class="empty-row">${shaped()?"No blocks this close right now. Slide the distance further or ease the filters.":"No blocks here. Zoom out or move the map."}</div>`);
+  if(same)box.scrollTop=y}
+// ---- the place and the distance slider: the same one on Home and on Search
+let TW=null;
+function towns(){
+  if(TW)return TW;TW=TOWNS.split("|").map(t=>{const a=t.split(",");return{n:a[2],lat:+a[0],lng:+a[1],big:+a[3]}}).sort((a,b)=>b.big-a.big);
+  const have=new Set(TW.map(t=>t.n.toLowerCase())),g={};
+  L.forEach(x=>{if(!x.lat||!x.lng)return;[[x.sub+" "+x.s,x.sub],[x.pc,null]].forEach(([k,sub])=>{if(k&&!(sub&&have.has(sub.toLowerCase())))(g[k]=g[k]||[]).push(x)})});
+  Object.entries(g).forEach(([n,v])=>TW.push({n,lat:v.reduce((a,x)=>a+x.lat,0)/v.length,lng:v.reduce((a,x)=>a+x.lng,0)/v.length}));return TW}
+// only a whole town name or postcode counts, so agents, councils and half-typed words still search as before
+const plain=n=>n.toLowerCase().replace(/ \((wa|nsw|qld|vic|sa|tas|nt|act)\)$/,"");
+function findTown(q){q=q.trim().toLowerCase().replace(/\s+/g," ").replace(/,/g,"");if(!q)return null;const T=towns();
+  return T.find(t=>t.n.toLowerCase()===q)||T.find(t=>plain(t.n)===q)||T.find(t=>t.n.toLowerCase().replace(/ (wa|nsw|qld|vic|sa|tas|nt|act)$/,"")===q)||null}
+const placeOf=t=>t&&{n:t.n,lat:+t.lat.toFixed(4),lng:+t.lng.toFixed(4)};
+const typed=()=>!!(Z.place&&el$("aq")&&el$("aq").value.trim()===Z.place.n);
+function setPlace(t,k){Z.place=placeOf(t);if(k!=null)Z.k=k;else if(Z.k===ALL)Z.k=K0;area=null;saveZ();el$("aq").value=Z.place.n;ranges()}
+function rangeHtml(id){return`<label for="${id}R"><span class="rg-l"></span> <b class="rg-v"></b></label><input type="range" id="${id}R" min="0" max="${ALL}" step="1" value="${ALL}"><p class="rg-m" id="${id}M" role="status" hidden></p>`}
+function paintRange(id,place,k,msg){const b=el$(id);if(!b||!b.children.length)return;const i=el$(id+"R"),d=driveT(k);i.value=k;i.style.setProperty("--f",k/ALL*100+"%");
+  b.querySelector(".rg-l").textContent="How far";i.setAttribute("aria-label",place?`How far from ${place.n}`:"How far");b.querySelector(".rg-v").innerHTML=esc(kmT(k))+(d?`<small>, ${d}</small>`:"");i.setAttribute("aria-valuetext",kmT(k)+(d?", "+d:""));
+  const m=el$(id+"M"),nt=!msg&&id==="sRange"&&place&&KM[k]&&noSpot();m.textContent=msg||(nt?`${nt} blocks have no map position, so they only show under all of Australia.`:"");m.hidden=!m.textContent;m.classList.toggle("nt",!!nt)}
+const ASK="Type a town or postcode, then this measures from there.";
+function ranges(msg){paintRange("sRange",Z.place,Z.k,msg||(!Z.place&&KM[Z.k]?ASK:""))}
+function fillTowns(){const l=el$("townL");if(l&&!l.children.length)l.innerHTML=towns().filter(t=>!/^\d/.test(t.n)).map(t=>`<option value="${esc(t.n)}">`).join("")}
+let homeK=null; // the home page tells us what its slider is on
+function homePlace(){const t=findTown(el$("hq").value);if(t)setPlace(t,homeK==null?K0:homeK)}
+(function(){const s=el$("sRange"),q=el$("aq");if(!s||!q)return;s.innerHTML=rangeHtml("sRange");if(Z.place)q.value=Z.place.n;else Z.k=ALL;ranges();
+  let tm=0,tr=0;const tryPlace=()=>{clearTimeout(tm);if(typed())return;const t=findTown(q.value);if(t){setPlace(t);renderSearch()}};
+  q.addEventListener("focus",fillTowns);
+  q.addEventListener("input",()=>{if(Z.place&&!typed()){Z.place=null;area=null;saveZ();ranges();renderSearch()}clearTimeout(tm);tm=setTimeout(tryPlace,700)});
+  q.addEventListener("change",tryPlace);q.addEventListener("keydown",e=>{if(e.key==="Enter")tryPlace()});
+  el$("sRangeR").addEventListener("input",e=>{Z.k=+e.target.value;area=null;tryPlace();saveZ();ranges();clearTimeout(tr);if(Z.place)tr=setTimeout(renderSearch,90)})})();
 function searchMap(list,sig){
   slist=list;const wrap=el$("lmapWrap");if(!LF||!wrap)return;
   if(!sm){
-    wrap.innerHTML='<div class="lmap" id="lmap"></div><div class="l5-note">The map pictures can\'t load here, so the simple map of Australia is open below.</div><div id="lmapList"></div>';
-    sm=baseMap(el$("lmap"),P.s,"s");sgrp=LF.featureGroup().addTo(sm);
+    wrap.innerHTML=`<div class="mp-stage"><div class="lmap" id="lmap"></div><button type="button" class="mp-count" id="mpCount" title="Show these as a list"></button><div class="mp-key"><label class="mp-b mp-sel" for="mpColour"><span>Colour by</span><select id="mpColour">${Object.entries(MODES).map(([k,m])=>`<option value="${k}">${m.n}</option>`).join("")}</select></label><div class="mp-legend" id="mpLegend"></div></div><div class="l5-note">The map pictures can't load here, so the simple map of Australia is open below.</div></div><div id="lmapList" tabindex="0" role="region" aria-label="Blocks on the map"></div>`;
+    sm=baseMap(el$("lmap"),P.m||(P.m="sat"),"m");sm.zoomControl.setPosition("bottomright");sgrp=LF.featureGroup().addTo(sm);lgrp=LF.layerGroup().addTo(sm);
+    under();el$("mpCount").addEventListener("click",()=>{const b=el$("l5AreaBtn");if(b){b.click();scrollTo(0,0);const l=document.querySelector(".rbar");if(l&&!desk())scrollTo(0,Math.max(0,l.getBoundingClientRect().top+scrollY-80))}});
     sgrp.on("click",e=>popAt(sm,e,slist));sm.on("moveend",areaList);sm.setView([-28,134],4);
+    el$("mpColour").value=MODES[P.cm]?P.cm:"deal";
+    el$("mpColour").addEventListener("change",e=>{P.cm=e.target.value;saveP();dots();labels()});
+    const glow=LF.circleMarker([0,0],{radius:15,color:K.c,weight:5,fill:false,interactive:false});
+    const lit=e=>{const a=e.target.closest&&e.target.closest("a.ri"),x=a&&app.byKey[a.getAttribute("href").slice(1)];if(x&&x.lat)glow.setLatLng([x.lat,x.lng]).addTo(sm);else glow.remove()};
+    ["mouseover","focusin"].forEach(k=>el$("lmapList").addEventListener(k,lit));["mouseleave","focusout"].forEach(k=>el$("lmapList").addEventListener(k,()=>glow.remove()));
     if("ResizeObserver" in window)new ResizeObserver(()=>{if(!el$("lmap").offsetWidth)return;sm.invalidateSize();if(needFit)fit()}).observe(el$("lmap"))}
-  pins(sgrp,list);
-  if(sig!==ssig){ssig=sig;needFit=true;fit()}else areaList()}
-const inArea=x=>!area||inB(x,area);
+  shapes();dots();sig+=areaKey();
+  if(sig!==ssig){ssig=sig;shown=30;needFit=true;fit()}else areaList()}
 function chip(host,sview){
-  if(!host||!area||sview==="map")return;
-  host.insertAdjacentHTML("beforeend",' <button type="button" class="l5-chip" id="l5AreaX" aria-label="Stop limiting the list to the map area">Map area only ✕</button>')}
+  if(!host||(!shaped()&&(!area||sview==="map")))return;
+  host.insertAdjacentHTML("beforeend",` <button type="button" class="l5-chip" id="l5AreaX" aria-label="Stop limiting the results to this area">${shaped()?`${esc(Z.place.n)}, ${kmT(Z.k)}`:"Map area only"} ✕</button>`)}
+// on a phone or tablet the map comes up to the top, so it fills the screen; search and filters are a flick above it
+function toMap(){const s=document.querySelector(".searchbar"),h=document.querySelector(".top");if(!s||desk())return;const y=s.getBoundingClientRect().top+scrollY-(h&&getComputedStyle(h).position==="sticky"?h.offsetHeight:0)-8;scrollTo(0,Math.max(0,y))}
 
 // the map on a block page (made when its tab first shows)
 let bm=null,bro=null;
@@ -2637,8 +2862,9 @@ function copyText(t){
   return new Promise((res,rej)=>{const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;left:-99px;top:0;opacity:0";document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();ok?res():rej()})}
 document.addEventListener("click",e=>{
   const t=e.target;if(!t||!t.closest)return;
-  if(t.closest("#l5AreaBtn")&&sm){area=boundsOf(sm);setSview("list");const s=el$("v-search");if(s)s.scrollIntoView();return}
-  if(t.closest("#l5AreaX")){area=null;renderSearch();return}
+  if(t.closest("#l5AreaBtn")&&sm){area=shaped()?null:boundsOf(sm);setSview("list");const s=el$("v-search");if(s)s.scrollIntoView();return}
+  if(t.closest("#l5AreaX")||t.closest("#mpClear")){clearArea();return}
+  if(t.closest("#mpMore")){shown+=30;areaList();return}
   const b=t.closest("[data-share]");
   if(b){const x=byId[b.dataset.share];if(!x)return;
     const url=(location.protocol==="file:"?"https://zeus4127.github.io/acreage-finder/":location.origin+location.pathname)+"#"+blockKey(x),title=`${x.sub} ${x.s} · ${acres(x.a)}${x.p?" · "+short(x.p):""}`;
@@ -2646,8 +2872,8 @@ document.addEventListener("click",e=>{
     if(navigator.share)navigator.share({title:title+" · Acreage Finder",url}).catch(()=>{});
     else copyText(url).then(()=>done("Link copied"),()=>done("Couldn't copy"))}});
 
-window.L5={ok:!!LF,use,get app(){return app},aer,thumb,blockAerial,blockMapBox,block,searchMap,inArea,chip,shareBtn,
-  stats:()=>({leaflet:!!LF,searchMap:!!sm,pins:sgrp?sgrp.getLayers().length:0,blockMap:!!bm,area:!!area})};
+window.L5={ok:!!LF,use,get app(){return app},aer,thumb,blockAerial,blockMapBox,block,searchMap,inArea,clearArea,toMap,typed,findTown,fillTowns,rangeHtml,paintRange,kmTo,KM,ALL,K0,homePlace,homeKm:k=>{homeK=k},chip,shareBtn,
+  stats:()=>({leaflet:!!LF,searchMap:!!sm,pins:sgrp?sgrp.getLayers().length:0,blockMap:!!bm,area:!!area,labels:lgrp?lgrp.getLayers().length:0,place:Z.place,km:KM[Z.k],shown:slist.length,centre:sm?sm.getCenter():null,zoom:sm?sm.getZoom():null})};
 })();
 </script>
 <!--/L5JS-->
@@ -3170,7 +3396,7 @@ const VIEWS=["home","search","saved","insights","more","compare","how"];
 const navBtns=[...document.querySelectorAll("#bnav [data-v],#dnav [data-v]")];
 const blockKey=x=>"block-"+String(x.id).replace(/[^A-Za-z0-9-]/g,"-");
 const byKey={};L.forEach(x=>byKey[blockKey(x)]=x);Object.keys(AKA).forEach(i=>byKey[blockKey({id:i})]=AKA[i]);
-if(window.L5)L5.use({L,byId,esc,short,acres,gone,blockKey,row,setSview,renderSearch}); // Level 5 maps and pictures use these helpers
+if(window.L5)L5.use({L,byId,byKey,esc,short,acres,gone,blockKey,row,setSview,renderSearch,go,median,money,fresh:x=>isNew(x)||newSince(x)}); // Level 5 maps and pictures use these helpers
 let lastList="home";
 function setView(v){
   const isBlock=v.startsWith("block-");
@@ -3287,7 +3513,7 @@ $("qchips").innerHTML=PRESETS.map(([k,t])=>`<button type="button" class="chip" d
 $("qchips").onclick=e=>{const b=e.target.closest("[data-q]");if(b){setPreset(b.dataset.q)}};
 function setPreset(k){preset=k;pref.preset=k;save();alimit=FIRST_ROWS;renderSearch()}
 function freshSearch(){FIDS.forEach(k=>{const el=$(k);if(el.type==="checkbox")el.checked=FDEF[k];else el.value=FDEF[k]});$("aq").value="";delete SY.search;
-  const a=$("l5AreaX");if(a)a.click();$("fPanel").hidden=true;$("fBtn").setAttribute("aria-expanded","false")}
+  if(window.L5)L5.clearArea(true);$("fPanel").hidden=true;$("fBtn").setAttribute("aria-expanded","false")}
 STATES.forEach(s=>$("as").insertAdjacentHTML("beforeend",`<option>${s}</option>`));
 const FIDS=["as","amax","amin","av","awater","acity","ags","asort","ahouse","aclean","agone"];
 // extra filters: water on the block, drive time to a city, growth score
@@ -3306,8 +3532,8 @@ function renderSearch(){
   const f={};FIDS.forEach(k=>{const el=$(k);f[k]=el.type==="checkbox"?el.checked:el.value});pref.sf=f;save();
   const changed=FIDS.filter(k=>k!=="asort"&&String(f[k])!==String(FDEF[k])).length;$("fCount").textContent=changed||"";
   [...$("qchips").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.q===preset));
-  const q=$("aq").value.trim().toLowerCase(),rules=preset==="mine"?getRules():null;
-  let r=L.filter(x=>(f.agone||!gone(x))&&(sview==="map"||!window.L5||L5.inArea(x))&&l5f(x,f)&&(!f.as||x.s===f.as)&&(!+f.amax||(x.p&&x.p<=+f.amax))&&(!+f.amin||x.a>=+f.amin)&&(!f.av||(f.av==="none"?!x.p:x.v===f.av))
+  const q=window.L5&&L5.typed&&L5.typed()?"":$("aq").value.trim().toLowerCase(),rules=preset==="mine"?getRules():null;
+  let r=L.filter(x=>(f.agone||!gone(x))&&(!window.L5||L5.inArea(x,sview))&&l5f(x,f)&&(!f.as||x.s===f.as)&&(!+f.amax||(x.p&&x.p<=+f.amax))&&(!+f.amin||x.a>=+f.amin)&&(!f.av||(f.av==="none"?!x.p:x.v===f.av))
     &&(!f.ahouse||x.house)&&(!f.aclean||!(x.flags||[]).some(g=>["covenant","nobuild","lease"].includes(g)))
     &&(!q||(x.addr+" "+x.sub+" "+x.pc+" "+(x.ag||"")+" "+(x.lga||"")).toLowerCase().includes(q)));
   r=r.filter({all:()=>true,star:x=>x.gstar,ok:x=>x.gok,path:x=>x.gx&&x.gx.path&&x.gx.path.length,great:x=>x.v==="great",new:x=>isNew(x)||newSince(x),drop:x=>x.drop,mine:x=>matchRules(x,rules)}[preset]||(()=>true));
@@ -3317,7 +3543,7 @@ function renderSearch(){
   $("acount").textContent=r.length.toLocaleString("en-AU")+(r.length===1?" block":" blocks")+(preset!=="all"?" · "+PRESETS.find(p=>p[0]===preset)[1]:"");
   if(window.L5)L5.chip($("acount"),sview);
   [...document.querySelectorAll("[data-sv]")].forEach(b=>b.setAttribute("aria-pressed",b.dataset.sv===sview));
-  $("amap").hidden=sview!=="map";
+  $("amap").hidden=sview!=="map";$("v-search").classList.toggle("mapon",sview==="map"&&!!(window.L5&&L5.ok));document.body.classList.toggle("mapv",sview==="map");
   if(sview==="map"){if(window.L5&&L5.ok)L5.searchMap(r,JSON.stringify([f,q,preset]));else $("amapOvW").open=true;$("amapOv").innerHTML=ausMap(r)+`<div class="legend"><span><i class="lg-star"></i>Standout</span><span><i class="lg-ok"></i>Ticks your must-haves</span><span><i class="lg-pin"></i>Other blocks</span><span class="muted">${(n=>n>2500?"2,500 of "+n.toLocaleString("en-AU")+" shown: filter to see the rest":n.toLocaleString("en-AU")+" on the map")(r.filter(x=>x.lat&&x.lng).length)} · tap a dot to open it</span></div>`}
   $("alist").hidden=sview==="map";$("amore").hidden=true;
   if(sview==="map")return;
@@ -3341,7 +3567,7 @@ function ausMap(list,focus){
   return `<svg class="ausmap" viewBox="${vb}" role="img" aria-label="Map of blocks"><g class="states">${st}</g>${pts}${me}</svg>`}
 let sview=pref.sv||"list";
 function setSview(v){sview=v;pref.sv=v;save();[...document.querySelectorAll("[data-sv]")].forEach(b=>b.setAttribute("aria-pressed",b.dataset.sv===v));renderSearch()}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-sv]");if(b)setSview(b.dataset.sv)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-sv]");if(b){setSview(b.dataset.sv);if(window.L5&&b.dataset.sv==="map")L5.toMap()}});
 
 
 document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(!t)return;const i=t.dataset.tab,root=t.closest("#bp");
@@ -3479,7 +3705,7 @@ function blockPage(x){
 }
 
 
-$("hSearch").addEventListener("submit",e=>{e.preventDefault();freshSearch();$("aq").value=$("hq").value.trim();$("amax").value=$("hmax").value;setPreset("all");go("search")});
+$("hSearch").addEventListener("submit",e=>{e.preventDefault();freshSearch();$("aq").value=$("hq").value.trim();$("amax").value=$("hmax").value;if(window.L5&&L5.homePlace)L5.homePlace();setPreset("all");go("search")});
 window.__search=()=>{if(preset==="mine"){alimit=FIRST_ROWS;renderSearch()}};
 // market pulse and track record
 (function(){
@@ -3675,7 +3901,7 @@ const L=D.listings.filter(x=>!x.uo&&!x.sold),byId={};D.listings.forEach(x=>byId[
 const key=x=>"block-"+String(x.id).replace(/[^A-Za-z0-9-]/g,"-");
 const money=v=>v>=999500?"$"+(v/1e6).toFixed(2).replace(/\.?0+$/,"")+"M":"$"+Math.round(v/1e3)+"k";
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
-const h=$("h4"),m=$("m4"),c=$("c4");let k=1,mx=0,my=0,W=0,placed=[];
+const h=$("h4"),m=$("m4"),c=$("c4");let k=1,mx=0,my=0,W=0,placed=[],near=null;
 function layout(){
   W=h.clientWidth;if(!W)return false;const ph=W<=760;
   const mw=ph?W*1.04:W<1000?Math.min(W*.86,680):Math.min(W*.86,(h.clientHeight-74)*43.75/35.4);mx=ph?-W*.02:W-mw-Math.max(0,(W-mw)*.08);my=ph?2:8;
@@ -3687,8 +3913,11 @@ function layout(){
   for(const x of order){const px=(x.lng-L0)*k,py=(-9-x.lat)*k,r0=Math.round(py/rh);let best=null,bd=(ph?8:22)**2;
     for(let R=0;R<=(ph?2:5)&&!best;R++)for(let j=r0-R;j<=r0+R;j++){const off=(j&1)*s/2,i0=Math.round((px-off)/s);for(let i=i0-R;i<=i0+R;i++){if(used.has(i+","+j))continue;const X=i*s+off,Y=j*rh,d=(X-px)**2+(Y-py)**2;if(d<bd){bd=d;best=[X,Y,i+","+j]}}}
     if(!best)continue;used.add(best[2]);placed.push([best[0],best[1],x])}
-  g.fillStyle="#fff6de";g.strokeStyle="rgba(6,47,55,.6)";g.lineWidth=ph?.6:1;
-  for(const [X,Y] of placed){g.beginPath();g.arc(X,Y,ph?1.15:1.85,0,7);g.stroke();g.fill()}
+  g.strokeStyle="rgba(6,47,55,.6)";g.lineWidth=ph?.6:1;const on=near&&near.km;
+  const put=(q,a,r,f)=>{g.globalAlpha=a;g.fillStyle=f;for(const [X,Y] of q){g.beginPath();g.arc(X,Y,r,0,7);g.stroke();g.fill()}g.globalAlpha=1};
+  /* dots are nudged apart to be seen, so the red ones follow where the dot sits; the count on the button uses the real distance */
+  const isIn=p=>!on||((p[0]-(near.t.lng-L0)*k)/(near.km/111.32/Math.cos(near.t.lat*Math.PI/180)*k))**2+((p[1]-(-9-near.t.lat)*k)/(near.km/111.2*k))**2<=1;
+  if(on)put(placed.filter(p=>!isIn(p)),.6,ph?1.15:1.85,"#fff6de");put(placed.filter(isIn),1,(ph?1.15:1.85)*(on?1.3:1),on?"#c93f1c":"#fff6de")
   pins();return true}
 function pins(){
   const ph=W<=760,box=$("pins4"),svg=$("s4");box.innerHTML="";let sv="";
@@ -3700,11 +3929,20 @@ function pins(){
   pick.forEach((x,i)=>{if(!at[i])return;const a=document.createElement("a");a.className="pin4";a.href="#"+key(x);a.innerHTML=`<b>${money(x.p)}</b>${esc(x.sub)} ${x.s}${ph?"":", "+Math.round(x.a)+" acres"}`;box.append(a);
     const w=a.offsetWidth,ht=a.offsetHeight,ax=Math.min(at[i][0],W-w-10),ay=at[i][1];a.style.left=ax+"px";a.style.top=ay+"px";
     const px=(x.lng-L0)*k+mx,py=(-9-x.lat)*k+my,cx=Math.max(ax,Math.min(px,ax+w)),cy=Math.max(ay,Math.min(py,ay+ht));sv+=`<path d="M${cx} ${cy}L${px} ${py}"/><circle cx="${px}" cy="${py}" r="${ph?5:8}"/>`});
-  svg.innerHTML=sv}
+  svg.innerHTML=sv+(near?`<ellipse cx="${(near.t.lng-L0)*k+mx}" cy="${(-9-near.t.lat)*k+my}" rx="${near.km/111.32/Math.cos(near.t.lat*Math.PI/180)*k}" ry="${near.km/111.2*k}"/><circle cx="${(near.t.lng-L0)*k+mx}" cy="${(-9-near.t.lat)*k+my}" r="${ph?4:6}"/>`:"");h.classList.toggle("near4",!!near)}
 h.addEventListener("pointermove",e=>{const t=$("tip4"),b=h.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let hit=null,d=9;
   if(!e.target.closest(".words4,.pin4"))for(const p of placed){const q=Math.hypot(p[0]+mx-x,p[1]+my-y);if(q<d){d=q;hit=p[2]}}
   if(!hit){t.style.display="none";return}t.style.display="block";t.textContent=`${hit.sub} ${hit.s}, ${Math.round(hit.a)} acres, ${hit.p?money(hit.p):"price on request"}`;t.style.left=Math.max(8,Math.min(x+14,W-t.offsetWidth-8))+"px";t.style.top=(y-46)+"px"});
 h.addEventListener("click",e=>{if(e.target.closest(".words4,.pin4,a,button")||e.pointerType==="touch")return;const t=$("tip4");if(t.style.display!=="block")return;const b=h.getBoundingClientRect();let hit=null,d=9;for(const p of placed){const q=Math.hypot(p[0]+mx-(e.clientX-b.left),p[1]+my-(e.clientY-b.top));if(q<d){d=q;hit=p[2]}}if(hit)location.hash=key(hit)});
+/* the distance slider in the home search: the ring and the button's count follow it */
+(function(){const X=window.L5,box=$("hRange"),q=$("hq"),top$=$("hmax"),go=$("go4");if(!X||!X.rangeHtml||!box)return;box.innerHTML=X.rangeHtml("hRange");
+  let kk=X.ALL,own=false,raf=0;const i=$("hRangeR");
+  const upd=()=>{raf=0;const t=X.findTown(q.value),raw=q.value.trim(),k1=own?kk:t?X.K0:X.ALL,km=X.KM[k1];X.homeKm(own?kk:null);near=t&&km?{t,km}:null;
+    X.paintRange("hRange",t,k1,!t&&own&&km?(raw?"Type a whole town name or postcode to measure from.":"Type a town or postcode, then this measures from there."):"");
+    const top=+top$.value,n=t||!raw?L.filter(x=>(!near||(x.lat&&x.lng&&X.kmTo(x,t)<=km))&&(!top||(x.p&&x.p<=top))).length:null;
+    go.textContent=n==null||(!t&&!top)?"Find blocks":n?`Show ${n.toLocaleString("en-AU")} block${n===1?"":"s"}`:"None this close";if(W)layout()};
+  const soon=()=>{if(!raf)raf=requestAnimationFrame(upd)};
+  i.addEventListener("input",()=>{own=true;kk=+i.value;soon()});q.addEventListener("input",soon);q.addEventListener("change",soon);q.addEventListener("focus",X.fillTowns);top$.addEventListener("change",soon);upd()})();
 let lastW=0;new ResizeObserver(()=>{if(h.clientWidth&&h.clientWidth!==lastW){lastW=h.clientWidth;layout()}}).observe(h);
 if(document.fonts)document.fonts.ready.then(()=>{if(h.clientWidth)pins()});
 /* the satellite map beside the picks: rest on a block and the map goes there */
