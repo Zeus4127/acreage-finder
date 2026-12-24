@@ -2002,7 +2002,7 @@ html body .ab-sum>b{font:700 40px/1 B}
 html body .take{background:var(--surface);border-left:6px solid var(--gold)}
 /* ===== COMPARE ===== */
 html body .cmpt th{vertical-align:top;background:var(--navy);color:var(--cream)}
-html body .cmpt th a{color:var(--cream);font:700 20px/1.2 B}
+html body .cmpt th a{color:var(--cream);font:700 20px/1.2 B;word-break:normal;overflow-wrap:normal;hyphens:manual}@media (max-width:520px){html body #cmp .tablewrap{overflow-x:auto}html body #cmp table{table-layout:auto!important;width:100%!important;min-width:0!important}html body #cmp th a{font-size:16px}html body #cmp th,html body #cmp td,html body #cmp th *{word-break:normal;overflow-wrap:normal}html body #cmp td:first-child{white-space:normal;min-width:84px;max-width:96px;word-break:normal;overflow-wrap:normal}}
 html body .cmpt th .more{color:var(--cream)}
 html body .cmpt td{background:var(--surface);font-size:19px;font-weight:600}
 html body .cmpbar{background:var(--gold);color:#fff}
@@ -3025,7 +3025,7 @@ const FLAG={covenant:"Covenant / conservation agreement",nobuild:"No house allow
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const money=n=>n==null?"–":"$"+Math.round(n).toLocaleString("en-AU");
-const short=n=>n==null?"–":n>=1e6?"$"+(n/1e6).toFixed(n>=1e7?0:2).replace(/\.?0+$/,"")+"M":"$"+Math.round(n/1e3)+"k";
+const short=n=>n==null?"–":n>=1e6?"$"+(n>=1e7?(n/1e6).toFixed(0):(n/1e6).toFixed(2).replace(/\.?0+$/,""))+"M":"$"+Math.round(n/1e3)+"k";
 const acres=a=>(a>=1000?Math.round(a).toLocaleString("en-AU"):(+a.toFixed(1)))+" ac";
 const gone=x=>x.uo||x.sold;
 // the ad only hints at a price ("High $1m"): show its own words, never a made-up figure
@@ -3358,7 +3358,7 @@ function readPaste(){
   if(best)$("cPrice").value=Math.round(best);
   const s=t.match(/\b(QLD|NSW|VIC|SA|WA|TAS|NT)\b\s*(\d{4})?/i);if(s){$("cState").value=s[1].toUpperCase();if(s[2])$("cPc").value=s[2]}
   else{const p=t.match(/\b([02-7]\d{3})\b/);if(p){$("cPc").value=p[1];$("cState").value=PC[p[1][0]]||"QLD"}}
-  Object.keys(CF).forEach(k=>$("cf-"+k).checked=RX[k].test(t));
+  {const tn=t.replace(/\b(?:no|not|nil|without|free of|not subject to)\s+(?:any\s+|a\s+)?(?:covenants?|heritage agreements?|conservation agreements?|leasehold|flood(?:ing|-prone)?|legal access issues?)\b/gi," ");Object.keys(CF).forEach(k=>$("cf-"+k).checked=RX[k].test(tn))}
   if(!m&&!best){say("I couldn't find a size or a price in that text. Type the acres and asking price below, then tap Check it.");return}
   check();
 }
@@ -3470,7 +3470,7 @@ function fut(){const typed=$("fPrice").value.trim(),p=num(typed)||0,y=+$("fYears
 })();
 // how busy is each area
 (function(){
-  const A=Object.values(D.areas||{});if(!A.length)return;
+  const SN={"Queensland":"QLD","New South Wales":"NSW","Victoria":"VIC","South Australia":"SA","Western Australia":"WA","Tasmania":"TAS","Northern Territory":"NT"};const A=Object.values(D.areas||{}).map(a=>SN[a.s]?{...a,s:SN[a.s]}:a);if(!A.length)return;
   const sel=$("aState");[...new Set(A.map(a=>a.s))].sort().forEach(s=>sel.insertAdjacentHTML("beforeend",`<option>${s}</option>`));
   const months=[...new Set(A.flatMap(a=>Object.keys(a.months)))].sort().slice(-6);
   function draw(){
