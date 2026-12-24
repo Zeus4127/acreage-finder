@@ -66,11 +66,30 @@ def rough_price(t):
     """True when the ad only gives a rough price band, so there is no clear figure to read."""
     return bool(ROUGH.search(html.unescape(t or "")))
 
+# Closing dates and times ("Set Date: 18 January 2027, 5pm", "EOI by 2/10/2026, 2pm") are not prices: "2027," was read
+# as $2,027,000 through the "$2,100,00" typo rule.
+DATE = re.compile(r"\b\d{1,2}\s*/\s*\d{1,2}\s*/\s*\d{2,4}\b"
+                  r"|\b\d{1,2}(?:st|nd|rd|th)?\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+(?:19|20)\d\d\b"
+                  r"|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?,?\s+(?:19|20)\d\d\b"
+                  r"|\b\d{1,2}(?::\d\d)?\s*(?:am|pm)\b", re.I)
+# "Lot A $1,150,000 / Lot B $495,000", "$675,000 & $395,000", "OPTION A ... OPTION B", "7 x $50,000": several prices, not a
+# range. Taking the lowest put one lot's price on the whole block and made false bargains.
+FIG = re.compile(r"\$\s*\d[\d,.]*\s*(?:k|million|mil|m)?\b\+?", re.I)
+RANGE = re.compile(r"^\s*(?:-|to|to\s*-)\s*$", re.I)
+def several_prices(t):
+    """True when the ad lists two or more prices that are not a range, so no single figure fits the whole block."""
+    if re.search(r"\b\d+\s*x\s*\$", t): return True
+    f = list(FIG.finditer(t))
+    return any(not RANGE.match(t[a.end():b.start()]) for a, b in zip(f, f[1:]))
+
 def parse_price(t, rough_ok=False):
     """Lowest sensible dollar figure in a price string, or None (also None for a rough band, see ROUGH)."""
     if not t: return None
     if not rough_ok and rough_price(t): return None
     t = html.unescape(t).lower().replace("–", "-")
+    if several_prices(t): return None
+    t = DATE.sub(" ", t)
+    t = re.sub(r"(\d),(?=\s|$)", r"\1 ", t)   # "2027, 5pm": a trailing comma is punctuation, not a thousands group
     if re.search(r"\b(priced from|from \$|lots? from|per lot|each|per block|lots? \d+\s*(?:&|and|,)\s*\d+|\blot\s*\d+[a-z]?\s*[:\-–]?\s*\$)", t): return None
     if re.search(r"\bper\s*(acre|ac|ha|hectare)\b|/\s*(ac|acre|ha)\b|per week|/wk|p\.?w\b", t): return None
     vals = []
