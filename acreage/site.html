@@ -3014,6 +3014,21 @@ const D=window.ACREAGE_DATA||{listings:[],guide:{},model:{}};
 // Agents' phone numbers sometimes sit in the price words ("PLS CALL 07 42425901"): keep them out of what the site shows.
 {const PH=/(?<![\d$])(?:\(?0[2378]\)?[\s.-]?\d{4}[\s.-]?\d{4}|04\d{2}[\s.-]?\d{3}[\s.-]?\d{3}|1[38]00[\s.-]?\d{3}[\s.-]?\d{3}|\+?61[\s.-]?[2-478][\s.-]?\d{4}[\s.-]?\d{4})(?!\d)/g;
  (D.listings||[]).forEach(r=>{if(r.pt&&PH.test(r.pt)){PH.lastIndex=0;r.pt=r.pt.replace(PH,"").replace(/\s+([.,])/g,"$1").replace(/\s{2,}/g," ").trim()}PH.lastIndex=0})}
+// Blocks sold as several titles: say so beside the price. Checked against the ads on 25 Dec 2026: some prices buy every
+// title, one buys a single title, most ads don't say.
+{const N={two:2,three:3,four:4,"2":2,"3":3,"4":4},W={2:"both",3:"all three",4:"all four"},
+  WHOLE=new Set(["439050","365578"]),                                              // the ad says the price is for the whole property
+  // each note shows only while the ad's price words (and size) are what was checked; if the ad changes, the block goes back to normal
+  ONE={"430167":["Best Offer - $160,000 - $180,000",373.1,"Price is for 1 of 2 titles; about $340k buys both."]}, // ad: about $160k and $180k, sold separately or together
+  NOTE={"434977":["Best Offers ($595k - $635k) - A23 U/CONTRACT",24.7,"Ad covers 3 lots, one under contract. Check what the price covers."],
+        "405207":["$1,750,000",233.6,"The ad gives two sizes (233.6 and about 150 acres). Check the size."]},
+  same=(r,c)=>(r.pt||"").trim()===c[0]&&Math.abs((r.a||0)-c[1])<0.15;
+ (D.listings||[]).forEach(r=>{const id=String(r.id);
+  if(ONE[id]&&same(r,ONE[id])){r.pt=ONE[id][2]+" Ad: "+(r.pt||"");["p","v","fair","cfair","offer","walk","ratio","lo","hi","drop","ppa"].forEach(k=>delete r[k]);return}
+  if(NOTE[id]&&same(r,NOTE[id])){r.pt=NOTE[id][2]+" Ad: "+(r.pt||"");if(id==="434977")r.v=null;return}
+  if(WHOLE.has(id)||!r.p||!/\d\s*(?:-|to)\s*\$?\d/i.test(r.pt||""))return;
+  const m=(r.desc||"").match(/\b(two|three|four|[234])\s+(?:separate\s+|freehold\s+)?titles\b/i);
+  if(m){const n=N[m[1].toLowerCase()];r.pt=`On ${n} titles: check the price covers ${W[n]}. Ad: ${r.pt}`}})}
 // The same block is sometimes advertised twice (same address, size and price). It shows once, with every ad linked on its page.
 const AKA={},RAWN=D.listings.length;
 const L=(()=>{const g={},nm=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
