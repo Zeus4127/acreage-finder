@@ -3667,7 +3667,7 @@ function renderSearch(){
   let r=L.filter(x=>(f.agone||!gone(x))&&(!window.L5||L5.inArea(x,sview))&&l5f(x,f)&&(!f.as||x.s===f.as)&&(!+f.amax||(x.p&&x.p<=+f.amax))&&(!+f.amin||x.a>=+f.amin)&&(!f.av||(f.av==="none"?!x.p:x.v===f.av))
     &&(!f.ahouse||x.house)&&(!f.aclean||!(x.flags||[]).some(g=>["covenant","nobuild","lease"].includes(g)))
     &&(!q||(x.addr+" "+x.sub+" "+x.pc+" "+(x.ag||"")+" "+(x.lga||"")).toLowerCase().includes(q)));
-  r=r.filter({all:()=>true,star:x=>x.gstar,ok:x=>x.gok,path:x=>x.gx&&x.gx.path&&x.gx.path.length,great:x=>x.v==="great",new:x=>isNew(x)||newSince(x),drop:x=>x.drop,mine:x=>matchRules(x,rules)}[preset]||(()=>true));
+  r=r.filter({all:()=>true,star:x=>x.gstar,ok:x=>x.gok,path:x=>x.gx&&x.gx.path&&x.gx.path.length,great:x=>x.v==="great",new:x=>isNew(x)||newSince(x),drop:x=>x.drop,mine:x=>!!(rules&&Object.keys(rules).length)&&matchRules(x,rules)}[preset]||(()=>true));
   const k={ratio:(a,b)=>score(b)-score(a),new:(a,b)=>String(b.first||"").localeCompare(String(a.first||""))||score(b)-score(a),p:(a,b)=>(a.p||9e9)-(b.p||9e9),ppa:(a,b)=>(a.ppa||9e9)-(b.ppa||9e9),a:(a,b)=>b.a-a.a,gs:(a,b)=>(b.gs??-1)-(a.gs??-1),dom:(a,b)=>(b.dom||0)-(a.dom||0),cuts:(a,b)=>(b.cuts||0)-(a.cuts||0)||(b.dom||0)-(a.dom||0)}[f.asort]||((a,b)=>score(b)-score(a));
   r.sort(k);
   searchSummary(r);
@@ -3678,7 +3678,7 @@ function renderSearch(){
   if(sview==="map"){if(window.L5&&L5.ok)L5.searchMap(r,JSON.stringify([f,q,preset]));else $("amapOvW").open=true;$("amapOv").innerHTML=ausMap(r)+`<div class="legend"><span><i class="lg-star"></i>Standout</span><span><i class="lg-ok"></i>Ticks your must-haves</span><span><i class="lg-pin"></i>Other blocks</span><span class="muted">${(n=>n>2500?"2,500 of "+n.toLocaleString("en-AU")+" shown: filter to see the rest":n.toLocaleString("en-AU")+" on the map")(r.filter(x=>x.lat&&x.lng).length)} · tap a dot to open it</span></div>`}
   $("alist").hidden=sview==="map";$("amore").hidden=true;
   if(sview==="map")return;
-  $("alist").innerHTML=rows(r.slice(0,alimit),preset==="mine"?'Nothing matches your rules. Change them in <a href="#saved">Saved</a>.':"No blocks match. Try fewer filters.");
+  $("alist").innerHTML=rows(r.slice(0,alimit),preset==="mine"?(rules&&Object.keys(rules).length?'Nothing matches your rules. Change them in <a href="#saved">Saved</a>.':'You haven\'t set any rules yet. Set them in <a href="#saved">Saved</a>.'):"No blocks match. Try fewer filters.");
   $("amore").hidden=r.length<=alimit;$("amore").textContent=`Show more (${(r.length-alimit).toLocaleString("en-AU")} left)`;
 }
 
