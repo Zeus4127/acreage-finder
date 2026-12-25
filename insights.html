@@ -1869,7 +1869,7 @@ html body .words4 .hsearch :is(input,select){border:0;background:none;padding:0;
 html body .words4 .hsearch button{font-size:20px;min-height:56px;min-width:190px;padding:0 22px;border:0}
 html body .words4 .mx-ctas{margin-top:14px;gap:8px 22px}
 html body .words4 .mx-ctas .mx-btn{background:none;box-shadow:none;padding:10px 0;color:var(--cream);text-decoration:underline;text-underline-offset:5px;font-size:17px;min-height:44px}
-.note4{position:absolute;z-index:3;right:24px;bottom:14px;margin:0;font-size:16px;text-align:right;display:grid;gap:2px;line-height:1.3}
+.note4{position:absolute;z-index:3;right:24px;bottom:14px;margin:0;font-size:16px;text-align:right;display:grid;gap:2px;line-height:1.3}.note4{bottom:44px}
 html body .note4 .mx-live{background:none;border:0;padding:0;margin:0;font:600 16px B;text-transform:none;letter-spacing:0;justify-content:flex-end}
 html body #hPicks{position:relative;z-index:5;margin-top:-30px;background:var(--bg);border-radius:30px 30px 0 0;padding-top:52px;box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
 .fly4{display:none}
@@ -3011,6 +3011,24 @@ window.L5={ok:!!LF,use,get app(){return app},aer,thumb,blockAerial,blockMapBox,b
 <script>
 (function(){
 const D=window.ACREAGE_DATA||{listings:[],guide:{},model:{}};
+// Agents' phone numbers sometimes sit in the price words ("PLS CALL 07 42425901"): keep them out of what the site shows.
+{const PH=/(?<![\d$])(?:\(?0[2378]\)?[\s.-]?\d{4}[\s.-]?\d{4}|04\d{2}[\s.-]?\d{3}[\s.-]?\d{3}|1[38]00[\s.-]?\d{3}[\s.-]?\d{3}|\+?61[\s.-]?[2-478][\s.-]?\d{4}[\s.-]?\d{4})(?!\d)/g;
+ (D.listings||[]).forEach(r=>{if(r.pt&&PH.test(r.pt)){PH.lastIndex=0;r.pt=r.pt.replace(PH,"").replace(/\s+([.,])/g,"$1").replace(/\s{2,}/g," ").trim()}PH.lastIndex=0})}
+// Blocks sold as several titles: say so beside the price. Checked against the ads on 25 Dec 2026: some prices buy every
+// title, one buys a single title, most ads don't say.
+{const N={two:2,three:3,four:4,"2":2,"3":3,"4":4},W={2:"both",3:"all three",4:"all four"},
+  WHOLE=new Set(["439050","365578"]),                                              // the ad says the price is for the whole property
+  // each note shows only while the ad's price words (and size) are what was checked; if the ad changes, the block goes back to normal
+  ONE={"430167":["Best Offer - $160,000 - $180,000",373.1,"Price is for 1 of 2 titles; about $340k buys both."]}, // ad: about $160k and $180k, sold separately or together
+  NOTE={"434977":["Best Offers ($595k - $635k) - A23 U/CONTRACT",24.7,"Ad covers 3 lots, one under contract. Check what the price covers."],
+        "405207":["$1,750,000",233.6,"The ad gives two sizes (233.6 and about 150 acres). Check the size."]},
+  same=(r,c)=>(r.pt||"").trim()===c[0]&&Math.abs((r.a||0)-c[1])<0.15;
+ (D.listings||[]).forEach(r=>{const id=String(r.id);
+  if(ONE[id]&&same(r,ONE[id])){r.pt=ONE[id][2]+" Ad: "+(r.pt||"");["p","v","fair","cfair","offer","walk","ratio","lo","hi","drop","ppa"].forEach(k=>delete r[k]);return}
+  if(NOTE[id]&&same(r,NOTE[id])){r.pt=NOTE[id][2]+" Ad: "+(r.pt||"");if(id==="434977")r.v=null;return}
+  if(WHOLE.has(id)||!r.p||!/\d\s*(?:-|to)\s*\$?\d/i.test(r.pt||""))return;
+  const m=(r.desc||"").match(/\b(two|three|four|[234])\s+(?:separate\s+|freehold\s+)?titles\b/i);
+  if(m){const n=N[m[1].toLowerCase()];r.pt=`On ${n} titles: check the price covers ${W[n]}. Ad: ${r.pt}`}})}
 // The same block is sometimes advertised twice (same address, size and price). It shows once, with every ad linked on its page.
 const AKA={},RAWN=D.listings.length;
 const L=(()=>{const g={},nm=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
@@ -3664,7 +3682,7 @@ function renderSearch(){
   let r=L.filter(x=>(f.agone||!gone(x))&&(!window.L5||L5.inArea(x,sview))&&l5f(x,f)&&(!f.as||x.s===f.as)&&(!+f.amax||(x.p&&x.p<=+f.amax))&&(!+f.amin||x.a>=+f.amin)&&(!f.av||(f.av==="none"?!x.p:x.v===f.av))
     &&(!f.ahouse||x.house)&&(!f.aclean||!(x.flags||[]).some(g=>["covenant","nobuild","lease"].includes(g)))
     &&(!q||(x.addr+" "+x.sub+" "+x.pc+" "+(x.ag||"")+" "+(x.lga||"")).toLowerCase().includes(q)));
-  r=r.filter({all:()=>true,star:x=>x.gstar,ok:x=>x.gok,path:x=>x.gx&&x.gx.path&&x.gx.path.length,great:x=>x.v==="great",new:x=>isNew(x)||newSince(x),drop:x=>x.drop,mine:x=>matchRules(x,rules)}[preset]||(()=>true));
+  r=r.filter({all:()=>true,star:x=>x.gstar,ok:x=>x.gok,path:x=>x.gx&&x.gx.path&&x.gx.path.length,great:x=>x.v==="great",new:x=>isNew(x)||newSince(x),drop:x=>x.drop,mine:x=>!!(rules&&Object.keys(rules).length)&&matchRules(x,rules)}[preset]||(()=>true));
   const k={ratio:(a,b)=>score(b)-score(a),new:(a,b)=>String(b.first||"").localeCompare(String(a.first||""))||score(b)-score(a),p:(a,b)=>(a.p||9e9)-(b.p||9e9),ppa:(a,b)=>(a.ppa||9e9)-(b.ppa||9e9),a:(a,b)=>b.a-a.a,gs:(a,b)=>(b.gs??-1)-(a.gs??-1),dom:(a,b)=>(b.dom||0)-(a.dom||0),cuts:(a,b)=>(b.cuts||0)-(a.cuts||0)||(b.dom||0)-(a.dom||0)}[f.asort]||((a,b)=>score(b)-score(a));
   r.sort(k);
   searchSummary(r);
@@ -3675,7 +3693,7 @@ function renderSearch(){
   if(sview==="map"){if(window.L5&&L5.ok)L5.searchMap(r,JSON.stringify([f,q,preset]));else $("amapOvW").open=true;$("amapOv").innerHTML=ausMap(r)+`<div class="legend"><span><i class="lg-star"></i>Standout</span><span><i class="lg-ok"></i>Ticks your must-haves</span><span><i class="lg-pin"></i>Other blocks</span><span class="muted">${(n=>n>2500?"2,500 of "+n.toLocaleString("en-AU")+" shown: filter to see the rest":n.toLocaleString("en-AU")+" on the map")(r.filter(x=>x.lat&&x.lng).length)} · tap a dot to open it</span></div>`}
   $("alist").hidden=sview==="map";$("amore").hidden=true;
   if(sview==="map")return;
-  $("alist").innerHTML=rows(r.slice(0,alimit),preset==="mine"?'Nothing matches your rules. Change them in <a href="saved.html">Saved</a>.':"No blocks match. Try fewer filters.");
+  $("alist").innerHTML=rows(r.slice(0,alimit),preset==="mine"?(rules&&Object.keys(rules).length?'Nothing matches your rules. Change them in <a href="saved.html">Saved</a>.':'You haven\'t set any rules yet. Set them in <a href="saved.html">Saved</a>.'):"No blocks match. Try fewer filters.");
   $("amore").hidden=r.length<=alimit;$("amore").textContent=`Show more (${(r.length-alimit).toLocaleString("en-AU")} left)`;
 }
 
@@ -3861,7 +3879,7 @@ window.__search=()=>{if(preset==="mine"){alimit=FIRST_ROWS;renderSearch()}};
     $("pStates").querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=b.dataset.st;draw()});
     const pts=days.filter(d=>d.states&&d.states[cur]).map(d=>[d.date,d.states[cur].ppa,d.states[cur].n]);
     const last=pts[pts.length-1];let h="";
-    if(last)h+=`<p style="margin:6px 0"><b>${cur} now:</b> ${last[2].toLocaleString("en-AU")} blocks for sale; 10–200 acre blocks ask a median ${money(last[1])}/acre.`+(pts.length>=2?` That's ${(()=>{const c=(last[1]/pts[0][1]-1)*100;return (c>=0?"up ":"down ")+Math.abs(c).toFixed(1)+"%"})()} since ${fdate(pts[0][0])}.`:` The trend line builds up day by day.`)+`</p>`;
+    if(last)h+=`<p style="margin:6px 0"><b>${cur} now:</b> ${last[2].toLocaleString("en-AU")} blocks listed, under offer included; 10–200 acre blocks ask a median ${money(last[1])}/acre.`+(pts.length>=2?` That's ${(()=>{const c=(last[1]/pts[0][1]-1)*100;return (c>=0?"up ":"down ")+Math.abs(c).toFixed(1)+"%"})()} since ${fdate(pts[0][0])}.`:` The trend line builds up day by day.`)+`</p>`;
     const m=SM.months.slice(1),v=(SM.states[cur]||[]).slice(1);
     if(m.length){const mx=Math.max(1,...v);h+=`<div style="display:flex;gap:6px;align-items:flex-end;height:90px;margin-top:6px">`+m.map((mm,i)=>`<div style="flex:1;text-align:center"><div title="${fmon(mm)}: ${v[i]} sold" style="height:${4+Math.round(70*v[i]/mx)}px;background:var(--accent);border-radius:4px 4px 0 0"></div><div class="muted" style="font-size:16px">${mm.slice(5)}</div></div>`).join("")+`</div><div class="muted" style="font-size:16px">10+ acre sales on Farmbuy each month in ${cur}. Early months are undercounted (Farmbuy only keeps its latest 3,000 sales), so read the trend from here on.</div>`}
     $("pState").innerHTML=h}
