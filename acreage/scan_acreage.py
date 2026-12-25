@@ -78,6 +78,15 @@ DATE = re.compile(r"\b\d{1,2}\s*/\s*\d{1,2}\s*/\s*\d{2,4}\b"
 PHONE = re.compile(r"(?<![\d$])(?:\(?0[2378]\)?[\s.-]?\d{4}[\s.-]?\d{4}|04\d{2}[\s.-]?\d{3}[\s.-]?\d{3}|1[38]00[\s.-]?\d{3}[\s.-]?\d{3}|\+?61[\s.-]?[2-478][\s.-]?\d{4}[\s.-]?\d{4})(?!\d)")
 FIG = re.compile(r"\$\s*\d[\d,.]*\s*(?:k|million|mil|m)?\b\+?", re.I)
 RANGE = re.compile(r"^\s*(?:-|to|to\s*-)\s*$", re.I)
+def phone_values(t):
+    """Figures an older reader took from phone numbers in these price words (e.g. 42425901 from "07 42425901"), so
+    history points holding them can be left out. The saved history file is not changed."""
+    out = set()
+    for m in PHONE.finditer(html.unescape(t or "")):
+        runs = re.findall(r"\d+", m.group(0))
+        out.update(float(x) for x in runs + ["".join(runs)])
+    return out
+
 def several_prices(t):
     """True when the ad lists two or more prices that are not a range, so no single figure fits the whole block."""
     if re.search(r"\b\d+\s*x\s*\$", t): return True
@@ -779,7 +788,8 @@ def finish(rows, scanned, keep_prev=True):
             r["listed"] = listed
             try: r["dom"] = (datetime.fromisoformat(today) - datetime.fromisoformat(listed)).days
             except Exception: pass
-        pr = [p for _, p in (h.get("prices") or [])]
+        bad = phone_values(r.get("pt"))
+        pr = [p for _, p in (h.get("prices") or []) if p not in bad]
         fpp = (fps.get(sid[2:]) or {}).get("prices") if sid.startswith("fp") else None
         r["cuts"] = sum(1 for a, b in zip(pr, pr[1:]) if b < a) + (len(fpp) if fpp else 0)
     # price history: asking-price changes we have seen, plus earlier sales of the same address
@@ -802,7 +812,9 @@ def finish(rows, scanned, keep_prev=True):
     for r in rows:
         hs = []
         h = hist.get(str(r["id"])) or {}
-        for d, p in (h.get("prices") or []): hs.append([d, p, "asking"])
+        bad = phone_values(r.get("pt"))
+        for d, p in (h.get("prices") or []):
+            if p not in bad: hs.append([d, p, "asking"])
         if str(r["id"]).startswith("fp"):
             for d, pt in ((fps.get(str(r["id"])[2:]) or {}).get("prices") or []):
                 v = parse_price(pt)
