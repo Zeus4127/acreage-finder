@@ -74,6 +74,8 @@ DATE = re.compile(r"\b\d{1,2}\s*/\s*\d{1,2}\s*/\s*\d{2,4}\b"
                   r"|\b\d{1,2}(?::\d\d)?\s*(?:am|pm)\b", re.I)
 # "Lot A $1,150,000 / Lot B $495,000", "$675,000 & $395,000", "OPTION A ... OPTION B", "7 x $50,000": several prices, not a
 # range. Taking the lowest put one lot's price on the whole block and made false bargains.
+# Phone numbers in price text ("PLS CALL 07 42425901", "Contact Michael 0439 761 440") are not prices.
+PHONE = re.compile(r"(?<![\d$])(?:\(?0[2378]\)?[\s.-]?\d{4}[\s.-]?\d{4}|04\d{2}[\s.-]?\d{3}[\s.-]?\d{3}|1[38]00[\s.-]?\d{3}[\s.-]?\d{3}|\+?61[\s.-]?[2-478][\s.-]?\d{4}[\s.-]?\d{4})(?!\d)")
 FIG = re.compile(r"\$\s*\d[\d,.]*\s*(?:k|million|mil|m)?\b\+?", re.I)
 RANGE = re.compile(r"^\s*(?:-|to|to\s*-)\s*$", re.I)
 def several_prices(t):
@@ -88,6 +90,7 @@ def parse_price(t, rough_ok=False):
     if not rough_ok and rough_price(t): return None
     t = html.unescape(t).lower().replace("–", "-")
     if several_prices(t): return None
+    t = PHONE.sub(" ", t)
     t = DATE.sub(" ", t)
     t = re.sub(r"(\d),(?=\s|$)", r"\1 ", t)   # "2027, 5pm": a trailing comma is punctuation, not a thousands group
     if re.search(r"\b(priced from|from \$|lots? from|per lot|each|per block|lots? \d+\s*(?:&|and|,)\s*\d+|\blot\s*\d+[a-z]?\s*[:\-–]?\s*\$)", t): return None
