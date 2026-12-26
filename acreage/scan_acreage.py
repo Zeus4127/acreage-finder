@@ -93,6 +93,71 @@ def several_prices(t):
     f = list(FIG.finditer(t))
     return any(not RANGE.match(t[a.end():b.start()]) for a, b in zip(f, f[1:]))
 
+# Agents' phone numbers and email addresses are kept out of every saved and public file, and so is the ads' own
+# wording: only what the finder reads from an ad (features, catches, how many titles) is kept. Farm Property's terms
+# allow private use only and ban harvesting email addresses; Farmbuy reserves all rights.
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+def strip_contacts(t):
+    """The same words without phone numbers or email addresses."""
+    if not t: return t
+    u = EMAIL.sub(" ", PHONE.sub(" ", t))
+    return t if u == t else re.sub(r"\s+([.,])", r"\1", re.sub(r"\s{2,}", " ", u)).strip()
+
+TITLES = re.compile(r"\b(two|three|four|[234])\s+(?:separate\s+|freehold\s+)?titles\b", re.I)
+def title_count(desc):
+    """2, 3 or 4 when the ad says the block is on that many titles (the website notes it beside a range price)."""
+    m = TITLES.search(desc or "")
+    return {"two": 2, "three": 3, "four": 4}.get(m.group(1).lower(), None) if m and not m.group(1).isdigit() else (int(m.group(1)) if m else None)
+
+def fp_read(desc):
+    """Features, catches and title count from a Farm Property description (read once, then the words are dropped)."""
+    low = (desc or "").lower()
+    feats = [k for k, _, rx, _ in FEATURES if re.search(rx, low)]
+    flags = [k for k, _, rx, _ in FLAGS if re.search(rx, low)]
+    if "power" in feats and re.search(r"no power|no electricity", low): feats.remove("power")
+    return feats, flags, title_count(desc)
+
+def clean_fp_entry(r):
+    """Drop a Farm Property cache entry's description, agent name and contact details, keeping what was read from them."""
+    if r.get("desc"):
+        r["feats"], r["flags"], nt = fp_read(r["desc"])
+        if nt: r["nt"] = nt
+    r.pop("desc", None); r.pop("agent", None)
+    if r.get("pt"): r["pt"] = strip_contacts(r["pt"])
+    if r.get("prices"): r["prices"] = [[d, strip_contacts(t)] for d, t in r["prices"]]
+    return r
+
+def clean_saved_files():
+    """One-off and safe to repeat: take contact details and ad wording out of the caches already saved, and take out of
+    the price history the figures that were really phone numbers (read from the last saved price words)."""
+    fp_path = os.path.join(HERE, "fp-sale-cache.json")
+    try: fp = json.load(open(fp_path))
+    except Exception: fp = None
+    if fp and any("desc" in r or "agent" in r or PHONE.search(r.get("pt") or "") or EMAIL.search(r.get("pt") or "") for r in fp.values()):
+        for r in fp.values(): clean_fp_entry(r)
+        json.dump(fp, open(fp_path, "w"), separators=(",", ":")); print("Cleaned fp-sale-cache.json")
+    dp = os.path.join(HERE, "details-cache.json")
+    try: det = json.load(open(dp))
+    except Exception: det = None
+    if det and any(d.get("desc") for d in det.values()):
+        for d in det.values():
+            if d.get("desc"):
+                nt = title_count(d["desc"])
+                if nt: d["nt"] = nt
+                d["desc"] = ""
+        json.dump(det, open(dp, "w")); print("Cleaned details-cache.json")
+    hp, pth = os.path.join(HERE, "listings-history.json"), os.path.join(HERE, "acreage-data.js")
+    try: hist = json.load(open(hp)); old = json.loads(open(pth).read().split("=", 1)[1].rstrip().rstrip(";"))["listings"]
+    except Exception: return
+    n = 0
+    for r in old:
+        bad = phone_values(r.get("pt")); h = hist.get(str(r["id"]))
+        if not bad or not h: continue
+        keep = [e for e in h.get("prices", []) if e[1] not in bad]
+        if len(keep) != len(h.get("prices", [])): h["prices"] = keep; n += 1
+        if h.get("ask") in bad: h.pop("ask", None); h.pop("cfair", None); h.pop("lfair", None)
+    if n: json.dump(hist, open(hp, "w")); print("Took phone numbers out of the price history of", n, "blocks")
+
 def parse_price(t, rough_ok=False):
     """Lowest sensible dollar figure in a price string, or None (also None for a rough band, see ROUGH)."""
     if not t: return None
@@ -168,7 +233,7 @@ def detail(url):
     la = re.search(r'data-lat="(-?[\d.]+)"', s); lo = re.search(r'data-lng="(-?[\d.]+)"', s)
     rg = re.search(r'"property":\{"address":\{[^}]*"region":(null|"[^"]*")', s)
     region = json.loads(rg.group(1)) if rg else None
-    return {"feats": feats, "flags": flags, "desc": desc[:320], "sold": sold, "uo2": uo, "v": 2,
+    return {"feats": feats, "flags": flags, "desc": "", "nt": title_count(desc), "sold": sold, "uo2": uo, "v": 2,
             "lat": float(la.group(1)) if la else None, "lng": float(lo.group(1)) if lo else None, "region": region}
 
 # ---- NSW planning: zoning and minimum lot size --------------------------------
@@ -557,10 +622,10 @@ def fp_listings(rows):
         if not x.get("live") or not x.get("acres") or x["acres"] < MIN_ACRES or x.get("state") not in STATES: continue
         pc = x.get("postcode") or "000"
         if any(abs(a - x["acres"]) <= max(1.0, 0.03 * a) for a in have.get(pc, [])): continue
-        desc = x.get("desc") or ""; low = desc.lower()
-        feats = [k for k, _, rx, _ in FEATURES if re.search(rx, low)]
-        flags = [k for k, _, rx, _ in FLAGS if re.search(rx, low)]
-        if "power" in feats and re.search(r"no power|no electricity", low): feats.remove("power")
+        desc = x.get("desc") or ""
+        if "feats" in x: feats, flags, nt = x["feats"], x.get("flags") or [], x.get("nt")
+        else: feats, flags, nt = fp_read(desc)
+        read = bool(desc) or "feats" in x
         ty = (x.get("type") or "").strip()
         ty = {"Grazing": "Livestock", "Mixed": "Mixed Farming", "Irrigation": "Cropping", "Specialty": "Specialist"}.get(ty, ty)
         addr = x.get("address") or ""
@@ -570,8 +635,8 @@ def fp_listings(rows):
         out.append({"id": "fp" + x["id"], "s": x["state"], "sub": sub.title() if sub.isupper() else sub, "addr": f"{addr} {x['state']} {pc}",
                     "pc": pc, "a": round(x["acres"], 1), "pt": pt, "p": parse_price(pt),
                     "uo": "under" in status or "under offer" in pt.lower() or "under contract" in pt.lower(),
-                    "ct": x.get("status") or "", "type": ty, "u": x["url"], "ag": x.get("agent") or "", "bed": x.get("bed") or 0,
-                    "feats": feats, "flags": flags, "desc": desc[:320] if desc else None, "sold": "sold" in status,
+                    "ct": x.get("status") or "", "type": ty, "u": x["url"], "ag": "", "bed": x.get("bed") or 0,
+                    "feats": feats, "flags": flags, "desc": "" if read else None, "nt": nt, "sold": "sold" in status,
                     "lat": x.get("lat"), "lng": x.get("lng"), "src": "fp"})
         have.setdefault(pc, []).append(x["acres"])
     return out
@@ -620,6 +685,7 @@ def verdict(p, lo, hi):
     return "over"
 
 def main():
+    clean_saved_files()
     details = "--no-details" not in sys.argv
     pth = os.path.join(HERE, "acreage-data.js")
     if "--rescore" in sys.argv:
@@ -948,6 +1014,14 @@ def finish(rows, scanned, keep_prev=True):
             "sold": [{k: x.get(k) for k in ("id", "sub", "s", "pc", "region", "a", "p", "house", "bush", "sold", "u", "lat", "lng", "src", "addr")} for x in sold
                      if x["a"] >= MIN_ACRES and (x.get("src") != "nsw" or x["id"] in used)],
             "listings": rows}
+    for r in rows:
+        if r.get("pt"): r["pt"] = strip_contacts(r["pt"])
+        if r.get("ct"): r["ct"] = strip_contacts(r["ct"])
+        if r.get("desc"):
+            if not r.get("nt"): r["nt"] = title_count(r["desc"])
+            r["desc"] = ""
+        if not r.get("nt"): r.pop("nt", None)
+        if str(r["id"]).startswith("fp"): r["ag"] = ""
     prev_ids = set()
     pth = os.path.join(HERE, "acreage-data.js")
     if os.path.exists(pth):

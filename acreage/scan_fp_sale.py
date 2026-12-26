@@ -13,6 +13,7 @@ from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from scan_fp_sold import BASE, HERE, get, text, ADDR
+from scan_acreage import clean_fp_entry, strip_contacts
 
 CACHE = os.path.join(HERE, "fp-sale-cache.json")
 MIN_ACRES = float(os.environ.get("ACREAGE_MIN_ACRES", "10"))
@@ -30,7 +31,7 @@ def parse_cards(page):
         pr = re.search(r'property-price[^"]*">(.*?)</div>', p, re.S)
         t = text(p)
         r = {"id": pid, "url": BASE + (href.group(1) if href else "/property/" + pid),
-             "pt": text(pr.group(1)) if pr else ""}
+             "pt": strip_contacts(text(pr.group(1))) if pr else ""}
         a = text(addr.group(1)) if addr else ""
         am = ADDR.search(a) or ADDR.search(t)
         if am:
@@ -43,9 +44,6 @@ def parse_cards(page):
             r["type"] = ft.group(1).strip()
         bed = re.search(r'mdi-bed"></i><strong>\s*(\d+)', p)
         r["bed"] = int(bed.group(1)) if bed else 0
-        ag = re.search(r'card-title"[^>]*>([^<]+)</h6>', p)
-        if ag:
-            r["agent"] = html.unescape(ag.group(1)).strip()
         out.append(r)
     return out
 
@@ -84,6 +82,7 @@ def save(c):
 
 def main():
     c = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
+    for r in c.values(): clean_fp_entry(r)
     today = date.today().isoformat()
     first = get(BASE + "/buy?pagenumber=1&order=LastUpdateNewest")
     last = max([int(x) for x in re.findall(r"pagenumber=(\d+)", first)] or [1])
@@ -111,7 +110,7 @@ def main():
     for i, r in enumerate(todo, 1):
         page = get(r["url"])
         if page:
-            r.update(parse_detail(page))
+            r.update(parse_detail(page)); clean_fp_entry(r)   # keep what was read from the description, not its words
         if i % 50 == 0:
             save(c)
             print("  detail %d/%d" % (i, len(todo)), flush=True)

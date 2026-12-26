@@ -3135,8 +3135,8 @@ const D=window.ACREAGE_DATA||{listings:[],guide:{},model:{}};
   if(ONE[id]&&same(r,ONE[id])){r.pt=ONE[id][2]+" Ad: "+(r.pt||"");["p","v","fair","cfair","offer","walk","ratio","lo","hi","drop","ppa"].forEach(k=>delete r[k]);return}
   if(NOTE[id]&&same(r,NOTE[id])){r.pt=NOTE[id][2]+" Ad: "+(r.pt||"");if(id==="434977")r.v=null;return}
   if(r._chk||WHOLE.has(id)||!r.p||!/\d\s*(?:-|to)\s*\$?\d/i.test(r.pt||""))return;
-  const m=(r.desc||"").match(/\b(two|three|four|[234])\s+(?:separate\s+|freehold\s+)?titles\b/i);
-  if(m){const n=N[m[1].toLowerCase()];r.pt=`On ${n} titles: check the price covers ${W[n]}. Ad: ${r.pt}`}})}
+  const m=(r.desc||"").match(/\b(two|three|four|[234])\s+(?:separate\s+|freehold\s+)?titles\b/i),n=r.nt||(m&&N[m[1].toLowerCase()]);
+  if(W[n])r.pt=`On ${n} titles: check the price covers ${W[n]}. Ad: ${r.pt}`})}
 // Price history: before 24 Dec a closing date's year was sometimes read as a price ($2,026,000 from "2026", $27,000 from "/27").
 // Leave those points out of what the site shows; the saved history file is unchanged.
 (D.listings||[]).forEach(r=>{if(r.hist&&r.hist.length)r.hist=r.hist.filter(e=>!(e[1]>=2024000&&e[1]<=2028000&&e[1]%1000===0)&&!(e[1]>=24000&&e[1]<=28000&&e[1]%1000===0&&/\/\s*(2[4-8])\b|20(2[4-8])/.test(r.pt||"")))});
