@@ -74,12 +74,12 @@ DATE = re.compile(r"\b\d{1,2}\s*/\s*\d{1,2}\s*/\s*\d{2,4}\b"
                   r"|\b\d{1,2}(?::\d\d)?\s*(?:am|pm)\b", re.I)
 # "Lot A $1,150,000 / Lot B $495,000", "$675,000 & $395,000", "OPTION A ... OPTION B", "7 x $50,000": several prices, not a
 # range. Taking the lowest put one lot's price on the whole block and made false bargains.
-# Phone numbers in price text ("PLS CALL 07 42425901", "Contact Michael 0439 761 440") are not prices.
+# Phone numbers in price text ("PLS CALL 07 4xxx xxxx", "Contact Sam 04xx xxx xxx") are not prices.
 PHONE = re.compile(r"(?<![\d$])(?:\(?0[2378]\)?[\s.-]?\d{4}[\s.-]?\d{4}|04\d{2}[\s.-]?\d{3}[\s.-]?\d{3}|1[38]00[\s.-]?\d{3}[\s.-]?\d{3}|\+?61[\s.-]?[2-478][\s.-]?\d{4}[\s.-]?\d{4})(?!\d)")
 FIG = re.compile(r"\$\s*\d[\d,.]*\s*(?:k|million|mil|m)?\b\+?", re.I)
 RANGE = re.compile(r"^\s*(?:-|to|to\s*-)\s*$", re.I)
 def phone_values(t):
-    """Figures an older reader took from phone numbers in these price words (e.g. 42425901 from "07 42425901"), so
+    """Figures an older reader took from phone numbers in these price words (an eight-digit figure from "07 4xxx xxxx"), so
     history points holding them can be left out. The saved history file is not changed."""
     out = set()
     for m in PHONE.finditer(html.unescape(t or "")):
