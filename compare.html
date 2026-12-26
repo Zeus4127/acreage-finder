@@ -75,7 +75,7 @@ h3{margin:0;font-size:16.5px;font-weight:700;letter-spacing:-.015em;text-wrap:ba
 .loc{font-size:16px;color:var(--muted)}
 .pills{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .pill{font-size:16px;font-weight:600;padding:3px 8px;border-radius:6px;white-space:nowrap;letter-spacing:.005em}
-.v-great{background:var(--ok-soft);color:var(--ok)}.v-why{background:var(--warn-soft);color:var(--warn)}.v-good{background:var(--good-soft);color:var(--good)}.v-fair{background:var(--info-soft);color:var(--info)}.v-high{background:var(--warn-soft);color:var(--warn)}.v-over,.v-gone{background:var(--stop-soft);color:var(--stop)}.v-none{background:var(--head);color:var(--muted)}
+.v-great{background:var(--ok-soft);color:var(--ok)}.v-why{background:var(--warn-soft);color:var(--warn)}.v-good{background:var(--good-soft);color:var(--good)}.v-fair{background:var(--info-soft);color:var(--info)}.v-high{background:var(--warn-soft);color:var(--warn)}.v-over,.v-gone{background:var(--stop-soft);color:var(--stop)}.v-none{background:var(--head);color:var(--muted)}.v-check{background:var(--warn-soft,#f6e3c4);color:var(--ink)}
 .st{background:var(--head);color:var(--ink2)}
 .pill.star{background:var(--ochre-soft);color:var(--ochre)}
 .gs{display:inline-flex;align-items:center;gap:6px;font-size:16px;font-weight:700;padding:3px 9px 3px 4px;border-radius:999px;background:var(--head);color:var(--ink)}
@@ -1840,7 +1840,7 @@ html body :is(.panel,.tsec,.bsec,.ch,.ruler,.qa,details.acc,.kf,.tiles,.pulse-mi
 html body .pill{font-size:16px;border-radius:4px;padding:2px 8px}
 html body .pill.v-great,html body .pill.v-good{background:var(--sky);color:#fff}
 html body .pill.star,html body .bp-hero .pill.star{background:var(--gold);color:#fff}
-html body :is(.pill.v-high,.pill.v-why,.pill.v-fair,.pill.st,.pill.v-none){background:var(--head);color:var(--ink)}
+html body :is(.pill.v-high,.pill.v-why,.pill.v-fair,.pill.st,.pill.v-none,.pill.v-check){background:var(--head);color:var(--ink)}
 html body .gsb{background:var(--faint);border-radius:6px}
 html body .gsb.hi{background:var(--sky)}html body .gsb.mid{background:var(--navy)}
 /* bands */
@@ -2713,7 +2713,7 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
   <div class="dopt-top"><h2 id="doptH">Look and feel</h2><button type="button" class="dopt-x" data-dopt-close aria-label="Close look and feel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <p class="what">Pick the colours and style you like. It changes straight away and is remembered on this device.</p>
   <div class="dopt-save"><h4>Save this look</h4><p class="what">Keep up to 6 looks and switch between them.</p><div class="dopt-slots" id="doptSlots"></div></div>
-    <div class="look" id="lookBox"><p class="what">Pick the colours and style you like. It changes straight away and is remembered on this device.</p>
+    <div class="look" id="lookBox">
     <div><h4>Colour theme <span class="muted" id="lookThN"></span></h4><div class="look-grid" id="lookTh"></div></div>
     <div id="lookRows"></div>
     <div><button type="button" class="btn ghost" id="lookReset">Back to the standard look</button></div></div>
@@ -3014,6 +3014,114 @@ const D=window.ACREAGE_DATA||{listings:[],guide:{},model:{}};
 // Agents' phone numbers sometimes sit in the price words ("PLS CALL 07 42425901"): keep them out of what the site shows.
 {const PH=/(?<![\d$])(?:\(?0[2378]\)?[\s.-]?\d{4}[\s.-]?\d{4}|04\d{2}[\s.-]?\d{3}[\s.-]?\d{3}|1[38]00[\s.-]?\d{3}[\s.-]?\d{3}|\+?61[\s.-]?[2-478][\s.-]?\d{4}[\s.-]?\d{4})(?!\d)/g;
  (D.listings||[]).forEach(r=>{if(r.pt&&PH.test(r.pt)){PH.lastIndex=0;r.pt=r.pt.replace(PH,"").replace(/\s+([.,])/g,"$1").replace(/\s{2,}/g," ").trim()}PH.lastIndex=0})}
+// Checked against the ads on 25 and 26 Dec 2026 (blocks sold in parts, and the ads behind "Great deal" badges). Each note shows only
+// while the ad's price words and size are what was checked; if the ad changes, the block goes back to normal.
+// part: the price or acres cover only part of the land, so no price, value or verdict is worked out from them.
+// gone: the ad says it's under offer or contract. catch: the ad names a catch, so the deal badge is held back. note: a line only.
+{const CHK={
+ "431858":["$255,000",49.4,"part","Price is for 1 of 2 blocks (about 24.7 acres each). Titles aren't registered yet."],
+ "300636":["$177,000 - $192,000",16.9,"part","Price is for one house lot, not all 16.9 acres."],
+ "408099":["$899,000",438.5,"part","Price is for the front title only; the rear title is about $700k more."],
+ "249422":["$320,000",57.8,"part","Price is for the last lot, about 30 of the 57.8 acres."],
+ "368606":["$555,000 - $615,000 including GST",12.4,"part","The range is two lots with a price each. The acres fit one lot."],
+ "403054":["$2,200,000",89.4,"part","Lot 229 is sold; the price is for Lot 227. The acres are for both."],
+ "430120":["Lot 1: $480,000 - $525,000, Lot 2: Sold",210.5,"part","Lot 2 is sold; the price is for Lot 1. The acres are for both."],
+ "410521":["5 Sold, 1 Remaining",2436.5,"part","5 of 6 lots are sold; about 100 ha (247 acres) is left."],
+ "415390":["One Lot Remaining",155.4,"part","Lots 1 and 2 are sold; one lot is left. The acres are for all three."],
+ "422040":["Various Allotments see listing",304.8,"part","5 of 7 lots are under contract. The acres are for all seven."],
+ "435278":["$645,000 - $675,000 each",24.6,"part","This lot (711) is sold; Lot 712 is left."],
+ "311036":["$250,000 per block.",20.1,"part","Price is per lot, and one lot is sold or under contract. The acres are for all lots."],
+ "420672":["$175,000 Each",31.5,"part","Price is per lot, and one lot is sold or under contract. The acres are for all lots."],
+ "186062":["5 Rainforest Blocks - From: $465,000-$585,000",80.0,"part","Price is per block; the acres are for all 5 blocks."],
+ "404409":["10 Rainforest Blocks - From: $420,000-$620,000",80.0,"part","Price is per block; the acres are for all 10 blocks."],
+ "409737":["($900000 - $1300000)",197.7,"part","The range is per lot; the acres are for all the lots."],
+ "369365":["$400,000",103.8,"gone","The ad says both lots are under offer."],
+ "421350":["$725000",121.1,"gone","The ad is headed Under Contract."],
+ "437715":["Asking $750,000",102.0,"catch","The auction was on 9 Dec and the ad is still up. Check it's still for sale."],
+ "430600":["$1,790,000",764.8,"catch","Sold whole or as two parcels; the ad doesn't say which the price buys."],
+ "439619":["Fr 3mil - 5mil +",1000.0,"catch","Either lot can be bought alone; the ad ties no price to a lot."],
+ "382323":["Price Guide $499,000 - $520,000",60.0,"catch","The ad says there's no right to build a house."],
+ "325905":["$700,000 to 750,000",33.6,"catch","The ad says there's no right to build a house."],
+ "441884":["$350,000 - $380,000",45.5,"catch","The ad says there's no right to build a house."],
+ "352425":["$445,000 + GST",48.0,"catch","The ad says there's no right to build a house."],
+ "432567":["OFFERS OVER $650,000",324.4,"catch","The ad says there's no right to build a house."],
+ "384698":["$200,000",38.0,"catch","Weekender only: up to 60 days a year."],
+ "438629":["623878",770.8,"catch","Zoned Public Conservation and Resource."],
+ "436617":["$450,000",879.7,"catch","A conservation zone covers most of it: it can't be logged or cleared."],
+ "441985":["$325,000",288.4,"catch","A covenant covers 219.9 of the 288.4 acres."],
+ "441542":["Offers Over $595,000",414.4,"catch","A covenant covers about 150 of the 167.7 ha."],
+ "415834":["$385,000",462.0,"catch","Covenant: you can only build inside a 2 ha area."],
+ "441909":["Offers Over $295,000",11.8,"catch","The title hasn't been issued yet."],
+ "407035":["$295,000 - $315,000",14.5,"catch","The way in crosses a river; 4WD needed."],
+ "414379":["ONLY $700,000",160.4,"catch","Most of the farm has flood overlays."],
+ "440026":["$490,000 - $530,000",20.0,"catch","The house has fire damage."],
+ "431115":["$359,000",18.6,"catch","The house has extensive white ant damage."],
+ "441060":["$360,000",36.8,"catch","The house has termite damage."],
+ "438992":["$620,000 - $680,000",18.0,"catch","The house needs a complete renovation, structural too."],
+ "425463":["$999,999",480.0,"catch","No formal council approval."],
+ "430818":["$800,000",289.3,"catch","Three of the four cottages need full renovation."],
+ "442399":["470000",255.2,"note","The ad's words give 225.25 acres, not 255.2. Check the size."],
+ "438275":["265000",23.1,"note","The ad also says about 20 acres. Check the size."],
+ "406167":["Best Offer Over $249,000",24.9,"note","The ad also says 22.73 acres. Check the size."],
+ "441103":["OFFERS OVER $995,000",10.9,"note","The ad also says 10 acres. Check the size."],
+ "393445":["$1,450,000",26.5,"note","The ad also says about 25 acres. Check the size."],
+ "420233":["$899,000 - $920,000",168.0,"note","The ad gives 168 acres and 63 ha (155.7 acres). Check the size."],
+ "430145":["890000",576.5,"note","May be the same land as block 412392."],
+ "412392":["NEW PRICE $890,000",576.2,"note","May be the same land as block 430145."],
+ "364125":["$230,000",12.2,"note","Same road, size and price as block 346341: the same land or a neighbouring lot."],
+ "346341":["$230,000",12.2,"note","Same road, size and price as block 364125: the same land or a neighbouring lot."],
+ "327501":["$750,000 NEG PLUS GST IF APPLICABLE",10.5,"note","Same corner and size as block 269200, listed at another price."],
+ "269200":["Offers in the area of $1.5 million +GST Considered",10.5,"note","Same corner and size as block 327501, listed at another price."],
+ "372923":["",888.0,"note","The sellers wish to keep about 180 of the 888 acres."],
+ // second round, read 26 Dec 2026
+"412958":["$1,400,000 Negotiable",877.2,"catch","The ad's words say 200 ha (494 acres) and 'two grazing properties'; its size box says 355 ha. The size is unclear."],
+ "348890":["Price Guide $890,000 to $950,000",51.5,"catch","Half of a 100 acre property, held as tenants in common."],
+ "439254":["$1,650,000",19.0,"catch","Crown lease, not freehold."],
+ "436471":["1100000",890.0,"catch","Leasehold, ending 30 June 2046."],
+ "386930":["$749000",164.4,"catch","The lot isn't registered or approved yet."],
+ "434732":["$265,000",20.0,"catch","The lot isn't registered or approved yet."],
+ "442059":["$825,000",23.7,"catch","The lot isn't registered or approved yet."],
+ "442061":["$1,049,000",24.0,"catch","The lot isn't registered or approved yet."],
+ "419445":["$489,000",24.1,"catch","The lot isn't registered or approved yet. May be the same land as block 420185."],
+ "431358":["$350,000",69.2,"catch","The ad says there's no right to build a house."],
+ "435841":["$315,000",60.0,"catch","The ad says there's no right to build a house."],
+ "434494":["$340,000",42.9,"catch","The ad says there's no right to build a house."],
+ "441941":["$199,000",92.7,"catch","The ad says there's no right to build a house."],
+ "406477":["$620,000",40.0,"catch","The ad says there's no right to build a house."],
+ "439871":["$439,000",270.1,"catch","The building isn't approved to live in."],
+ "433632":["$595,000.00",126.8,"catch","The building isn't approved to live in."],
+ "439582":["$595,000",117.0,"catch","The building isn't approved to live in."],
+ "423250":["$350,000",40.0,"catch","The house needs a full renovation."],
+ "439475":["$985,000",16.3,"catch","The house is half renovated."],
+ "426056":["$290,000",48.9,"catch","The house is in disrepair."],
+ "411768":["$780,000 - $840,000",600.0,"catch","A biodiversity agreement is on the land."],
+ "441680":["$295,000",157.0,"catch","A covenant is on the land."],
+ "433893":["OFFERS ABOVE $1,950,000",133.3,"catch","About 50 acres is reserve bush; GST is added if it isn't farmed."],
+ "399235":["$549,000",128.0,"catch","Only part of it is zoned Rural."],
+ "437978":["$1,150,000",209.7,"catch","Most of it floods."],
+ "434212":["$580,000 - $630,000",101.4,"catch","The auction was on 6 Nov and the ad is still up. Check it's still for sale."],
+ "423951":["$899,000",493.0,"catch","The way in is an unformed council road; 4WD needed."],
+ "331545":["$950,000",162.8,"catch","25.55 of the 162.8 acres is only a grazing licence."],
+ "432072":["$1,450,000",319.8,"note","The ad also says 308 acres. Check the size."],
+ "437318":["$450,000",10.6,"note","The ad also says about 10 acres. Check the size."],
+ "420185":["$489,000",24.1,"note","May be the same land as block 419445."],
+ "433238":["750000",139.3,"note","May be the same land as block 321757."],
+ "321757":["750000",139.3,"note","May be the same land as block 433238."],
+ "319360":["$490,000",16.0,"note","May be the same land as block 298957."],
+ "298957":["$490,000",17.0,"note","May be the same land as block 319360."],
+ "333913":["$820,000",51.0,"note","May be the same land as block 325894."],
+ "325894":["$820,000",51.0,"note","May be the same land as block 333913."],
+ "441556":["$1,650,000",418.0,"note","May be the same land as block 337646, listed at another price."],
+ "337646":["$1,750,000",417.0,"note","May be the same land as block 441556, listed at another price."],
+ "435936":["$949,000",47.0,"note","May be the same land as block 435935, listed at another price."],
+ "435935":["$980,000",47.0,"note","May be the same land as block 435936, listed at another price."]},
+  DROP=["p","v","fair","cfair","offer","walk","ratio","lo","hi","drop","ppa"];
+ (D.listings||[]).forEach(r=>{const c=CHK[String(r.id)];
+  if(c&&(r.pt||"").trim()===c[0]&&Math.abs((r.a||0)-c[1])<0.15){r._chk=1;r.pt=c[3]+" Ad: "+(r.pt||"");
+   if(c[2]==="part")DROP.forEach(k=>delete r[k]);else if(c[2]==="gone"){r.uo=true;r.v=null}else if(c[2]==="catch"){r.v=null;r._catch=1}return}
+  // price words that say the whole block is gone: "SOLD", "LEASED!", "Under Contract" (not "must be sold" and the like)
+  const w=(r.pt||"").trim().match(/^(sold|leased|under contract)!?$/i);
+  if(w&&!r.uo){r._chk=1;r.uo=true;r.v=null;if(/^leased/i.test(w[1]))r.pt="This ad is a lease, not a sale. Ad: "+r.pt}})}
 // Blocks sold as several titles: say so beside the price. Checked against the ads on 25 Dec 2026: some prices buy every
 // title, one buys a single title, most ads don't say.
 {const N={two:2,three:3,four:4,"2":2,"3":3,"4":4},W={2:"both",3:"all three",4:"all four"},
@@ -3026,9 +3134,12 @@ const D=window.ACREAGE_DATA||{listings:[],guide:{},model:{}};
  (D.listings||[]).forEach(r=>{const id=String(r.id);
   if(ONE[id]&&same(r,ONE[id])){r.pt=ONE[id][2]+" Ad: "+(r.pt||"");["p","v","fair","cfair","offer","walk","ratio","lo","hi","drop","ppa"].forEach(k=>delete r[k]);return}
   if(NOTE[id]&&same(r,NOTE[id])){r.pt=NOTE[id][2]+" Ad: "+(r.pt||"");if(id==="434977")r.v=null;return}
-  if(WHOLE.has(id)||!r.p||!/\d\s*(?:-|to)\s*\$?\d/i.test(r.pt||""))return;
+  if(r._chk||WHOLE.has(id)||!r.p||!/\d\s*(?:-|to)\s*\$?\d/i.test(r.pt||""))return;
   const m=(r.desc||"").match(/\b(two|three|four|[234])\s+(?:separate\s+|freehold\s+)?titles\b/i);
   if(m){const n=N[m[1].toLowerCase()];r.pt=`On ${n} titles: check the price covers ${W[n]}. Ad: ${r.pt}`}})}
+// Price history: before 24 Dec a closing date's year was sometimes read as a price ($2,026,000 from "2026", $27,000 from "/27").
+// Leave those points out of what the site shows; the saved history file is unchanged.
+(D.listings||[]).forEach(r=>{if(r.hist&&r.hist.length)r.hist=r.hist.filter(e=>!(e[1]>=2024000&&e[1]<=2028000&&e[1]%1000===0)&&!(e[1]>=24000&&e[1]<=28000&&e[1]%1000===0&&/\/\s*(2[4-8])\b|20(2[4-8])/.test(r.pt||"")))});
 // The same block is sometimes advertised twice (same address, size and price). It shows once, with every ad linked on its page.
 const AKA={},RAWN=D.listings.length;
 const L=(()=>{const g={},nm=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
@@ -3038,7 +3149,7 @@ const L=(()=>{const g={},nm=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]+/g
     ["feats","flags"].forEach(f=>m[f]=[...new Set(v.flatMap(x=>x[f]||[]))]);v.slice(1).forEach(x=>AKA[x.id]=m);return m})})();
 D.listings=L;
 const STATES=["QLD","NSW","VIC","SA","WA","NT","TAS"];
-const VN={why:"Unusually cheap: find out why",great:"Great deal",good:"Good deal",fair:"Fair price",high:"A bit high",over:"Overpriced",none:"No price shown",gone:"Under offer / sold"};
+const VN={why:"Unusually cheap: find out why",great:"Great deal",good:"Good deal",fair:"Fair price",high:"A bit high",over:"Overpriced",none:"No price shown",gone:"Under offer / sold",check:"Read the catch first"};
 const FEAT={house:"House or cabin",dam:"Dam",bore:"Bore",creek:"Creek or river",power:"Power",solar:"Solar",shed:"Shed",fenced:"Fenced",bitumen:"Sealed road",rain:"Good rainfall",vendor:"Vendor finance",titles:"More than one title",subdiv:"Mentions subdivision",bush:"Bush block"};
 const FLAG={covenant:"Covenant / conservation agreement",nobuild:"No house allowed",lease:"Leasehold",access:"Check legal access",flood:"Flood-prone",remote:"Off-grid, no services",gas:"Gas wells",station:"Pastoral station: priced on its own"};
 const $=id=>document.getElementById(id);
@@ -3050,7 +3161,7 @@ const gone=x=>x.uo||x.sold;
 // the ad only hints at a price ("High $1m"): show its own words, never a made-up figure
 const noP=x=>x.rough?"No set price":"Price on request",adSays=x=>`Ad says “${x.pt}”`;
 const byId={};L.forEach(x=>byId[x.id]=x);Object.keys(AKA).forEach(i=>byId[i]=AKA[i]);const SOLD=D.sold||[];SOLD.forEach(x=>byId[x.id]=x);
-const vkey=x=>gone(x)?"gone":(x.v||"none");
+const vkey=x=>gone(x)?"gone":x._catch?"check":(x.v||"none");
 // "$250,000", "300k" and "1.2m" all read as numbers; anything else is NaN
 const num=v=>{const m=String(v).replace(/[\s,$]/g,"").match(/^(\d*\.?\d+)(k|m|mil|million)?$/i);return m?+m[1]*(m[2]?(/^k/i.test(m[2])?1e3:1e6):1):NaN};
 const fdate=s=>{const d=new Date(String(s).slice(0,10));return isNaN(d)?String(s):d.toLocaleDateString("en-AU",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})};
@@ -3377,7 +3488,7 @@ function readPaste(){
   if(best)$("cPrice").value=Math.round(best);
   const s=t.match(/\b(QLD|NSW|VIC|SA|WA|TAS|NT)\b\s*(\d{4})?/i);if(s){$("cState").value=s[1].toUpperCase();if(s[2])$("cPc").value=s[2]}
   else{const p=t.match(/\b([02-7]\d{3})\b/);if(p){$("cPc").value=p[1];$("cState").value=PC[p[1][0]]||"QLD"}}
-  {const tn=t.replace(/\b(?:no|not|nil|without|free of|not subject to)\s+(?:any\s+|a\s+)?(?:covenants?|heritage agreements?|conservation agreements?|leasehold|flood(?:ing|-prone)?|legal access issues?)\b/gi," ");Object.keys(CF).forEach(k=>$("cf-"+k).checked=RX[k].test(tn))}
+  {const tn=t.replace(/\b(?:no|not|nil|without|free of|free from|not subject to)\s+(?:any\s+|a\s+)?(?:(?:building|restrictive|registered|title|land|running|permanent|mains|grid)\s+){0,2}(?:covenants?|heritage agreements?|conservation agreements?|leasehold|flood(?:ing|-prone)?|legal access issues?|creeks?|rivers?|water|power)\b|\b(?:covenant|flood)[- ]free\b/gi," ");Object.keys(CF).forEach(k=>$("cf-"+k).checked=RX[k].test(tn))}
   if(!m&&!best){say("I couldn't find a size or a price in that text. Type the acres and asking price below, then tap Check it.");return}
   check();
 }
@@ -3447,22 +3558,22 @@ function regs(){
   const f=rs.value,k=$("rSort").value;
   let r=H.regions.filter(x=>!x.is_state&&(!f||x.state===f));
   r.sort((a,b)=>k==="median"?a.median-b.median:(b[k]??-99)-(a[k]??-99));
-  $("rtable").innerHTML=r.map(x=>`<tr data-r="${esc(x.state+"|"+x.name)}" style="cursor:pointer"><td><button type="button" class="more" data-band="${esc(x.state+"|"+x.name)}">${esc(x.name)}</button></td><td>${x.state}</td><td class="r num">${money(pa(x.median))}</td><td class="r num" ${cls(x.yoy)}>${pc(x.yoy)}</td><td class="r num" ${cls(x.cagr5)}>${pc(x.cagr5)}</td><td class="r num" ${cls(x.cagr10)}>${pc(x.cagr10)}</td><td class="r num" ${cls(x.cagr20)}>${pc(x.cagr20)}</td></tr>`).join("");
+  $("rtable").innerHTML=(r.length?"":`<tr><td colspan="7">No region figures for ${esc(rs.options[rs.selectedIndex].text)} in the farm price data yet.</td></tr>`)+r.map(x=>`<tr data-r="${esc(x.state+"|"+x.name)}" style="cursor:pointer"><td><button type="button" class="more" data-band="${esc(x.state+"|"+x.name)}">${esc(x.name)}</button></td><td>${x.state}</td><td class="r num">${money(pa(x.median))}</td><td class="r num" ${cls(x.yoy)}>${pc(x.yoy)}</td><td class="r num" ${cls(x.cagr5)}>${pc(x.cagr5)}</td><td class="r num" ${cls(x.cagr10)}>${pc(x.cagr10)}</td><td class="r num" ${cls(x.cagr20)}>${pc(x.cagr20)}</td></tr>`).join("");
 }
-rs.onchange=regs;$("rSort").onchange=regs;regs();
+rs.onchange=()=>{regs();lg()};$("rSort").onchange=regs;regs();
 document.addEventListener("click",e=>{const tr=e.target.closest("#rtable tr"),b=e.target.closest("[data-band]")||(tr&&tr.querySelector("[data-band]"));if(!b)return;const [s,n]=b.dataset.band.split("|");
   const bs=H.bands.filter(x=>x.state===s&&x.region.toUpperCase()===n.toUpperCase());
   $("bands").innerHTML=bs.length?`<h3 style="font-size:16px;margin-top:6px">${esc(n)} (${s}) by farm size</h3><div class="tablewrap"><table><thead><tr><th>Farm size</th><th class="r">≈ acres</th><th class="r">$/acre 2025</th><th class="r">Last year</th><th class="r">10 yrs, per year</th></tr></thead><tbody>${bs.map(x=>{const m=x.band_ha.match(/(\d[\d,]*)\D*(\d[\d,]*)?/);const lo=m?+m[1].replace(/,/g,""):0,hi=m&&m[2]?+m[2].replace(/,/g,""):null;return `<tr><td>${esc(x.band_ha)} ha</td><td class="r num">${Math.round(lo*HA).toLocaleString("en-AU")}${hi?"–"+Math.round(hi*HA).toLocaleString("en-AU"):"+"}</td><td class="r num">${money(pa(x.median))}</td><td class="r num" ${cls(x.yoy)}>${pc(x.yoy)}</td><td class="r num" ${cls(x.cagr10)}>${pc(x.cagr10)}</td></tr>`}).join("")}</tbody></table></div>`:`<p class="what">No farm-size breakdown for ${esc(n)}.</p>`;
   $("bands").scrollIntoView({behavior:"smooth",block:"nearest"});});
 // councils
-function lg(){const q=$("lq").value.trim().toLowerCase();let r=H.lgas.filter(x=>!q||x.lga.toLowerCase().includes(q));r.sort((a,b)=>(b.cagr20??-99)-(a.cagr20??-99));
+function lg(){const q=$("lq").value.trim().toLowerCase(),sf=rs.value;let r=H.lgas.filter(x=>(!q||x.lga.toLowerCase().includes(q))&&(!sf||x.state===sf));r.sort((a,b)=>(b.cagr20??-99)-(a.cagr20??-99));
   const reg=q?H.regions.find(g=>!g.is_state&&g.name.toLowerCase().includes(q)):null;
-  $("ltable").innerHTML=(q&&!r.length?`<tr><td colspan="7">No council matches "${esc($("lq").value.trim())}".${reg?" "+esc(reg.name)+" is a region: it is in the region table above.":" Try part of the council name."}</td></tr>`:"")+r.slice(0,q?60:25).map(x=>`<tr><td>${esc(x.lga)}</td><td>${x.state}</td><td class="r num">${money(pa(x.median))}</td><td class="r num" ${cls(x.cagr5)}>${pc(x.cagr5)}</td><td class="r num" ${cls(x.cagr10)}>${pc(x.cagr10)}</td><td class="r num" ${cls(x.cagr20)}>${pc(x.cagr20)}</td><td class="r num">${x.cagr20!=null?short(100000*Math.pow(1+x.cagr20/100,20)):"–"}</td></tr>`).join("")+(q?"":`<tr><td colspan="7" class="muted">Top 25 by 20-year growth. Search to see any of the ${H.lgas.length} councils.</td></tr>`)}
+  $("ltable").innerHTML=(!r.length&&sf&&!q?`<tr><td colspan="7">No council figures for ${esc(sf)} yet.</td></tr>`:"")+(q&&!r.length?`<tr><td colspan="7">No council matches "${esc($("lq").value.trim())}".${reg?" "+esc(reg.name)+" is a region: it is in the region table above.":" Try part of the council name."}</td></tr>`:"")+r.slice(0,q?60:25).map(x=>`<tr><td>${esc(x.lga)}</td><td>${x.state}</td><td class="r num">${money(pa(x.median))}</td><td class="r num" ${cls(x.cagr5)}>${pc(x.cagr5)}</td><td class="r num" ${cls(x.cagr10)}>${pc(x.cagr10)}</td><td class="r num" ${cls(x.cagr20)}>${pc(x.cagr20)}</td><td class="r num">${x.cagr20!=null?short(100000*Math.pow(1+x.cagr20/100,20)):"–"}</td></tr>`).join("")+(q?"":`<tr><td colspan="7" class="muted">Top 25 by 20-year growth. Search to see any of the ${H.lgas.length} councils.</td></tr>`)}
 $("lq").oninput=lg;if(H.lgas.length)$("lq").placeholder="e.g. "+H.lgas[0].lga;lg();
 // future
 const fr=$("fRegion");H.regions.filter(r=>r.cagr10!=null||r.cagr20!=null).sort((a,b)=>(a.is_state?0:1)-(b.is_state?0:1)||a.state.localeCompare(b.state)).forEach(r=>fr.insertAdjacentHTML("beforeend",`<option value="${esc(r.state+"|"+r.name)}">${r.is_state?r.name+" (whole state)":r.name+", "+r.state}</option>`));
 function fut(){const typed=$("fPrice").value.trim(),p=num(typed)||0,y=+$("fYears").value;const [s,n]=fr.value.split("|");const r=H.regions.find(x=>x.state===s&&x.name===n)||N;
-  const sc=[["Slow",H.outlook.rabobank_2026,"Rabobank's 2026 outlook, about 2% a year"],["Long-run",r.cagr20??N.cagr20,"this region's 20-year average"],["Recent",r.cagr10??r.cagr20??N.cagr20,"this region's last 10 years, boom included"]];
+  const sc=[["Slow",H.outlook.rabobank_2026,"Rabobank's 2026 outlook, about 2% a year"],["Long-run",r.cagr20??N.cagr20,"this region's 20-year average"],["Recent",r.cagr10??r.cagr20??N.cagr20,r.cagr10!=null?"this region's last 10 years, boom included":"no 10-year figure here, so the 20-year average"]];
   if(!(p>0)){$("fOut").innerHTML="";$("fNote").textContent=typed?"Type the price as a number, like 250000, $250,000 or 300k.":"Type the price you would pay to see the three what-ifs.";return}
   $("fOut").innerHTML=sc.map(([t,g,why])=>`<div><small>${t}: ${g.toFixed(1)}%/yr</small><b>${short(p*Math.pow(1+g/100,y))}</b><small>${why}</small></div>`).join("");
   $("fNote").textContent=`These are prices before costs. Rates, stamp duty (about 4–5% to buy), agent fees (2–3% to sell) and inflation of about 2.5–3% a year all come off. Land with nothing on it often grows slower than the farm medians above, and ABARES puts hobby-farm growth at about ${H.outlook.abares_10yr_hobby}% a year over 10 years.`;}
@@ -3923,7 +4034,7 @@ function pageReads(){
   savedRead()}
 function savedRead(){const ids=Object.keys(WATCH),r=getRules(),ro=a=>a.map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join("");
   const ch=ids.filter(i=>byId[i]&&byId[i].p&&WATCH[i].p&&byId[i].p!==WATCH[i].p).length;
-  $("svRead").innerHTML=ro([[ids.length,"blocks watched"],[ch,"price changes"],[Object.keys(r||{}).length?L.filter(x=>!gone(x)&&matchRules(x,r)).length.toLocaleString("en-AU"):"–","match your rules"]])}
+  $("svRead").innerHTML=ro([[ids.length,ids.length===1?"block watched":"blocks watched"],[ch,"price changes"],[Object.keys(r||{}).length?L.filter(x=>!gone(x)&&matchRules(x,r)).length.toLocaleString("en-AU"):"–","match your rules"]])}
 function homeCharts(){homeCounts();pageReads();
   const A=L.filter(x=>!gone(x)),P=A.filter(x=>x.p&&x.ppa);
   const byS=STATES.map(s=>({s,n:A.filter(x=>x.s===s).length,ppa:median(P.filter(x=>x.s===s).map(x=>x.ppa)),med:median(P.filter(x=>x.s===s).map(x=>x.p))})).filter(o=>o.n);
@@ -4072,8 +4183,8 @@ function pins(){
   // left label for the most western block, bottom right for the most southern, so the lines don't cross
   if(ph)pick.length=Math.min(2,pick.length);pick.sort((a,b)=>a.lng-b.lng);if(!ph&&pick[2]&&pick[2].lat<pick[1].lat)pick.push(pick.splice(1,1)[0]);
   /* labels sit in open sea, each in the free spot nearest its own block, so no line runs across the country */
-  const H4=h.clientHeight,X=g=>(g-L0)*k+mx,Y=t=>(-9-t)*k+my,wb=h.querySelector(".words4").getBoundingClientRect(),hb=h.getBoundingClientRect(),
-    BW=212,sea=[[127,-34.6],[131.5,-36.2],[134,-38.2],[137,-39.5],[147.4,-37.9],[151.6,-34.5],[154.3,-29],[153.6,-24],[149.5,-17.5],[146.6,-13],[138.2,-11],[119,-15.5],[112,-20],[108.5,-28],[122,-37.5],[150,-41.5]].map(([g,t])=>[Math.max(8,Math.min(X(g),W-BW-10)),Math.max(84,Math.min(Y(t),H4-70))]).filter(([x,y])=>!(x<wb.right-hb.left+14&&x+BW>wb.left-hb.left-14&&y+62>wb.top-hb.top-14));
+  const H4=h.clientHeight,X=g=>(g-L0)*k+mx,Y=t=>(-9-t)*k+my,wb=h.querySelector(".words4").getBoundingClientRect(),hb=h.getBoundingClientRect(),nb=h.querySelector(".note4"),nt=nb?nb.getBoundingClientRect().top-hb.top:1e9,
+    BW=212,sea=[[127,-34.6],[131.5,-36.2],[134,-38.2],[137,-39.5],[147.4,-37.9],[151.6,-34.5],[154.3,-29],[153.6,-24],[149.5,-17.5],[146.6,-13],[138.2,-11],[119,-15.5],[112,-20],[108.5,-28],[122,-37.5],[150,-41.5]].map(([g,t])=>[Math.max(8,Math.min(X(g),W-BW-10)),Math.max(84,Math.min(Y(t),H4-70,nt-72))]).filter(([x,y])=>!(x<wb.right-hb.left+14&&x+BW>wb.left-hb.left-14&&y+62>wb.top-hb.top-14));
   const at=ph?[[W*.04,188],[W*.56,126]]:[[W*.36,H4*.17],[W*.85,H4*(W<1300?.52:.7)],[W*.7,H4*.13]];
   if(!ph){const P=pick.map(x=>[X(x.lng),Y(x.lat)]),hit=(q,p)=>p[0]>q[0]-14&&p[0]<q[0]+BW+14&&p[1]>q[1]-14&&p[1]<q[1]+72;let best=[1e9,null];
     const go=(i,u,d)=>{if(d>=best[0])return;if(i===P.length){best=[d,u];return}sea.forEach(q=>{if(hit(q,P[i])||u.some(v=>Math.abs(v[0]-q[0])<BW+10&&Math.abs(v[1]-q[1])<72))return;const cx=Math.max(q[0],Math.min(P[i][0],q[0]+BW)),cy=Math.max(q[1],Math.min(P[i][1],q[1]+58));go(i+1,[...u,q],d+Math.hypot(cx-P[i][0],cy-P[i][1])+(P.some((p,j)=>j!==i&&hit(q,p))?400:0))})};
