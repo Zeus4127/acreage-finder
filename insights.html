@@ -3011,7 +3011,7 @@ window.L5={ok:!!LF,use,get app(){return app},aer,thumb,blockAerial,blockMapBox,b
 <script>
 (function(){
 const D=window.ACREAGE_DATA||{listings:[],guide:{},model:{}};
-// Agents' phone numbers sometimes sit in the price words ("PLS CALL 07 42425901"): keep them out of what the site shows.
+// Agents' phone numbers sometimes sit in the price words ("PLS CALL 07 4xxx xxxx"): keep them out of what the site shows.
 {const PH=/(?<![\d$])(?:\(?0[2378]\)?[\s.-]?\d{4}[\s.-]?\d{4}|04\d{2}[\s.-]?\d{3}[\s.-]?\d{3}|1[38]00[\s.-]?\d{3}[\s.-]?\d{3}|\+?61[\s.-]?[2-478][\s.-]?\d{4}[\s.-]?\d{4})(?!\d)/g;
  (D.listings||[]).forEach(r=>{if(r.pt&&PH.test(r.pt)){PH.lastIndex=0;r.pt=r.pt.replace(PH,"").replace(/\s+([.,])/g,"$1").replace(/\s{2,}/g," ").trim()}PH.lastIndex=0})}
 // Checked against the ads on 25 and 26 Dec 2026 (blocks sold in parts, and the ads behind "Great deal" badges). Each note shows only
