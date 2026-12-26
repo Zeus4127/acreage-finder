@@ -14,6 +14,15 @@ sys.argv = [sys.argv[0]]; sys.path.insert(0, HERE)
 P = lambda f: os.path.join(HERE, f)
 
 
+def drop_unused_sources(feed):
+    """Take out alerts for blocks from sources the finder no longer uses (Farm Property, 26 Dec 2026). Phones remember
+    every alert they have seen, so a shorter feed never sends an old alert again."""
+    import scan_acreage as S
+    if not S.USE_FARM_PROPERTY:
+        feed["alerts"] = [a for a in feed.get("alerts", []) if not str(a.get("id", "")).startswith("fp") and "farmproperty.com.au" not in (a.get("url") or "")]
+    return feed
+
+
 def main():
     import scan_acreage as S
     d = json.loads(open(P("acreage-data.js")).read().split("=", 1)[1].strip().rstrip(";"))
@@ -39,6 +48,7 @@ def main():
     from datetime import datetime, timedelta, timezone
     try: feed = json.load(open(P("alerts-feed.json")))
     except Exception: feed = {"alerts": []}
+    drop_unused_sources(feed)
     now = datetime.now(timezone.utc)
     for why, r in new:
         feed["alerts"].insert(0, {"id": str(r["id"]), "when": now.isoformat(timespec="minutes"), "title": why + ": " + str(r.get("sub")) + " " + r["s"],

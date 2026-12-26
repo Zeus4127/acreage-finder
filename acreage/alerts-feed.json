@@ -271,33 +271,6 @@
 }
 },
 {
-"id": "fp78965",
-"when": "2026-12-23T18:33+00:00",
-"title": "New block for your rules: Ravensthorpe WA",
-"text": "94 acres, asking $950,000, Growth 18/100, likely sale $937,000",
-"url": "https://www.farmproperty.com.au/property/78965/4035-hopetoun-ravensthorpe-road-ravensthorpe-wa-6346",
-"def": 0,
-"m": {
-"p": 950000.0,
-"a": 93.9,
-"tk": 216,
-"ck": 564,
-"rain": 425,
-"s": "WA",
-"house": 1,
-"v": "good",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 1,
-"stay": 0,
-"lots": 0,
-"gok": 0,
-"gs": 18,
-"star": 0
-}
-},
-{
 "id": "442336",
 "when": "2026-12-23T18:33+00:00",
 "title": "New block for your rules: Woolsthorpe VIC",
@@ -996,33 +969,6 @@
 "lots": 0,
 "gok": 1,
 "gs": 45,
-"star": 0
-}
-},
-{
-"id": "fp41114",
-"when": "2026-12-21T19:23+00:00",
-"title": "New block for your rules: Cooma NSW",
-"text": "19 acres, asking $1,100,000, Growth 38/100, likely sale $1,069,000",
-"url": "https://www.farmproperty.com.au/property/41114/621-snowy-mountains-highway-cooma-nsw-2630",
-"def": 0,
-"m": {
-"p": 1100000.0,
-"a": 18.7,
-"tk": 9,
-"ck": 129,
-"rain": 520,
-"s": "NSW",
-"house": 1,
-"v": "good",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 1,
-"stay": 0,
-"lots": 0,
-"gok": 0,
-"gs": 38,
 "star": 0
 }
 },
@@ -1752,33 +1698,6 @@
 "lots": 0,
 "gok": 0,
 "gs": 25,
-"star": 0
-}
-},
-{
-"id": "fp36454",
-"when": "2026-12-18T18:34+00:00",
-"title": "New block for your rules: Bora Ridge NSW",
-"text": "478 acres, asking $1,900,000, Growth 53/100, likely sale $1,832,000",
-"url": "https://www.farmproperty.com.au/property/36454/160-haughwood-road-bora-ridge-nsw-2471",
-"def": 0,
-"m": {
-"p": 1900000.0,
-"a": 477.9,
-"tk": 12,
-"ck": 127,
-"rain": 1242,
-"s": "NSW",
-"house": 1,
-"v": "fair",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 1,
-"stay": 1,
-"lots": 4,
-"gok": 1,
-"gs": 53,
 "star": 0
 }
 },
@@ -2701,60 +2620,6 @@
 }
 },
 {
-"id": "fp79187",
-"when": "2026-12-17T02:20+00:00",
-"title": "New block for your rules: Pink Lake WA",
-"text": "11 acres, price on request, Growth 25/100, likely sale $872,000",
-"url": "https://www.farmproperty.com.au/property/79187/55-sanctuary-crescent-pink-lake-wa-6450",
-"def": 0,
-"m": {
-"p": 0,
-"a": 11.1,
-"tk": 14,
-"ck": 762,
-"rain": 626,
-"s": "WA",
-"house": 1,
-"v": "",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 0,
-"stay": 1,
-"lots": 0,
-"gok": 1,
-"gs": 25,
-"star": 0
-}
-},
-{
-"id": "fp30350",
-"when": "2026-12-17T02:20+00:00",
-"title": "New block for your rules: Cape Cleveland QLD",
-"text": "114 acres, asking $895,000, Growth 28/100, likely sale $873,000",
-"url": "https://www.farmproperty.com.au/property/30350/239-crocodile-creek-road-cape-cleveland-qld-4810",
-"def": 0,
-"m": {
-"p": 895000.0,
-"a": 114.4,
-"tk": 38,
-"ck": 38,
-"rain": 1194,
-"s": "QLD",
-"house": 0,
-"v": "good",
-"water": 1,
-"flood": 1,
-"veg": 1,
-"fire": 0,
-"stay": 0,
-"lots": 0,
-"gok": 0,
-"gs": 28,
-"star": 0
-}
-},
-{
 "id": "441861",
 "when": "2026-12-17T02:20+00:00",
 "title": "New block for your rules: Girgarre VIC",
@@ -3295,33 +3160,6 @@
 }
 },
 {
-"id": "fp78734",
-"when": "2026-12-16T02:18+00:00",
-"title": "New block for your rules: Macksville NSW",
-"text": "311 acres, price on request, Growth 48/100, likely sale $1,685,000",
-"url": "https://www.farmproperty.com.au/property/78734/181-odells-road-macksville-nsw-2447",
-"def": 0,
-"m": {
-"p": 0,
-"a": 311.0,
-"tk": 8,
-"ck": 351,
-"rain": 1243,
-"s": "NSW",
-"house": 1,
-"v": "",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 0,
-"stay": 1,
-"lots": 0,
-"gok": 1,
-"gs": 48,
-"star": 0
-}
-},
-{
 "id": "441478",
 "when": "2026-12-16T02:18+00:00",
 "title": "New block for your rules: Monash SA",
@@ -3804,33 +3642,6 @@
 "lots": 0,
 "gok": 0,
 "gs": 21,
-"star": 0
-}
-},
-{
-"id": "fp51566",
-"when": "2026-12-15T02:16+00:00",
-"title": "New block for your rules: Pipers River TAS",
-"text": "47 acres, asking $199,000, Growth 38/100, likely sale $517,000",
-"url": "https://www.farmproperty.com.au/property/51566/344-the-den-rd-pipers-river-tas-7252",
-"def": 0,
-"m": {
-"p": 199000.0,
-"a": 47.2,
-"tk": 23,
-"ck": 244,
-"rain": 883,
-"s": "TAS",
-"house": 0,
-"v": "great",
-"water": 0,
-"flood": 0,
-"veg": 0,
-"fire": 0,
-"stay": 1,
-"lots": 0,
-"gok": 0,
-"gs": 38,
 "star": 0
 }
 },
@@ -5482,33 +5293,6 @@
 }
 },
 {
-"id": "fp76042",
-"when": "2026-12-09T07:14+00:00",
-"title": "New block for your rules: Rosa Brook WA",
-"text": "74 acres, price on request, Growth 45/100, likely sale $1,727,000",
-"url": "https://www.farmproperty.com.au/property/76042/2210-jindong-treeton-road-rosa-brook-wa-6285",
-"def": 0,
-"m": {
-"p": 0,
-"a": 74.2,
-"tk": 17,
-"ck": 286,
-"rain": 984,
-"s": "WA",
-"house": 1,
-"v": "",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 1,
-"stay": 1,
-"lots": 0,
-"gok": 1,
-"gs": 45,
-"star": 0
-}
-},
-{
 "id": "432547",
 "when": "2026-12-09T07:14+00:00",
 "title": "New block for your rules: North Bruny TAS",
@@ -5856,33 +5640,6 @@
 "lots": 0,
 "gok": 0,
 "gs": 41,
-"star": 0
-}
-},
-{
-"id": "fp24716",
-"when": "2026-12-08T18:21+00:00",
-"title": "New block for your rules: Minhamite VIC",
-"text": "39 acres, asking $450,000, Growth 38/100, likely sale $505,000",
-"url": "https://www.farmproperty.com.au/property/24716/-kooringal-road-minhamite-vic-3287",
-"def": 0,
-"m": {
-"p": 450000.0,
-"a": 39.0,
-"tk": 40,
-"ck": 181,
-"rain": 684,
-"s": "VIC",
-"house": 0,
-"v": "good",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 0,
-"stay": 1,
-"lots": 0,
-"gok": 0,
-"gs": 38,
 "star": 0
 }
 },
@@ -7102,33 +6859,6 @@
 }
 },
 {
-"id": "fp79100",
-"when": "2026-12-04T18:22+00:00",
-"title": "New block for your rules: Wells Crossing NSW",
-"text": "25 acres, asking $585,000, Growth 39/100, likely sale $667,000",
-"url": "https://www.farmproperty.com.au/property/79100/615-parker-road-wells-crossing-nsw-2460",
-"def": 0,
-"m": {
-"p": 585000.0,
-"a": 25.3,
-"tk": 29,
-"ck": 252,
-"rain": 1079,
-"s": "NSW",
-"house": 0,
-"v": "good",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 1,
-"stay": 1,
-"lots": 0,
-"gok": 1,
-"gs": 39,
-"star": 0
-}
-},
-{
 "id": "440875",
 "when": "2026-12-04T18:22+00:00",
 "title": "New block for your rules: Leyburn QLD",
@@ -7314,33 +7044,6 @@
 "lots": 0,
 "gok": 0,
 "gs": 27,
-"star": 0
-}
-},
-{
-"id": "fp53936",
-"when": "2026-12-04T02:14+00:00",
-"title": "New block for your rules: Hansonville VIC",
-"text": "312 acres, price on request, Growth 31/100, likely sale $1,341,000",
-"url": "https://www.farmproperty.com.au/property/53936/108-delaneys-lane-hansonville-vic-3675",
-"def": 0,
-"m": {
-"p": 0,
-"a": 311.9,
-"tk": 38,
-"ck": 230,
-"rain": 903,
-"s": "VIC",
-"house": 1,
-"v": "",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 0,
-"stay": 0,
-"lots": 3,
-"gok": 1,
-"gs": 31,
 "star": 0
 }
 },
@@ -8020,33 +7723,6 @@
 }
 },
 {
-"id": "fp77120",
-"when": "2026-12-02T07:14+00:00",
-"title": "New block for your rules: Sandy Creek VIC",
-"text": "184 acres, asking $1,250,000, Growth 37/100, likely sale $1,256,000",
-"url": "https://www.farmproperty.com.au/property/77120/-sandy-creek-road-sandy-creek-vic-3695",
-"def": 0,
-"m": {
-"p": 1250000.0,
-"a": 183.6,
-"tk": 29,
-"ck": 278,
-"rain": 966,
-"s": "VIC",
-"house": 0,
-"v": "good",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 0,
-"stay": 0,
-"lots": 0,
-"gok": 0,
-"gs": 37,
-"star": 0
-}
-},
-{
 "id": "440567",
 "when": "2026-12-02T07:14+00:00",
 "title": "New block for your rules: Birregurra VIC",
@@ -8668,33 +8344,6 @@
 }
 },
 {
-"id": "fp25518",
-"when": "2026-11-30T19:23+00:00",
-"title": "New block for your rules: Chatham Valley NSW",
-"text": "17 acres, asking $630,000, Growth 43/100, likely sale $584,000",
-"url": "https://www.farmproperty.com.au/property/25518/275-chatham-valley-road-chatham-valley-nsw-2787",
-"def": 0,
-"m": {
-"p": 630000.0,
-"a": 17.2,
-"tk": 18,
-"ck": 129,
-"rain": 794,
-"s": "NSW",
-"house": 0,
-"v": "good",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 1,
-"stay": 0,
-"lots": 0,
-"gok": 0,
-"gs": 43,
-"star": 0
-}
-},
-{
 "id": "435273",
 "when": "2026-11-30T19:23+00:00",
 "title": "New block for your rules: Port Germein SA",
@@ -8961,33 +8610,6 @@
 "lots": 0,
 "gok": 0,
 "gs": 26,
-"star": 0
-}
-},
-{
-"id": "fp25916",
-"when": "2026-11-30T07:16+00:00",
-"title": "New block for your rules: Meadow Flat NSW",
-"text": "19 acres, asking $1,250,000, Growth 40/100, likely sale $1,246,000",
-"url": "https://www.farmproperty.com.au/property/25916/89-mcmanus-road-meadow-flat-nsw-2795",
-"def": 0,
-"m": {
-"p": 1250000.0,
-"a": 19.4,
-"tk": 16,
-"ck": 143,
-"rain": 750,
-"s": "NSW",
-"house": 1,
-"v": "fair",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 1,
-"stay": 0,
-"lots": 0,
-"gok": 1,
-"gs": 40,
 "star": 0
 }
 },
@@ -9640,60 +9262,6 @@
 }
 },
 {
-"id": "fp79036",
-"when": "2026-11-27T07:14+00:00",
-"title": "New block for your rules: . Noravale Clermont QLD",
-"text": "903 acres, asking $2,850,000, Growth 19/100, likely sale $3,262,000",
-"url": "https://www.farmproperty.com.au/property/79036/-noravale-clermont-qld-4721",
-"def": 0,
-"m": {
-"p": 2850000.0,
-"a": 903.0,
-"tk": 1,
-"ck": 528,
-"rain": 563,
-"s": "QLD",
-"house": 1,
-"v": "great",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 0,
-"stay": 0,
-"lots": 0,
-"gok": 0,
-"gs": 19,
-"star": 0
-}
-},
-{
-"id": "fp77694",
-"when": "2026-11-27T07:14+00:00",
-"title": "New block for your rules: , Beaufort Beaufort SA",
-"text": "38 acres, asking $550,000, Growth 33/100, likely sale $1,567,000",
-"url": "https://www.farmproperty.com.au/property/77694/73-todd-road-beaufort-beaufort-sa-5550",
-"def": 0,
-"m": {
-"p": 550000.0,
-"a": 38.0,
-"tk": 26,
-"ck": 130,
-"rain": 324,
-"s": "SA",
-"house": 1,
-"v": "great",
-"water": 0,
-"flood": 0,
-"veg": 0,
-"fire": 0,
-"stay": 0,
-"lots": 0,
-"gok": 0,
-"gs": 33,
-"star": 0
-}
-},
-{
 "id": "440257",
 "when": "2026-11-27T07:14+00:00",
 "title": "New block for your rules: South Greenough WA",
@@ -9879,33 +9447,6 @@
 "lots": 0,
 "gok": 0,
 "gs": 40,
-"star": 0
-}
-},
-{
-"id": "fp79028",
-"when": "2026-11-27T02:14+00:00",
-"title": "New block for your rules: Maiden Gully VIC",
-"text": "161 acres, price on request, Growth 45/100, likely sale $1,203,000",
-"url": "https://www.farmproperty.com.au/property/79028/51-andrews-road-maiden-gully-vic-3551",
-"def": 0,
-"m": {
-"p": 0,
-"a": 160.9,
-"tk": 10,
-"ck": 10,
-"rain": 492,
-"s": "VIC",
-"house": 1,
-"v": "",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 1,
-"stay": 0,
-"lots": 0,
-"gok": 1,
-"gs": 45,
 "star": 0
 }
 },
@@ -10230,33 +9771,6 @@
 "lots": 0,
 "gok": 0,
 "gs": 30,
-"star": 0
-}
-},
-{
-"id": "fp79016",
-"when": "2026-11-26T02:14+00:00",
-"title": "New block for your rules: Spring Creek QLD",
-"text": "17 acres, asking $1,295,000, Growth 46/100, likely sale $1,164,000",
-"url": "https://www.farmproperty.com.au/property/79016/83-krugers-road-spring-creek-qld-4343",
-"def": 0,
-"m": {
-"p": 1295000.0,
-"a": 16.9,
-"tk": 16,
-"ck": 55,
-"rain": 718,
-"s": "QLD",
-"house": 1,
-"v": "fair",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 0,
-"stay": 0,
-"lots": 0,
-"gok": 1,
-"gs": 46,
 "star": 0
 }
 },
@@ -10716,33 +10230,6 @@
 "lots": 0,
 "gok": 0,
 "gs": 29,
-"star": 0
-}
-},
-{
-"id": "fp78975",
-"when": "2026-11-24T07:15+00:00",
-"title": "Matches your rules: West Kempsey NSW",
-"text": "30 acres, asking $450,000, Growth 49/100, likely sale $597,000",
-"url": "https://www.farmproperty.com.au/property/78975/1-river-street-west-kempsey-nsw-2440",
-"def": 1,
-"m": {
-"p": 450000.0,
-"a": 30.2,
-"tk": 4,
-"ck": 306,
-"rain": 1198,
-"s": "NSW",
-"house": 0,
-"v": "great",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 0,
-"stay": 1,
-"lots": 0,
-"gok": 1,
-"gs": 49,
 "star": 0
 }
 },
