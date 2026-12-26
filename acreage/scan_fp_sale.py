@@ -8,6 +8,8 @@ One request about every 1.1 seconds; saves as it goes.
 
   python3 scan_fp_sale.py
 """
+import sys
+sys.exit("Farm Property is not used: its terms allow private use only (Ryan's rule, 26 Dec 2026). This scan is off.")
 import json, os, re, sys, time, html
 from datetime import date
 

@@ -837,7 +837,7 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
     </div>
     <span class="hero-tag">Photo: Carl Davies, CSIRO · CC BY 3.0</span>
   </div>
-  <div class="mx-src bleed"><div class="mx-w"><small>Built on public data from</small><span>Farmbuy</span><span>Farm Property</span><span>NSW Valuer General</span><span>QLD Valuer General</span><span>Bendigo Bank</span><span>OpenStreetMap</span><span>Bureau of Meteorology</span></div></div>
+  <div class="mx-src bleed"><div class="mx-w"><small>Built on public data from</small><span>Farmbuy</span><span>NSW Valuer General</span><span>QLD Valuer General</span><span>Bendigo Bank</span><span>OpenStreetMap</span><span>Bureau of Meteorology</span></div></div>
   <div class="band bleed"><div class="facts" id="facts"></div></div>
 
   <div class="mx-sec mx-intro">
@@ -877,7 +877,7 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
   <div class="mx-dark bleed"><div class="mx-w">
     <p class="mx-ey light">How it works</p><h2 class="mx-h light">From listing to score, <em>every morning</em>.</h2>
     <div class="mx-steps">
-      <div class="mx-step"><img src="media/range.jpg" alt="" loading="lazy"><div><b>Every block, every day</b><p>Every rural block of 10 acres and up on Farmbuy and Farm Property, with price cuts and sales tracked.</p></div></div>
+      <div class="mx-step"><img src="media/range.jpg" alt="" loading="lazy"><div><b>Every block, every day</b><p>Every rural block of 10 acres and up on Farmbuy, with price cuts and sales tracked.</p></div></div>
       <div class="mx-step"><img src="media/gums.jpg" alt="" loading="lazy"><div><b>Checked where it sits</b><p>Real drive times to towns and hospitals, water, rain, slope, flood, fire and zoning for each block.</p></div></div>
       <div class="mx-step"><img src="media/cattle.jpg" alt="" loading="lazy"><div><b>Scored for growth</b><p>Tested on 25 years of sales: cheap areas near a city or holiday town that hadn't boomed yet grew most.</p></div></div>
       <div class="mx-step"><img src="media/dam2.jpg" alt="" loading="lazy"><div><b>Priced against sales</b><p>A likely sale price from the most similar blocks, plus an opening offer and a walk-away price.</p></div></div>
@@ -893,7 +893,7 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
   <div class="mx-sec mx-faq"><p class="mx-ey">Questions</p><h2 class="mx-h">Plain answers.</h2>
     <details class="qa"><summary>What is the Growth score?</summary><div class="ans">A score out of 100 for how likely a block's area is to grow in value. It rewards cheap areas that haven't boomed yet, being near a city or holiday town, water, and a growing population. It was tested on 25 years of real sales in every state. 60 or more is rare and strong.</div></details>
     <details class="qa"><summary>How accurate is the likely sale price?</summary><div class="ans">On recent sales it hadn't seen, it came within 20% about 4 times in 10 and within 35% about 6 times in 10. Rural land is hard to price, so use it as a guide for your opening offer and check the agent's recent sales nearby.</div></details>
-    <details class="qa"><summary>Where does the data come from?</summary><div class="ans">Listings from Farmbuy and Farm Property, sales from the NSW Valuer General and recent sold listings, growth history from Bendigo Bank and the QLD Valuer General, and maps from the states, OpenStreetMap and the Bureau of Meteorology. All free and public.</div></details>
+    <details class="qa"><summary>Where does the data come from?</summary><div class="ans">Listings from Farmbuy, sales from the NSW Valuer General and recent sold listings, growth history from Bendigo Bank and the QLD Valuer General, and maps from the states, OpenStreetMap and the Bureau of Meteorology. All free and public.</div></details>
     <details class="qa"><summary>Can I put a cabin on a block?</summary><div class="ans">Each block page shows its zone and what the state's rules usually allow, plus holiday stays nearby. Always ring the council before you buy: rules differ between councils.</div></details>
     <details class="qa"><summary>How often is it updated?</summary><div class="ans">Every morning. New listings, price cuts and sales show up the day they appear.</div></details>
     <details class="qa"><summary>Is this financial advice?</summary><div class="ans">No. It's a research tool to find blocks worth a closer look. Get a valuation, a title search and council advice before you buy.</div></details>
@@ -1003,7 +1003,7 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
     <div class="facts" id="nfacts"></div>
     <div class="tablewrap"><table><thead><tr><th>Area</th><th class="r">Sales</th><th class="r">$/acre now</th><th class="r">5 yrs</th><th class="r">10 yrs</th><th class="r">20 yrs</th></tr></thead><tbody id="ntable"></tbody></table></div></div></details>
   <details class="acc"><summary>Recently sold <span>10+ acres</span></summary><div class="accin">
-    <p class="what">From Farmbuy and Farm Property sold listings. The price is the sale price when the agent shares it, otherwise the last asking price.</p>
+    <p class="what">From Farmbuy sold listings. The price is the sale price when the agent shares it, otherwise the last asking price.</p>
     <div class="tablewrap"><table><thead><tr><th>Where</th><th>State</th><th class="r">Acres</th><th class="r">Price</th><th class="r">$/acre</th><th>Kind</th><th>Sold</th></tr></thead><tbody id="tsold"></tbody></table></div></div></details>
   <details class="acc"><summary>Price guide by state <span>Asking prices</span></summary><div class="accin">
     <div class="tablewrap"><table><thead><tr><th>State</th><th class="r">Listings</th><th class="r">Median $/acre</th><th class="r">Median price</th><th class="r">Under $300k</th><th class="r">$/acre bush</th><th class="r">$/acre farm</th><th class="r">$/acre with house</th></tr></thead><tbody id="gtable"></tbody></table></div></div></details>
@@ -1961,7 +1961,7 @@ function homeCharts(){homeCounts();pageReads();
 }
 function methodCards(){
   const B=D.bt,A=L.filter(x=>!gone(x));
-  const steps=[["Scan",`${L.length.toLocaleString("en-AU")} listings read every day from Farmbuy and Farm Property`],["Check",`Each scan must pass data and page checks before the site updates`],["Locate",`Drive times, towns, hospitals, water, rain, slope, flood, fire and zoning for each block`],["Score",`Growth score from 25 years of sales: cheap, not yet boomed, near a city or holiday town`],["Price",`Likely sale price from the 12 most similar blocks, real sales counted first`],["Publish",`Only when every check passes; the last good version stays up otherwise`]];
+  const steps=[["Scan",`${L.length.toLocaleString("en-AU")} listings read every day from Farmbuy`],["Check",`Each scan must pass data and page checks before the site updates`],["Locate",`Drive times, towns, hospitals, water, rain, slope, flood, fire and zoning for each block`],["Score",`Growth score from 25 years of sales: cheap, not yet boomed, near a city or holiday town`],["Price",`Likely sale price from the 12 most similar blocks, real sales counted first`],["Publish",`Only when every check passes; the last good version stays up otherwise`]];
   const pipe=fig("The daily process","From listing to score, every morning",`<ol class="pipe">${steps.map(([a,b],i)=>`<li><span>${String(i+1).padStart(2,"0")}</span><b>${a}</b><small>${b}</small></li>`).join("")}</ol>`);
   const acc=B?fig("How accurate is the likely sale price?",`Tested on the ${esc(B.tested_on)}, priced only with older sales`,hbars([{l:"Within 20%",v:B.within20},{l:"Within 35%",v:B.within35},{l:"In the offer range",v:B.offer_band_ok}],pct,1)+`<div class="kv"><span>Typical miss</span><b>${pct(B.median_abs_err)}</b><span>On average</span><b>${Math.abs(Math.round((1-B.median_ratio)*100))}% ${B.median_ratio<1?"under":"over"}</b></div>`,
     `Rural land is hard to price: no two blocks are alike and few sell. Use the likely sale price as a guide for your opening offer, then check the agent's recent sales nearby.`):"";
@@ -1970,7 +1970,7 @@ function methodCards(){
   return pipe+acc+w;
 }
 function sourcesCard(){
-  const S=[["Farmbuy and Farm Property","Every block for sale, and recent sales"],["NSW Valuer General","Every NSW rural sale since 2001"],["QLD Valuer General","Council land value changes since 2002"],["Bendigo Bank farmland values","Growth by state, region and size, 2004–2025"],["State planning maps","Zones, rezonings, future suburbs, flood and fire"],["OpenStreetMap and OSRM","Towns, hospitals and real drive times"],["Bureau of Meteorology","Rainfall"],["State population forecasts","Council growth to about 2041"]];
+  const S=[["Farmbuy","Every block for sale, and recent sales"],["NSW Valuer General","Every NSW rural sale since 2001"],["QLD Valuer General","Council land value changes since 2002"],["Bendigo Bank farmland values","Growth by state, region and size, 2004–2025"],["State planning maps","Zones, rezonings, future suburbs, flood and fire"],["OpenStreetMap and OSRM","Towns, hospitals and real drive times"],["Bureau of Meteorology","Rainfall"],["State population forecasts","Council growth to about 2041"]];
   return fig("Where the data comes from","All free, public sources",`<ul class="srcs">${S.map(([a,b])=>`<li><b>${a}</b><small>${b}</small></li>`).join("")}</ul>`);
 }
 function priceRuler(x){

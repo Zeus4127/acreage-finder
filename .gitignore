@@ -33,3 +33,8 @@ acreage/daily.log
 
 # local backups made before edits (kept on disk, not published)
 *.before-*
+
+# Farm Property is not used (its terms allow private use only); its old files are kept off the repo
+acreage/fp-sale-cache.json
+acreage/fp-sold-cache.json
+acreage/fp-sold-state.json

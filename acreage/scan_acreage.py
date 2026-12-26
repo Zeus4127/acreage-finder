@@ -96,6 +96,9 @@ def several_prices(t):
 # Agents' phone numbers and email addresses are kept out of every saved and public file, and so is the ads' own
 # wording: only what the finder reads from an ad (features, catches, how many titles) is kept. Farm Property's terms
 # allow private use only and ban harvesting email addresses; Farmbuy reserves all rights.
+# Farm Property's terms allow private, non-commercial use only, so its listings and sales are not used (Ryan's rule,
+# 26 Dec 2026: sources that forbid reuse stay out). The scans for it are off and its saved files were moved off the repo.
+USE_FARM_PROPERTY = False
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 def strip_contacts(t):
     """The same words without phone numbers or email addresses."""
@@ -149,14 +152,24 @@ def clean_saved_files():
     hp, pth = os.path.join(HERE, "listings-history.json"), os.path.join(HERE, "acreage-data.js")
     try: hist = json.load(open(hp)); old = json.loads(open(pth).read().split("=", 1)[1].rstrip().rstrip(";"))["listings"]
     except Exception: return
-    n = 0
+    n, fp_gone = 0, False
     for r in old:
         bad = phone_values(r.get("pt")); h = hist.get(str(r["id"]))
         if not bad or not h: continue
         keep = [e for e in h.get("prices", []) if e[1] not in bad]
         if len(keep) != len(h.get("prices", [])): h["prices"] = keep; n += 1
         if h.get("ask") in bad: h.pop("ask", None); h.pop("cfair", None); h.pop("lfair", None)
-    if n: json.dump(hist, open(hp, "w")); print("Took phone numbers out of the price history of", n, "blocks")
+    if not USE_FARM_PROPERTY and any(k.startswith("fp") for k in hist):
+        hist = {k: v for k, v in hist.items() if not k.startswith("fp")}; fp_gone = True
+        pp = os.path.join(HERE, "picks.json")
+        try:
+            pk = json.load(open(pp))
+            if any(k.startswith("fp") for k in pk):
+                json.dump({k: v for k, v in pk.items() if not k.startswith("fp")}, open(pp, "w"), separators=(",", ":")); print("Took Farm Property blocks out of picks.json")
+        except Exception: pass
+        print("Took Farm Property blocks out of the price history")
+    if n: print("Took phone numbers out of the price history of", n, "blocks")
+    if n or fp_gone: json.dump(hist, open(hp, "w"))
 
 def parse_price(t, rough_ok=False):
     """Lowest sensible dollar figure in a price string, or None (also None for a rough band, see ROUGH)."""
@@ -461,7 +474,7 @@ def load_sold():
                     "feats": ["bush"] if "bush" in tags and not (x.get("bed") or 0) else [], "type": x.get("type") or "",
                     "sold": x.get("sold"), "is_sold": True, "u": x.get("u"), "lat": x.get("lat"), "lng": x.get("lng")})
     # Farm Property sales (scan_fp_sold.py); skip ones already seen on Farmbuy (same postcode, size and price)
-    try: fp = json.load(open(os.path.join(HERE, "fp-sold-cache.json")))
+    try: fp = json.load(open(os.path.join(HERE, "fp-sold-cache.json"))) if USE_FARM_PROPERTY else {}
     except Exception: fp = {}
     seen = {(o["pc"], round(o["a"]), round(o["p"], -4)) for o in out}
     for x in fp.values():
@@ -569,7 +582,7 @@ def fill_areas(rows, sold, scanned):
         try: return (datetime.fromisoformat(end) - datetime.fromisoformat(d[:10])).days
         except Exception: return None
     fp = {}
-    try: fp = json.load(open(os.path.join(HERE, "fp-sold-cache.json")))
+    try: fp = json.load(open(os.path.join(HERE, "fp-sold-cache.json"))) if USE_FARM_PROPERTY else {}
     except Exception: pass
     sc = {}
     try: sc = json.load(open(os.path.join(HERE, "sold-cache.json")))
@@ -613,6 +626,7 @@ def fill_areas(rows, sold, scanned):
 
 def fp_listings(rows):
     """Farm Property listings (scan_fp_sale.py) that Farmbuy doesn't already have."""
+    if not USE_FARM_PROPERTY: return []
     try: fp = json.load(open(os.path.join(HERE, "fp-sale-cache.json")))
     except Exception: return []
     have = {}
@@ -690,7 +704,7 @@ def main():
     pth = os.path.join(HERE, "acreage-data.js")
     if "--rescore" in sys.argv:
         old = json.loads(open(pth).read().split("=", 1)[1].rstrip().rstrip(";"))
-        rows = old["listings"]
+        rows = [r for r in old["listings"] if USE_FARM_PROPERTY or not str(r["id"]).startswith("fp")]
         for r in rows:
             for k in ("fair", "cfair", "ratio", "v", "offer", "walk", "comps", "cids", "lvl", "lo", "hi", "nsold", "drop"): r.pop(k, None)
             r["flags"] = [f for f in r.get("flags") or [] if f != "station"]
@@ -836,7 +850,7 @@ def finish(rows, scanned, keep_prev=True):
     except Exception: curve = []
     try: hist = json.load(open(os.path.join(HERE, "listings-history.json")))
     except Exception: hist = {}
-    try: fps = json.load(open(os.path.join(HERE, "fp-sale-cache.json")))
+    try: fps = json.load(open(os.path.join(HERE, "fp-sale-cache.json"))) if USE_FARM_PROPERTY else {}
     except Exception: fps = {}
     import bisect
     cids = [c[0] for c in curve]

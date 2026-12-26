@@ -12,6 +12,8 @@ One request about every 1.1 seconds.
   python3 scan_fp_sold.py --from 150 # carry on from list page 150
   python3 scan_fp_sold.py --all      # also open unpriced sales for their date
 """
+import sys
+sys.exit("Farm Property is not used: its terms allow private use only (Ryan's rule, 26 Dec 2026). This scan is off.")
 import json, os, re, sys, time, html, urllib.request
 
 BASE = "https://www.farmproperty.com.au"
