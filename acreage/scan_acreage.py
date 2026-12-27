@@ -489,14 +489,16 @@ def comps_for(subj, pool, model, k=12):
     sk = kind(subj)
     for name, test, lo, hi in levels:
         cs = [c for c in pool if c["id"] != subj["id"] and lo <= c["a"] / a <= hi and test(c)]
-        same = [c for c in cs if kind(c) == sk]
+        # NSW government sales don't say what kind of block they are (house, farm, bush), so they count as the same kind;
+        # before 27 Dec 2026 they were all taken as bare lifestyle land and left out of 138 NSW blocks' comparisons
+        same = [c for c in cs if kind(c) == sk or c.get("src") == "nsw"]
         use = same if len(same) >= 4 else cs
         if len(use) >= 4 or name == "state":
             def key(c):  # nearest in size and distance, same house status and kind, sales count more
                 d = km(subj, c)
                 far = (d / 150) if d is not None else (0 if c["pc"][:3] == subj["pc"][:3] else 0.3)
                 return abs(math.log(c["a"] / a)) + (0 if c["house"] == subj.get("house") else 0.4) + min(far, 1) + \
-                       (0 if kind(c) == sk else 0.5) - (0.15 if c.get("is_sold") else 0)
+                       (0 if kind(c) == sk else 0.25 if c.get("src") == "nsw" else 0.5) - (0.15 if c.get("is_sold") else 0)
             # the same block listed twice (two agents) is not a comparison
             use = [c for c in use if not (c["p"] == subj.get("p") and abs(c["a"] - a) < 0.5 and c["pc"] == subj["pc"])]
             return sorted(use, key=key)[:k], name
@@ -512,7 +514,12 @@ def price_one(r, model, pool):
     if len(cs) < 3: return None, [], level
     hv = r.get("house"); hs = 0.5 if hv == 0.5 else (1.0 if hv else 0.0)   # 0.5 = not known (NSW government sales)
     # asking prices sit above what blocks sell for; scale them down (tuned with backtest.py)
-    implied = [c["p"] * (1.0 if c.get("is_sold") else ASK_TO_SALE) * (r["a"] / c["a"]) ** model["b"] * math.exp(model["h"] * (hs - float(c["house"]))) for c in cs]
+    # a NSW government sale doesn't say if it had a house (0.5). For a home it is not raised for a house it may already
+    # have had (raising it by about a third softened the warning on dear homes); for farm and bush blocks it is still cut.
+    def house_adj(c):
+        if hs == 1.0 and c.get("src") == "nsw": return 1.0
+        return math.exp(model["h"] * (hs - float(c["house"])))
+    implied = [c["p"] * (1.0 if c.get("is_sold") else ASK_TO_SALE) * (r["a"] / c["a"]) ** model["b"] * house_adj(c) for c in cs]
     fair = statistics.median(implied)
     r["_lo"], r["_hi"] = pctl(implied, 0.25), pctl(implied, 0.75)
     f = set(r.get("feats", [])); g = set(r.get("flags", []))
