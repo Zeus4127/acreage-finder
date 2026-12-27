@@ -100,10 +100,36 @@ def several_prices(t):
 # 26 Dec 2026: sources that forbid reuse stay out). The scans for it are off and its saved files were moved off the repo.
 USE_FARM_PROPERTY = False
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+# "Contact NAME", "Contact - NAME", "SOLD by NAME", "Contact Agent NAME", "Call NAME or NAME": a person's name in the price words.
+# Ordinary words after the keyword ("Phone Enquiries Welcome", "Contact Price $500,000", "Ring Road Frontage") are kept.
+NAMED = re.compile(r"\b((?i:contact|call|ring|phone|text|sms|email|ask\s+for|speak\s+to|talk\s+to|enquire\s+with|inquire\s+with"
+                   r"|sold\s+by|listed\s+by|marketed\s+by|offered\s+by|presented\s+by))(\s*[-:–]\s*|\s+)((?i:agent)\s+)?"
+                   r"([A-Z][\w'’-]*(?:\s+(?:[A-Z][\w'’-]*|or|and|&)){0,5})")
+NOT_NAME = set("""the a an our us me my agent agents agency office now today tonight for on to at by in of listing vendor vendors
+owner owners selling seller sellers enquiries enquiry enquire inquiries inquiry inquire price prices priced pricing road rd
+immediately details detail info information offer offers offering auction tender private sale negotiation expressions eoi set
+date buyers buyer interested welcome welcomed direct anytime early soon please first more viewing inspection inspections
+agents' property land farm acres ac ha with without and or only or & guide range plus from over under contract sold leased
+team sales real estate rural first national elders harcourts ray white ljhooker hooker nutrien landmark
+sheep cattle horses horse goats stock livestock house home shed sheds water power views dam dams creek river bore fencing yards""".split())
+SLASH_PAIR = re.compile(r"([/|]\s*)([A-Z][a-z'’-]+)\s+(?:&|and)\s+([A-Z][a-z'’-]+)(\s+[A-Z]{2,4})?\s*$")
+def _named(m):
+    key, sep, ag, run = m.group(1), m.group(2), m.group(3) or "", m.group(4)
+    words, took, i = run.split(), 0, 0
+    def name_word(w): return w[:1].isupper() and w.lower().strip("'’-") not in NOT_NAME
+    while i < len(words) and took < 3 and name_word(words[i]): i += 1; took += 1
+    if not took: return m.group(0)
+    if i + 1 < len(words) and words[i].lower() in ("or", "and", "&") and name_word(words[i + 1]):   # "NAME or NAME"
+        i += 2
+        while i < len(words) and i < took + 4 and name_word(words[i]): i += 1
+    rest = run.split(None, i)[i] if i < len(words) else ""
+    return key + (" " if sep.strip() else sep) + ("AGENT" if key.isupper() else "agent") + (" " + rest if rest else "")
 def strip_contacts(t):
-    """The same words without phone numbers or email addresses."""
+    """The same words without phone numbers, email addresses or a person's name ("Contact NAME" becomes "Contact agent")."""
     if not t: return t
     u = EMAIL.sub(" ", PHONE.sub(" ", t))
+    u = NAMED.sub(_named, u)
+    u = SLASH_PAIR.sub(lambda m: m.group(1) + "agent" if not ({m.group(2).lower(), m.group(3).lower()} & NOT_NAME) else m.group(0), u)
     return t if u == t else re.sub(r"\s+([.,])", r"\1", re.sub(r"\s{2,}", " ", u)).strip()
 
 TITLES = re.compile(r"\b(two|three|four|[234])\s+(?:separate\s+|freehold\s+)?titles\b", re.I)
@@ -115,8 +141,9 @@ def title_count(desc):
 def fp_read(desc):
     """Features, catches and title count from a Farm Property description (read once, then the words are dropped)."""
     low = (desc or "").lower()
+    flag_low = strip_negated_flags(low)
     feats = [k for k, _, rx, _ in FEATURES if re.search(rx, low)]
-    flags = [k for k, _, rx, _ in FLAGS if re.search(rx, low)]
+    flags = [k for k, _, rx, _ in FLAGS if re.search(rx, flag_low)]
     if "power" in feats and re.search(r"no power|no electricity", low): feats.remove("power")
     return feats, flags, title_count(desc)
 
@@ -152,13 +179,19 @@ def clean_saved_files():
     hp, pth = os.path.join(HERE, "listings-history.json"), os.path.join(HERE, "acreage-data.js")
     try: hist = json.load(open(hp)); old = json.loads(open(pth).read().split("=", 1)[1].rstrip().rstrip(";"))["listings"]
     except Exception: return
-    n, fp_gone = 0, False
+    n, n_yr, fp_gone = 0, 0, False
+    pt_by_id = {str(r["id"]): (r.get("pt") or "") for r in old}
     for r in old:
         bad = phone_values(r.get("pt")); h = hist.get(str(r["id"]))
         if not bad or not h: continue
         keep = [e for e in h.get("prices", []) if e[1] not in bad]
         if len(keep) != len(h.get("prices", [])): h["prices"] = keep; n += 1
         if h.get("ask") in bad: h.pop("ask", None); h.pop("cfair", None); h.pop("lfair", None)
+    for lid, h in hist.items():
+        pt = pt_by_id.get(str(lid), "")
+        keep = [e for e in h.get("prices", []) if not is_closing_year_price(e[1], pt)]
+        if len(keep) != len(h.get("prices", [])): h["prices"] = keep; n_yr += 1
+        if h.get("ask") and is_closing_year_price(h["ask"], pt): h.pop("ask", None); h.pop("cfair", None); h.pop("lfair", None)
     if not USE_FARM_PROPERTY and any(k.startswith("fp") for k in hist):
         hist = {k: v for k, v in hist.items() if not k.startswith("fp")}; fp_gone = True
         pp = os.path.join(HERE, "picks.json")
@@ -169,7 +202,8 @@ def clean_saved_files():
         except Exception: pass
         print("Took Farm Property blocks out of the price history")
     if n: print("Took phone numbers out of the price history of", n, "blocks")
-    if n or fp_gone: json.dump(hist, open(hp, "w"))
+    if n_yr: print("Took closing-date years out of the price history of", n_yr, "blocks")
+    if n or n_yr or fp_gone: json.dump(hist, open(hp, "w"))
 
 def parse_price(t, rough_ok=False):
     """Lowest sensible dollar figure in a price string, or None (also None for a rough band, see ROUGH)."""
@@ -224,6 +258,37 @@ FLAGS = [  # key, label, regex, quality penalty
     ("gas",      "Gas wells / CSG", r"gas well|csg|coal seam|petroleum lease", 4),
 ]
 
+NEGATE_FLAGS = re.compile(
+    r"\b(?:no|not|nil|without|free\s+of|free\s+from|not\s+subject\s+to)\s+"
+    r"(?:any\s+|a\s+)?(?:(?:restrictions?|easements?|encumbrances?)\s*(?:/|or|and)\s*)?(?:(?:building|restrictive|registered|title|land)\s+){0,2}"
+    r"(?:covenants?|heritage\s+agreements?|conservation\s+agreements?|leasehold|flood(?:ing|-prone)?|legal\s+access\s+issues?)\b"
+    r"|\b(?:covenant|flood)[- ]free\b",
+    re.I,
+)
+def strip_negated_flags(low):
+    """Remove negated catch phrases ('no building covenant', 'no restrictions or covenants', 'covenant free',
+    'not flood prone') before matching FLAGS."""
+    return NEGATE_FLAGS.sub(" ", low or "")
+
+# Price words that are only "Sold", "Leased", "Under Contract!" or "U/Contract": the block is gone. Words that name one lot
+# ("Best Offers ($595k - $635k) - A23 U/CONTRACT") are not matched: the other lots are still for sale.
+GONE_PT = re.compile(r"^\s*(?:sold|leased|under\s+(?:contract|offer)|u\s*/\s*contract)\s*!*\s*$", re.I)
+DATE_YEAR_PT = re.compile(r"(?:/\s*2[4-9]\b|\b202[4-9]\b)")
+def is_closing_year_price(p, pt=""):
+    """True when a numeric figure is an old closing-date year misread as a price ($2,026k/$2,027k, or $27k with /27)."""
+    if not isinstance(p, (int, float)): return False
+    if pt and parse_price(pt) == p: return False   # the ad's own price today, so a real price
+    iv = int(round(p))
+    if abs(p - iv) > 0.01: return False
+    if 2_024_000 <= iv <= 2_029_000 and iv % 1000 == 0: return True
+    if 24_000 <= iv <= 29_000 and iv % 1000 == 0 and DATE_YEAR_PT.search(pt or ""): return True
+    return False
+
+STATE_NORM = {**{v.lower(): k for k, v in STATES.items()}, **{k.lower(): k for k in STATES}}
+def norm_state(s):
+    """Normalize full or mixed-case state names ('New South Wales', 'Vic', 'sa') to standard abbreviations."""
+    return STATE_NORM.get((s or "").strip().lower(), s)
+
 def detail(url):
     s = get(url)
     if not s: return None
@@ -236,8 +301,9 @@ def detail(url):
     seg = re.sub(r"<script.*?</script>|<style.*?</style>", " ", seg, flags=re.S)
     text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", seg))).strip()
     low = text.lower()
+    flag_low = strip_negated_flags(low)
     feats = [k for k, _, rx, _ in FEATURES if re.search(rx, low)]
-    flags = [k for k, _, rx, _ in FLAGS if re.search(rx, low)]
+    flags = [k for k, _, rx, _ in FLAGS if re.search(rx, flag_low)]
     if "power" in feats and re.search(r"no power|no electricity", low): feats.remove("power")
     if "house" in feats and re.search(r"house site|building site|build your|no house|vacant", low) and not re.search(r"\d\s*bed|homestead|cottage|cabin|dwelling (on|with)|existing (home|house|dwelling)", low):
         feats.remove("house")
@@ -492,8 +558,14 @@ def load_sold():
     # NSW government sales (fetch_nsw_map.py + import_nsw_vg.py): the last two years only
     try: nsw = json.load(open(os.path.join(HERE, "nsw-sales.json")))
     except Exception: nsw = []
+    # nsw-sales.json is not in git (it lives on the computer that runs the refresh). Without it about 2,200 NSW sales
+    # drop out of the comparisons and many NSW verdicts change, so stop rather than write wrong prices (26 Dec 2026).
+    if not nsw and not os.environ.get("ACREAGE_ALLOW_NO_NSW"):
+        sys.exit("STOP: nsw-sales.json is missing or unreadable, so NSW blocks would be priced without their real sales. acreage-data.js was not written. "
+                 "Run this on the computer that holds it, or rebuild it first (fetch_nsw_map.py, then import_nsw_vg.py).")
     cut = (datetime.now(timezone.utc).date() - timedelta(days=730)).isoformat()
     seen = {(o["pc"], round(o["a"]), round(o["p"], -4)) for o in out}
+    n_nsw = 0
     # the government list includes non-market sales (family transfers, part shares): drop prices far outside the
     # council's normal $/acre for that size of block (honest backtest: NSW sales were priced 35% too high before this)
     def nb(a): return 0 if a < 50 else 1 if a < 200 else 2
@@ -508,9 +580,14 @@ def load_sold():
         key = (x["pc"], round(x["a"]), round(x["p"], -4))
         if key in seen: continue
         seen.add(key)
+        n_nsw += 1
         out.append({"id": "n" + x["pid"], "s": "NSW", "pc": x["pc"], "sub": x["sub"], "region": x.get("region"), "lga": x.get("lga"),
                     "a": x["a"], "p": x["p"], "house": 0.5, "bush": False, "feats": [], "type": "", "sold": x["date"], "is_sold": True,
                     "u": "", "src": "nsw", "addr": x.get("addr"), "lat": x["lat"], "lng": x["lng"]})
+    # a file that is there but cut short or out of date: about 2,200 sales from the last two years is normal
+    if n_nsw < 1000 and not os.environ.get("ACREAGE_ALLOW_NO_NSW"):
+        sys.exit("STOP: nsw-sales.json gave only %d NSW sales from the last two years (about 2,200 is normal), so it looks cut "
+                 "short or out of date. acreage-data.js was not written. Rebuild it (fetch_nsw_map.py, then import_nsw_vg.py)." % n_nsw)
     return out
 
 # Farmbuy region -> Bendigo Bank farmland report region, used when a block has no council growth figure
@@ -589,6 +666,7 @@ def fill_areas(rows, sold, scanned):
     except Exception: pass
     A = {}
     def area(s, reg):
+        s = norm_state(s)
         return A.setdefault(s + "|" + reg, {"s": s, "region": reg, "forsale": 0, "fs_band": {}, "sold90": 0, "s90_band": {},
                                              "months": {}, "years": {}, "fp_sold": 0, "cuts": 0, "_ask": {}, "_sold": {}})
     for r in rows:
@@ -708,9 +786,11 @@ def main():
         for r in rows:
             for k in ("fair", "cfair", "ratio", "v", "offer", "walk", "comps", "cids", "lvl", "lo", "hi", "nsold", "drop"): r.pop(k, None)
             r["flags"] = [f for f in r.get("flags") or [] if f != "station"]
-            if r.get("pt"): r["p"] = parse_price(r["pt"])
+            if r.get("pt"):
+                r["p"] = parse_price(r["pt"])
+                if GONE_PT.search(r["pt"]): r["uo"] = True
             if rough_price(r.get("pt")): r.pop("hist", None)
-            low = ((r.get("desc") or "") + " " + (r.get("pt") or "")).lower()   # pick up flag rules added since the scan
+            low = strip_negated_flags(((r.get("desc") or "") + " " + (r.get("pt") or "")).lower())   # pick up flag rules added since the scan
             for k, _, rx, _ in FLAGS:
                 if re.search(rx, low) and k not in r["flags"]: r["flags"].append(k)
         return finish(rows, old["scanned"], keep_prev=False)
@@ -732,7 +812,7 @@ def main():
             "id": c.get("id"), "s": st, "sub": html.unescape(ad.get("suburb") or "").strip().title(),
             "addr": html.unescape(ad.get("full") or "").replace("&comma;", ","), "pc": ad.get("postcode") or "000",
             "a": round(a, 1), "pt": html.unescape(c.get("priceText") or "").strip(), "p": parse_price(c.get("priceText")),
-            "uo": bool(c.get("underOffer")) or "under offer" in (c.get("priceText") or "").lower() or "under contract" in (c.get("contractText") or "").lower(),
+            "uo": bool(c.get("underOffer")) or "under offer" in (c.get("priceText") or "").lower() or "under contract" in (c.get("contractText") or "").lower() or bool(GONE_PT.search(html.unescape(c.get("priceText") or "").strip())),
             "ct": c.get("contractText") or "", "type": ", ".join(c.get("types") or []),
             "u": c.get("url"), "ag": c.get("realestate") or "",
             "bed": int(float((c.get("meta") or {}).get("bed") or 0)),
@@ -869,7 +949,7 @@ def finish(rows, scanned, keep_prev=True):
             try: r["dom"] = (datetime.fromisoformat(today) - datetime.fromisoformat(listed)).days
             except Exception: pass
         bad = phone_values(r.get("pt"))
-        pr = [p for _, p in (h.get("prices") or []) if p not in bad]
+        pr = [p for _, p in (h.get("prices") or []) if p not in bad and not is_closing_year_price(p, r.get("pt") or "")]
         fpp = (fps.get(sid[2:]) or {}).get("prices") if sid.startswith("fp") else None
         r["cuts"] = sum(1 for a, b in zip(pr, pr[1:]) if b < a) + (len(fpp) if fpp else 0)
     # price history: asking-price changes we have seen, plus earlier sales of the same address
@@ -894,7 +974,7 @@ def finish(rows, scanned, keep_prev=True):
         h = hist.get(str(r["id"])) or {}
         bad = phone_values(r.get("pt"))
         for d, p in (h.get("prices") or []):
-            if p not in bad: hs.append([d, p, "asking"])
+            if p not in bad and not is_closing_year_price(p, r.get("pt") or ""): hs.append([d, p, "asking"])
         if str(r["id"]).startswith("fp"):
             for d, pt in ((fps.get(str(r["id"])[2:]) or {}).get("prices") or []):
                 v = parse_price(pt)
@@ -908,6 +988,8 @@ def finish(rows, scanned, keep_prev=True):
                 k = (e[0][:7], round(e[1], -3), e[2][:4])
                 if k not in seen: seen.add(k); out.append(e)
             r["hist"] = out
+        else:
+            r.pop("hist", None)
     for r in rows:   # no map point on the listing: use the suburb's centre, marked as approximate
         if not r.get("lat") or r.get("approx"):
             c = cent.get("%s|%s" % (r["s"], (r.get("sub") or "").upper()))
@@ -1031,6 +1113,9 @@ def finish(rows, scanned, keep_prev=True):
     for r in rows:
         if r.get("pt"): r["pt"] = strip_contacts(r["pt"])
         if r.get("ct"): r["ct"] = strip_contacts(r["ct"])
+        if r.get("pt") and GONE_PT.search(r["pt"]):
+            r["uo"] = True
+            r.pop("v", None)
         if r.get("desc"):
             if not r.get("nt"): r["nt"] = title_count(r["desc"])
             r["desc"] = ""

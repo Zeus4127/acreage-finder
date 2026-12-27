@@ -2476,7 +2476,7 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
       <label for="as">State<select id="as"><option value="">All states</option></select></label>
       <label for="amax">Max price<select id="amax"><option value="0">Any</option><option value="200000">$200k</option><option value="300000">$300k</option><option value="400000">$400k</option><option value="500000">$500k</option><option value="750000">$750k</option><option value="1000000">$1M</option><option value="2000000">$2M</option></select></label>
       <label for="amin">Min size<select id="amin"><option value="0">Any</option><option value="20">20 ac</option><option value="50">50 ac</option><option value="100">100 ac</option><option value="200">200 ac</option><option value="500">500 ac</option></select></label>
-      <label for="av">Price verdict<select id="av"><option value="">Any</option><option value="great">Great deal</option><option value="good">Good deal</option><option value="fair">Fair price</option><option value="high">A bit high</option><option value="over">Overpriced</option><option value="why">Unusually cheap</option><option value="none">No price shown</option></select></label>
+      <label for="av">Price verdict<select id="av"><option value="">Any</option><option value="great">Great deal</option><option value="good">Good deal</option><option value="fair">Fair price</option><option value="high">A bit high</option><option value="over">Overpriced</option><option value="why">Unusually cheap</option><option value="check">Read the catch first</option><option value="none">No price shown</option></select></label>
       <label for="awater">Water<select id="awater"><option value="">Any</option><option value="creek">Creek or river</option><option value="dam">Dam or bore</option><option value="any">Any water</option></select></label>
       <label for="acity">Drive to a city<select id="acity"><option value="0">Any</option><option value="60">Under 1 hour</option><option value="90">Under 1.5 hours</option><option value="150">Under 2.5 hours</option></select></label>
       <label for="ags">Growth score<select id="ags"><option value="0">Any</option><option value="40">40 or more</option><option value="50">50 or more</option><option value="60">60 or more</option></select></label>
@@ -3117,7 +3117,7 @@ const D=window.ACREAGE_DATA||{listings:[],guide:{},model:{}};
  "435935":["$980,000",47.0,"note","May be the same land as block 435936, listed at another price."]},
   DROP=["p","v","fair","cfair","offer","walk","ratio","lo","hi","drop","ppa"];
  (D.listings||[]).forEach(r=>{const c=CHK[String(r.id)];
-  if(c&&(r.pt||"").trim()===c[0]&&Math.abs((r.a||0)-c[1])<0.15){r._chk=1;r.pt=c[3]+" Ad: "+(r.pt||"");
+  if(c&&(r.pt||"").trim()===c[0]&&Math.abs((r.a||0)-c[1])<0.15){r._chk=1;r.pt=c[2]==="part"&&r.pt?"Ad: "+r.pt+". "+c[3]:c[3]+" Ad: "+(r.pt||"");
    if(c[2]==="part")DROP.forEach(k=>delete r[k]);else if(c[2]==="gone"){r.uo=true;r.v=null}else if(c[2]==="catch"){r.v=null;r._catch=1}return}
   // price words that say the whole block is gone: "SOLD", "LEASED!", "Under Contract" (not "must be sold" and the like)
   const w=(r.pt||"").trim().match(/^(sold|leased|under contract)!?$/i);
@@ -3523,7 +3523,7 @@ function check(){
   ${near.length?`<h3 style="font-size:16px">The blocks it was compared with</h3><ul class="plain">${near.map(x=>`<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.sub)} ${x.pc}</a>: ${acres(x.a)} for ${short(x.p)} (${money(x.p/x.a)}/ac, ${x.is_sold?"sold"+(x.sold?" "+fmon(x.sold):""):VN[x.v]?VN[x.v].toLowerCase():"asking"})</li>`).join("")}</ul>`:""}`;
 }
 
-$("foot").innerHTML=`Listings from Farmbuy.com and FarmProperty.com.au, scanned ${D.scanned?new Date(D.scanned).toLocaleString("en-AU"):"–"}. Likely sale prices are estimates from asking prices and real sales of similar blocks, not valuations. Features are read from listing text and can be wrong. Not financial or legal advice.`;
+$("foot").innerHTML=`Listings from Farmbuy.com, scanned ${D.scanned?new Date(D.scanned).toLocaleString("en-AU"):"–"}. Likely sale prices are estimates from asking prices and real sales of similar blocks, not valuations. Features are read from listing text and can be wrong. Not financial or legal advice.`;
 // growth
 (function(){
 const H=window.HISTORY_DATA;if(!H)return;
@@ -3790,7 +3790,7 @@ function renderSearch(){
   const changed=FIDS.filter(k=>k!=="asort"&&String(f[k])!==String(FDEF[k])).length;$("fCount").textContent=changed||"";
   [...$("qchips").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.q===preset));
   const q=window.L5&&L5.typed&&L5.typed()?"":$("aq").value.trim().toLowerCase(),rules=preset==="mine"?getRules():null;
-  let r=L.filter(x=>(f.agone||!gone(x))&&(!window.L5||L5.inArea(x,sview))&&l5f(x,f)&&(!f.as||x.s===f.as)&&(!+f.amax||(x.p&&x.p<=+f.amax))&&(!+f.amin||x.a>=+f.amin)&&(!f.av||(f.av==="none"?!x.p:x.v===f.av))
+  let r=L.filter(x=>(f.agone||!gone(x))&&(!window.L5||L5.inArea(x,sview))&&l5f(x,f)&&(!f.as||x.s===f.as)&&(!+f.amax||(x.p&&x.p<=+f.amax))&&(!+f.amin||x.a>=+f.amin)&&(!f.av||(f.av==="none"?!x.p:f.av==="check"?!!x._catch:x.v===f.av))
     &&(!f.ahouse||x.house)&&(!f.aclean||!(x.flags||[]).some(g=>["covenant","nobuild","lease"].includes(g)))
     &&(!q||(x.addr+" "+x.sub+" "+x.pc+" "+(x.ag||"")+" "+(x.lga||"")).toLowerCase().includes(q)));
   r=r.filter({all:()=>true,star:x=>x.gstar,ok:x=>x.gok,path:x=>x.gx&&x.gx.path&&x.gx.path.length,great:x=>x.v==="great",new:x=>isNew(x)||newSince(x),drop:x=>x.drop,mine:x=>!!(rules&&Object.keys(rules).length)&&matchRules(x,rules)}[preset]||(()=>true));

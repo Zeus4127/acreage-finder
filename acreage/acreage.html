@@ -1487,7 +1487,7 @@ function check(){
   ${near.length?`<h3 style="font-size:15px">The blocks it was compared with</h3><ul class="plain">${near.map(x=>`<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.sub)} ${x.pc}</a>: ${acres(x.a)} for ${short(x.p)} (${money(x.p/x.a)}/ac, ${x.is_sold?"sold"+(x.sold?" "+String(x.sold).slice(0,7):""):VN[x.v]?VN[x.v].toLowerCase():"asking"})</li>`).join("")}</ul>`:""}`;
 }
 
-$("foot").innerHTML=`Listings from Farmbuy.com and FarmProperty.com.au, scanned ${D.scanned?new Date(D.scanned).toLocaleString("en-AU"):"–"}. Likely sale prices are estimates from asking prices and real sales of similar blocks, not valuations. Features are read from listing text and can be wrong. Not financial or legal advice.`;
+$("foot").innerHTML=`Listings from Farmbuy.com, scanned ${D.scanned?new Date(D.scanned).toLocaleString("en-AU"):"–"}. Likely sale prices are estimates from asking prices and real sales of similar blocks, not valuations. Features are read from listing text and can be wrong. Not financial or legal advice.`;
 // growth
 (function(){
 const H=window.HISTORY_DATA;if(!H)return;
