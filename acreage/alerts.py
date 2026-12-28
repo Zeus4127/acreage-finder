@@ -7,19 +7,43 @@ ACREAGE_NTFY_TOPIC environment variable is set, but isn't needed.) alerted.json 
 
   ACREAGE_NTFY_TOPIC=your-topic python3 -I alerts.py
 """
-import json, os, sys, urllib.request
+import json, os, re, sys, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.argv = [sys.argv[0]]; sys.path.insert(0, HERE)
 P = lambda f: os.path.join(HERE, f)
 
+_CHK_RX = re.compile(r'"(\d{4,8})":\["(?:\\.|[^"\\])*",[0-9.]+,"(part|gone|catch)"')
+_ONE_RX = re.compile(r'"(\d{4,8})":\["(?:\\.|[^"\\])*",[0-9.]+,"')
+
+
+def flagged_catch_ids():
+    """Return IDs of Dell-verified part-sold, gone, 1-title, or serious-catch blocks listed in site.html."""
+    out = set()
+    try:
+        s = open(P("site.html"), encoding="utf-8", errors="replace").read()
+    except Exception:
+        return out
+    for cid, _ in _CHK_RX.findall(s):
+        out.add(cid)
+    m = re.search(r"ONE\s*=\s*\{([\s\S]{0,1200}?)\},", s)
+    if m:
+        for cid in _ONE_RX.findall(m.group(1)):
+            out.add(cid)
+    return out
+
 
 def drop_unused_sources(feed):
-    """Take out alerts for blocks from sources the finder no longer uses (Farm Property, 26 Dec 2026). Phones remember
-    every alert they have seen, so a shorter feed never sends an old alert again."""
-    import scan_acreage as S
-    if not S.USE_FARM_PROPERTY:
-        feed["alerts"] = [a for a in feed.get("alerts", []) if not str(a.get("id", "")).startswith("fp") and "farmproperty.com.au" not in (a.get("url") or "")]
+    """Take out alerts for blocks from legacy dropped sources or verified part-sold/gone/serious-catch blocks.
+    Phones remember every alert they have seen, so a shorter feed never sends an old alert again."""
+    feed["alerts"] = [
+        a for a in feed.get("alerts", [])
+        if not str(a.get("id", "")).startswith("fp")
+        and (not a.get("url") or "farmbuy.com" in str(a.get("url") or "").lower())
+    ]
+    bad_ids = flagged_catch_ids()
+    if bad_ids:
+        feed["alerts"] = [a for a in feed.get("alerts", []) if str(a.get("id", "")) not in bad_ids]
     return feed
 
 
@@ -33,8 +57,10 @@ def main():
     first = sent is None; sent = sent or set()
     topic = os.environ.get("ACREAGE_NTFY_TOPIC", "").strip()
     new = []
+    bad_ids = flagged_catch_ids()
     for r in d["listings"]:
-        if r.get("uo"): continue
+        if r.get("uo") or str(r["id"]) in bad_ids: continue
+        if getattr(S, "GONE_PT", None) and r.get("pt") and S.GONE_PT.search(r["pt"]): continue
         why = "⭐ Standout" if r.get("gstar") else "Matches your rules" if rules and S.match_rules(r, rules) else None
         # also send good candidates: the phone app checks them against the rules set on the phone
         if not why and (r.get("gok") or r.get("v") in ("great", "good")): why = "New block for your rules"

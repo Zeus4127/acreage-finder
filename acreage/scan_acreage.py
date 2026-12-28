@@ -94,11 +94,9 @@ def several_prices(t):
     return any(not RANGE.match(t[a.end():b.start()]) for a, b in zip(f, f[1:]))
 
 # Agents' phone numbers and email addresses are kept out of every saved and public file, and so is the ads' own
-# wording: only what the finder reads from an ad (features, catches, how many titles) is kept. Farm Property's terms
-# allow private use only and ban harvesting email addresses; Farmbuy reserves all rights.
-# Farm Property's terms allow private, non-commercial use only, so its listings and sales are not used (Ryan's rule,
-# 26 Dec 2026: sources that forbid reuse stay out). The scans for it are off and its saved files were moved off the repo.
-USE_FARM_PROPERTY = False
+# wording: only what the finder reads from an ad (features, catches, how many titles) is kept.
+# Sources that forbid reuse stay permanently excluded (Ryan's rule, 26 Dec 2026).
+USE_LEGACY_PORTAL = False
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 # "Contact NAME", "Contact - NAME", "SOLD by NAME", "Contact Agent NAME", "Call NAME or NAME": a person's name in the price words.
 # Ordinary words after the keyword ("Phone Enquiries Welcome", "Contact Price $500,000", "Ring Road Frontage") are kept.
@@ -139,7 +137,7 @@ def title_count(desc):
     return {"two": 2, "three": 3, "four": 4}.get(m.group(1).lower(), None) if m and not m.group(1).isdigit() else (int(m.group(1)) if m else None)
 
 def fp_read(desc):
-    """Features, catches and title count from a Farm Property description (read once, then the words are dropped)."""
+    """Features, catches and title count from a legacy listing description (read once, then the words are dropped)."""
     low = (desc or "").lower()
     flag_low = strip_negated_flags(low)
     feats = [k for k, _, rx, _ in FEATURES if re.search(rx, low)]
@@ -148,7 +146,7 @@ def fp_read(desc):
     return feats, flags, title_count(desc)
 
 def clean_fp_entry(r):
-    """Drop a Farm Property cache entry's description, agent name and contact details, keeping what was read from them."""
+    """Drop a legacy cache entry's description, agent name and contact details, keeping what was read from them."""
     if r.get("desc"):
         r["feats"], r["flags"], nt = fp_read(r["desc"])
         if nt: r["nt"] = nt
@@ -192,15 +190,15 @@ def clean_saved_files():
         keep = [e for e in h.get("prices", []) if not is_closing_year_price(e[1], pt)]
         if len(keep) != len(h.get("prices", [])): h["prices"] = keep; n_yr += 1
         if h.get("ask") and is_closing_year_price(h["ask"], pt): h.pop("ask", None); h.pop("cfair", None); h.pop("lfair", None)
-    if not USE_FARM_PROPERTY and any(k.startswith("fp") for k in hist):
+    if not USE_LEGACY_PORTAL and any(k.startswith("fp") for k in hist):
         hist = {k: v for k, v in hist.items() if not k.startswith("fp")}; fp_gone = True
         pp = os.path.join(HERE, "picks.json")
         try:
             pk = json.load(open(pp))
             if any(k.startswith("fp") for k in pk):
-                json.dump({k: v for k, v in pk.items() if not k.startswith("fp")}, open(pp, "w"), separators=(",", ":")); print("Took Farm Property blocks out of picks.json")
+                json.dump({k: v for k, v in pk.items() if not k.startswith("fp")}, open(pp, "w"), separators=(",", ":")); print("Removed legacy blocks from picks.json")
         except Exception: pass
-        print("Took Farm Property blocks out of the price history")
+        print("Removed legacy blocks from the price history")
     if n: print("Took phone numbers out of the price history of", n, "blocks")
     if n_yr: print("Took closing-date years out of the price history of", n_yr, "blocks")
     if n or n_yr or fp_gone: json.dump(hist, open(hp, "w"))
@@ -288,6 +286,12 @@ STATE_NORM = {**{v.lower(): k for k, v in STATES.items()}, **{k.lower(): k for k
 def norm_state(s):
     """Normalize full or mixed-case state names ('New South Wales', 'Vic', 'sa') to standard abbreviations."""
     return STATE_NORM.get((s or "").strip().lower(), s)
+
+MULTI_TITLE_RANGE = re.compile(
+    r"\d\s*(?:-|–|to)\s*\$?\d[\d,]*(?:\.\d+)?(?:\s*(?:k|m|mil|million)\b)?(?!\d|\s*(?:acres?|ac\b|ha\b|hectares?))",
+    re.I,
+)
+MULTI_TITLE_WHOLE_IDS = {"439050", "365578"}
 
 def detail(url):
     s = get(url)
@@ -546,9 +550,8 @@ def load_sold():
                     "a": x["a"], "p": x["p"], "house": (x.get("bed") or 0) > 0, "bush": "bush" in tags,
                     "feats": ["bush"] if "bush" in tags and not (x.get("bed") or 0) else [], "type": x.get("type") or "",
                     "sold": x.get("sold"), "is_sold": True, "u": x.get("u"), "lat": x.get("lat"), "lng": x.get("lng")})
-    # Farm Property sales (scan_fp_sold.py); skip ones already seen on Farmbuy (same postcode, size and price)
-    try: fp = json.load(open(os.path.join(HERE, "fp-sold-cache.json"))) if USE_FARM_PROPERTY else {}
-    except Exception: fp = {}
+    # Legacy portal sales permanently disabled; keep Farmbuy + NSW government sales only
+    fp = {}
     seen = {(o["pc"], round(o["a"]), round(o["p"], -4)) for o in out}
     for x in fp.values():
         if not x.get("price") or not x.get("acres") or not x.get("state"): continue
@@ -666,8 +669,6 @@ def fill_areas(rows, sold, scanned):
         try: return (datetime.fromisoformat(end) - datetime.fromisoformat(d[:10])).days
         except Exception: return None
     fp = {}
-    try: fp = json.load(open(os.path.join(HERE, "fp-sold-cache.json"))) if USE_FARM_PROPERTY else {}
-    except Exception: pass
     sc = {}
     try: sc = json.load(open(os.path.join(HERE, "sold-cache.json")))
     except Exception: pass
@@ -688,7 +689,7 @@ def fill_areas(rows, sold, scanned):
         a["months"][x["sold"][:7]] = a["months"].get(x["sold"][:7], 0) + 1
         if dd is not None and 0 <= dd <= 90: a["sold90"] += 1; a["s90_band"][b] = a["s90_band"].get(b, 0) + 1
         if x.get("p") and x["a"] < STATION_ACRES: a["_sold"].setdefault(b, []).append(x["p"] / x["a"])
-    for x in fp.values():   # Farm Property: older sales, mostly without a date
+    for x in fp.values():   # legacy sales (disabled)
         reg = pc_reg.get((x.get("state"), x.get("postcode")))
         if not reg or (x.get("acres") or 0) < MIN_ACRES: continue
         a = area(x["state"], reg); a["fp_sold"] += 1
@@ -710,8 +711,8 @@ def fill_areas(rows, sold, scanned):
     return A
 
 def fp_listings(rows):
-    """Farm Property listings (scan_fp_sale.py) that Farmbuy doesn't already have."""
-    if not USE_FARM_PROPERTY: return []
+    """Legacy dropped portal listings stay permanently disabled."""
+    return []
     try: fp = json.load(open(os.path.join(HERE, "fp-sale-cache.json")))
     except Exception: return []
     have = {}
@@ -789,7 +790,7 @@ def main():
     pth = os.path.join(HERE, "acreage-data.js")
     if "--rescore" in sys.argv:
         old = json.loads(open(pth).read().split("=", 1)[1].rstrip().rstrip(";"))
-        rows = [r for r in old["listings"] if USE_FARM_PROPERTY or not str(r["id"]).startswith("fp")]
+        rows = [r for r in old["listings"] if not str(r["id"]).startswith("fp")]
         for r in rows:
             for k in ("fair", "cfair", "ratio", "v", "offer", "walk", "comps", "cids", "lvl", "lo", "hi", "nsold", "drop"): r.pop(k, None)
             r["flags"] = [f for f in r.get("flags") or [] if f != "station"]
@@ -841,7 +842,6 @@ def main():
             if i % 25 == 0: print(f"  {i}/{len(todo)}", flush=True); json.dump(cache, open(cp, "w"))
         json.dump(cache, open(cp, "w"))
         extra = fp_listings(rows)
-        print("Farm Property listings not on Farmbuy:", len(extra), flush=True)
         rows += extra
         pp = os.path.join(HERE, "planning-cache.json")
         try: plan = json.load(open(pp))
@@ -937,8 +937,7 @@ def finish(rows, scanned, keep_prev=True):
     except Exception: curve = []
     try: hist = json.load(open(os.path.join(HERE, "listings-history.json")))
     except Exception: hist = {}
-    try: fps = json.load(open(os.path.join(HERE, "fp-sale-cache.json"))) if USE_FARM_PROPERTY else {}
-    except Exception: fps = {}
+    fps = {}
     import bisect
     cids = [c[0] for c in curve]
     today = scanned[:10]
@@ -960,7 +959,7 @@ def finish(rows, scanned, keep_prev=True):
         fpp = (fps.get(sid[2:]) or {}).get("prices") if sid.startswith("fp") else None
         r["cuts"] = sum(1 for a, b in zip(pr, pr[1:]) if b < a) + (len(fpp) if fpp else 0)
     # price history: asking-price changes we have seen, plus earlier sales of the same address
-    # (NSW government sales, Farmbuy and Farm Property sold lists), when the land size roughly matches
+    # (NSW government sales and Farmbuy sold lists), when the land size roughly matches
     AB = {"road": "rd", "street": "st", "lane": "ln", "drive": "dr", "avenue": "ave", "highway": "hwy", "court": "ct",
           "place": "pl", "close": "cl", "crescent": "cres", "parade": "pde", "terrace": "tce", "track": "trk"}
     def anorm(a):
@@ -1127,6 +1126,10 @@ def finish(rows, scanned, keep_prev=True):
             if not r.get("nt"): r["nt"] = title_count(r["desc"])
             r["desc"] = ""
         if not r.get("nt"): r.pop("nt", None)
+        if (r.get("nt") or 0) >= 2 and r.get("p") and MULTI_TITLE_RANGE.search(r.get("pt") or "") and str(r["id"]) not in MULTI_TITLE_WHOLE_IDS:
+            r["mt_warn"] = 1
+        else:
+            r.pop("mt_warn", None)
         if str(r["id"]).startswith("fp"): r["ag"] = ""
     prev_ids = set()
     pth = os.path.join(HERE, "acreage-data.js")

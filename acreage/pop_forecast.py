@@ -4,7 +4,6 @@ yearly growth for about the next 15 years, by state and council. QLD (QGSO 2021-
 2024, medium), WA (WA Tomorrow 13, central band), SA (2016-36 release), NSW if the 2022 LGA file is present.
 Victoria's file can't be downloaded automatically (the site blocks it). Writes ref/pop-forecast.json."""
 import json, os, re
-import openpyxl
 HERE = os.path.dirname(os.path.abspath(__file__)); P = lambda f: os.path.join(HERE, "ref", "popproj", f)
 
 def norm(n):
@@ -15,6 +14,7 @@ def norm(n):
 def cagr(a, b, years): return round(((b / a) ** (1 / years) - 1) * 100, 2) if a and b and a > 0 else None
 
 def main():
+    import openpyxl
     out = {}
     if os.path.exists(P("qld-lga-2021-2046.xlsx")):
         ws = openpyxl.load_workbook(P("qld-lga-2021-2046.xlsx"), read_only=True, data_only=True)["Medium series"]
