@@ -1,6 +1,60 @@
 {
 "alerts": [
 {
+"id": "442475",
+"when": "2026-12-28T02:20+00:00",
+"title": "New block for your rules: Tallarook VIC",
+"text": "104 acres, asking $1,200,000, Growth 38/100, likely sale $1,158,000",
+"url": "https://farmbuy.com/255-landscape-road-tallarook-vic-3659-442475",
+"def": 0,
+"m": {
+"p": 1200000.0,
+"a": 104.0,
+"tk": 14,
+"ck": 108,
+"rain": 868,
+"s": "VIC",
+"house": 1,
+"v": "good",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 1,
+"stay": 0,
+"lots": 0,
+"gok": 0,
+"gs": 38,
+"star": 0
+}
+},
+{
+"id": "442469",
+"when": "2026-12-28T02:20+00:00",
+"title": "New block for your rules: Topi Topi NSW",
+"text": "50 acres, asking $1,200,000, Growth 46/100, likely sale $1,104,000",
+"url": "https://farmbuy.com/32-jabiru-road-topi-topi-nsw-2423-442469",
+"def": 0,
+"m": {
+"p": 1200000.0,
+"a": 50.0,
+"tk": 14,
+"ck": 121,
+"rain": 1286,
+"s": "NSW",
+"house": 0,
+"v": "high",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 1,
+"stay": 1,
+"lots": 0,
+"gok": 1,
+"gs": 46,
+"star": 0
+}
+},
+{
 "id": "410177",
 "when": "2026-12-27T18:40+00:00",
 "title": "New block for your rules: Colignan VIC",
@@ -10745,61 +10799,7 @@
 "gs": 55,
 "star": 0
 }
-},
-{
-"id": "440408",
-"when": "2026-11-30T19:23+00:00",
-"title": "New block for your rules: Melawondi QLD",
-"text": "44 acres, asking $1,150,000, Growth 46/100, likely sale $1,481,000",
-"url": "https://farmbuy.com/79-melawondi-road-melawondi-qld-4570-440408",
-"def": 0,
-"m": {
-"p": 1150000.0,
-"a": 44.0,
-"tk": 25,
-"ck": 58,
-"rain": 1096,
-"s": "QLD",
-"house": 1,
-"v": "great",
-"water": 1,
-"flood": 0,
-"veg": 0,
-"fire": 0,
-"stay": 1,
-"lots": 0,
-"gok": 1,
-"gs": 46,
-"star": 0
-}
-},
-{
-"id": "438159",
-"when": "2026-11-30T19:23+00:00",
-"title": "New block for your rules: Biboohra QLD",
-"text": "10 acres, asking $870,000, Growth 26/100, likely sale $821,000",
-"url": "https://farmbuy.com/34-cypress-road-biboohra-qld-4880-438159",
-"def": 0,
-"m": {
-"p": 870000.0,
-"a": 10.3,
-"tk": 17,
-"ck": 40,
-"rain": 1057,
-"s": "QLD",
-"house": 1,
-"v": "good",
-"water": 1,
-"flood": 0,
-"veg": 1,
-"fire": 0,
-"stay": 0,
-"lots": 0,
-"gok": 0,
-"gs": 26,
-"star": 0
-}
 }
 ],
-"updated": "2026-12-27T18:40+00:00"
+"updated": "2026-12-28T02:20+00:00"
 }
