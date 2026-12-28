@@ -1,9 +1,11 @@
+<!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow">
 <title>How it works · Acreage Finder</title><script>window.AF_PAGES=1</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%232f5d3a%27/%3E%3Cpath d=%27M4 23l8-11 5 7 3-4 8 8z%27 fill=%27%23e9d9a6%27/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Every rural block of 10 acres or more for sale in Australia, priced against similar blocks: fair price, opening offer and walk-away price.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
 <style>
@@ -2392,6 +2394,93 @@ html body .nw{white-space:nowrap}
  html body #hShort .mx-call .mx-body>.mx-ey{grid-column:2;grid-row:1;justify-self:end;margin:0}html body #hShort .mx-call .mx-big{grid-column:1!important;grid-row:1;font-size:28px!important;line-height:1.05}
 }
 @media(max-width:759px){html body #hShort .mx-pic .mx-on{text-align:left!important}}
+/* Sector 4 Pro-Business Upgrades: Unit toggle, Rural catch chips, SVG $/area outlier scatter, Age badges, Compare pill & IDB shortlist */
+.af-rbar-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-left:auto}
+.af-unit{display:inline-flex;border:1.5px solid var(--line);border-radius:99px;background:var(--card,#fff);padding:2px;gap:2px}
+.af-unit button{border:0;background:transparent;color:var(--ink);font:700 13px/1 inherit;padding:8px 12px;min-height:36px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.af-unit button[aria-pressed="true"]{background:var(--navy,#062F37);color:#fff}
+.af-rchips{display:flex;gap:7px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding:6px 2px 8px;margin:4px 0 6px;scrollbar-width:thin}
+.af-rchips .af-rlbl{flex:none;align-self:center;font:800 12px/1.1 inherit;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);opacity:.82;padding-right:4px;white-space:nowrap}
+.af-rchip{flex:none;scroll-snap-align:start;min-height:40px;padding:6px 13px;border-radius:99px;border:1.5px solid var(--line);background:var(--card,#fff);color:var(--ink);font:700 13.5px/1.15 inherit;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.af-rchip[aria-pressed="true"]{background:var(--navy,#062F37);border-color:var(--navy,#062F37);color:#fff}
+.af-rchip-clear{background:transparent;border-style:dashed;color:var(--ink)}
+.af-scatter{margin:10px 0 14px;padding:14px 16px 12px;border-radius:16px;border:1px solid var(--line);background:var(--card,#fff);font-variant-numeric:tabular-nums}
+.af-sc-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px;margin-bottom:8px}
+.af-sc-hd h4{margin:0;font-size:15px;font-weight:800;color:var(--ink)}
+.af-sc-hd span{font-size:12.5px;color:var(--ink);opacity:.75}
+.af-scatter svg{display:block;width:100%;height:auto;max-height:220px;overflow:visible}
+.af-sc-dot{cursor:pointer;transition:r .12s}
+.af-sc-dot:hover{stroke:var(--ink);stroke-width:2}
+.af-sc-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:12.5px;color:var(--ink);opacity:.85}
+.af-sc-leg span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.af-sc-leg i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.af-age{font-variant-numeric:tabular-nums}
+.af-age-fresh{background:#E2F3E9!important;color:#11532F!important}
+.af-age-mid{background:#F1EFE8!important;color:#3E3A30!important}
+.af-age-stale{background:#FCE8E4!important;color:#8E2318!important}
+.af-age-unk{background:#EFEFEF!important;color:#444!important}
+.af-cmp-pill{display:inline-flex;align-items:center;justify-content:center;margin-top:6px;padding:4px 10px;min-height:32px;border-radius:99px;border:1.5px solid var(--navy,#062F37);background:transparent;color:var(--navy,#062F37);font:700 12px/1 inherit;cursor:pointer;white-space:nowrap}
+.af-cmp-pill[aria-pressed="true"]{background:var(--navy,#062F37);color:#fff}
+.af-idb-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 12px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card,#fff);font-size:13.5px}
+.af-note-in{margin-top:6px;width:100%;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg,#fff);color:var(--ink);font:500 13.5px/1.3 inherit}
+.ri-p,.pc-p,.cmpt td,.sumstrip b{font-variant-numeric:tabular-nums}
+html,body{max-width:100%!important;overflow-x:clip!important}
+main,#v-home{max-width:100%!important;overflow-x:clip!important}
+.qchips,.af-rchips{display:flex!important;flex-wrap:wrap!important;overflow-x:visible!important;gap:6px!important;padding:4px 0 6px!important;margin:4px 0 6px!important;-webkit-mask-image:none!important;mask-image:none!important}
+.qchips .chip,.af-rchips .af-rchip{flex:0 1 auto!important;max-width:100%!important;white-space:normal!important;line-height:1.2}
+@media (max-width:600px){
+  .qchips .chip{padding:6px 10px!important;font-size:13.5px!important;min-height:44px!important}
+  .af-rchips .af-rlbl{flex:0 0 100%!important;padding-right:0!important;margin-bottom:2px}
+  .af-rchips .af-rchip{padding:6px 10px!important;font-size:13.5px!important;min-height:44px!important}
+}
+
+/* Wave 5: 1-Click Property Due-Diligence & Print Brief */
+.af-dd-brief{margin:14px 0;padding:16px 18px;border-radius:var(--r,16px);border:1.5px solid var(--navy,#062F37);background:var(--surface,#fff);color:var(--ink);font-variant-numeric:tabular-nums}
+.af-dd-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin-bottom:10px}
+.af-dd-hd h3{margin:0;font-family:var(--disp);font-size:19px;color:var(--navy,#062F37);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.af-dd-cnt{display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;background:var(--bg,#F4F2EC);border:1px solid var(--line2);font:700 12.5px/1.15 inherit;color:var(--ink)}
+.af-dd-print{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 16px;border-radius:99px;border:1.5px solid var(--navy,#062F37);background:var(--navy,#062F37);color:#fff;font:700 14.5px/1.15 inherit;cursor:pointer;white-space:nowrap}
+.af-dd-print:hover{opacity:.92}
+.af-dd-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:8px;margin:0 0 12px}
+.af-dd-kpi{padding:9px 11px;border-radius:10px;background:var(--bg,#F5F2EA);border:1px solid var(--line)}
+.af-dd-kpi small{display:block;font:700 11.5px/1.15 inherit;letter-spacing:.04em;text-transform:uppercase;color:var(--muted,#55635D)}
+.af-dd-kpi b{display:block;margin-top:3px;font:800 15.5px/1.2 inherit;color:var(--ink)}
+.af-dd-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.af-dd-chip{display:inline-flex;align-items:center;padding:5px 11px;border-radius:99px;font:700 13px/1.25 inherit}
+.af-dd-chip.bad{background:#FCE8E3;color:#8B1C14;border:1px solid #E3B5A9}
+.af-dd-chip.ok{background:#E2F3E9;color:#11532F;border:1px solid #A8D7BC}
+.af-dd-links{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+.af-dd-link{display:inline-flex;align-items:center;min-height:48px;padding:6px 13px;border-radius:99px;border:1.5px solid var(--line2);background:var(--surface,#fff);color:var(--navy,#062F37);font:700 13.5px/1.2 inherit;text-decoration:none}
+.af-dd-link.pri{border-color:var(--navy,#062F37);background:rgba(6,47,55,.07)}
+.af-dd-link:hover{background:var(--navy,#062F37);color:#fff}
+.af-dd-list{display:grid;gap:7px;margin-top:8px}
+.af-dd-item{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:start;gap:10px;min-height:48px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg,#FAF8F3);cursor:pointer}
+.af-dd-item.is-done{background:#E8F6EE;border-color:#9AD1B1}
+.af-dd-item input[type="checkbox"]{width:21px;height:21px;margin-top:2px;accent-color:var(--navy,#062F37);cursor:pointer}
+.af-dd-item b{display:block;font:700 14px/1.25 inherit;color:var(--ink)}
+.af-dd-item.is-done b{color:#11532F;text-decoration:line-through}
+.af-dd-item small{display:block;margin-top:2px;font:500 13px/1.35 inherit;color:var(--muted,#55635D)}
+.af-dd-disc{margin:10px 0 0;font:500 12.5px/1.35 inherit;color:var(--muted,#55635D)}
+.af-dd-pnote{display:none}
+@media (max-width:759px){.actbar [data-dd-print]{display:none!important}}
+@media (max-width:640px){.af-dd-print{width:100%}.af-dd-link{flex:1 1 auto;justify-content:center}}
+@page{size:A4 portrait;margin:11mm}
+@media print{
+  header.top,nav,footer,.foot,.bnav,.cmpbar,.actbar,.tabs2,.bp-bar,.bp-aer,.lmap,.lmini,.dopt,.dopt-btn,.af-dd-print,#splash,#toast{display:none!important}
+  body{background:#fff!important;color:#111!important;font-size:10.5pt!important}
+  main{max-width:100%!important;padding:0!important;margin:0!important}
+  .view[hidden]{display:none!important}
+  body.af-printing-dd #v-block .tabp,body.af-printing-dd #v-block .ruler,body.af-printing-dd #v-block .take{display:none!important}
+  .bp-hero,.af-dd-brief{box-shadow:none!important;border:1.25pt solid #111!important;background:#fff!important;color:#111!important;break-inside:avoid;page-break-inside:avoid;padding:10pt 12pt!important;margin:0 0 8pt!important}
+  .af-dd-kpi{background:#fff!important;border:.75pt solid #777!important;padding:5pt 7pt!important}
+  .af-dd-chip{background:#fff!important;color:#111!important;border:1pt solid #111!important;font-size:8.5pt!important;padding:2pt 6pt!important}
+  .af-dd-link{min-height:auto!important;padding:2pt 6pt!important;font-size:8.5pt!important;border:.75pt solid #444!important;color:#111!important}
+  .af-dd-link::after{content:" (" attr(href) ")";font-size:7.5pt;font-weight:400;word-break:break-all}
+  .af-dd-item{min-height:auto!important;padding:4pt 5pt!important;border:0!important;border-bottom:.5pt solid #bbb!important;border-radius:0!important;background:#fff!important}
+  .af-dd-item:last-child{border-bottom:0!important}
+  .af-dd-pnote{display:block!important;margin-top:8pt;padding-top:6pt;border-top:1pt dashed #666;font-size:9pt}
+  .af-dd-lines{height:40pt;margin-top:4pt;border-bottom:.75pt solid #888;background:repeating-linear-gradient(to bottom,transparent 0,transparent 19pt,#bbb 19pt,#bbb 20pt)}
+}
 
 </style>
 <script>if(location.protocol==="file:"&&/Android/.test(navigator.userAgent))document.documentElement.classList.add("in-app")</script>
@@ -2406,7 +2495,8 @@ window.afApplyLook=function(k){var r=document.documentElement,T=null;k=k||{};
  else V.forEach(function(v){r.style.removeProperty(v)});
  delete r.dataset.th;["cn","hd","cs","hs","ts"].forEach(function(f){if(k[f])r.dataset[f]=k[f];else delete r.dataset[f]})};
 try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</script>
-
+</head>
+<body>
 <div id="splash" role="status" aria-label="Loading listings"><div class="sp-in"><span class="logo"></span><b>Acreage Finder</b><small>Loading every rural block in Australia…</small><i class="sp-bar"></i></div></div>
 <header class="top"><div class="topin">
   <div class="bar1"><a class="brand" href="index.html" aria-label="Acreage Finder home"><span class="logo" aria-hidden="true"></span>Acreage Finder</a><span class="live"><span class="dot"></span><span id="scanned">loading…</span></span></div>
@@ -2466,17 +2556,18 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
 <section class="view" id="v-search" hidden aria-label="Search">
   <div class="pg-band bleed"><div class="mx-w"><div><p class="mx-ey light">Search</p><h2 class="pg-h">Find your <em>block</em>.</h2><p class="pg-l">Every rural block of 10 acres and up. Filter by price, size and state, or start from a shortlist.</p></div><div class="pg-read" id="sRead"></div></div></div>
   <div class="searchbar">
-    <input type="search" id="aq" list="townL" autocomplete="off" placeholder="Town, postcode or agent" aria-label="Search by town, postcode or agent"><datalist id="townL"></datalist>
+    <input type="search" id="aq" list="townL" autocomplete="off" placeholder="Suburb, postcode, or catch" aria-label="Search by suburb, postcode, or catch"><datalist id="townL"></datalist>
     <button type="button" class="fbtn" id="fBtn" aria-expanded="false" aria-controls="fPanel">Filters<span id="fCount"></span></button>
     <div class="rg" id="sRange"></div>
   </div>
   <div class="qchips" id="qchips" role="group" aria-label="Quick filters"></div>
+  <div class="af-rchips" id="rchips" role="group" aria-label="Read the catch first rural filters"></div>
   <div class="panel filt" id="fPanel" hidden>
     <div class="grid2">
       <label for="as">State<select id="as"><option value="">All states</option></select></label>
       <label for="amax">Max price<select id="amax"><option value="0">Any</option><option value="200000">$200k</option><option value="300000">$300k</option><option value="400000">$400k</option><option value="500000">$500k</option><option value="750000">$750k</option><option value="1000000">$1M</option><option value="2000000">$2M</option></select></label>
       <label for="amin">Min size<select id="amin"><option value="0">Any</option><option value="20">20 ac</option><option value="50">50 ac</option><option value="100">100 ac</option><option value="200">200 ac</option><option value="500">500 ac</option></select></label>
-      <label for="av">Price verdict<select id="av"><option value="">Any</option><option value="great">Great deal</option><option value="good">Good deal</option><option value="fair">Fair price</option><option value="high">A bit high</option><option value="over">Overpriced</option><option value="why">Unusually cheap</option><option value="check">Read the catch first</option><option value="none">No price shown</option></select></label>
+      <label for="av">Price verdict<select id="av"><option value="">Any</option><option value="great">Great deal</option><option value="good">Good deal</option><option value="fair">Fair price</option><option value="high">A bit high</option><option value="over">Overpriced</option><option value="why">Unusually cheap</option><option value="none">No price shown</option></select></label>
       <label for="awater">Water<select id="awater"><option value="">Any</option><option value="creek">Creek or river</option><option value="dam">Dam or bore</option><option value="any">Any water</option></select></label>
       <label for="acity">Drive to a city<select id="acity"><option value="0">Any</option><option value="60">Under 1 hour</option><option value="90">Under 1.5 hours</option><option value="150">Under 2.5 hours</option></select></label>
       <label for="ags">Growth score<select id="ags"><option value="0">Any</option><option value="40">40 or more</option><option value="50">50 or more</option><option value="60">60 or more</option></select></label>
@@ -2490,8 +2581,10 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
     <div class="row"><button type="button" class="btn ghost" id="fReset">Reset filters</button><button type="button" class="btn" id="fDone">Show results</button></div>
   </div>
   <div class="rbar"><div class="count" id="acount" aria-live="polite"></div>
-    <div class="seg" role="group" aria-label="Show results as"><button type="button" data-sv="list">List</button><button type="button" data-sv="map">Map</button></div></div>
+    <div class="af-rbar-ctrl"><div class="af-unit" role="group" aria-label="Area units"><button type="button" data-unit="ac" aria-pressed="true">Acres</button><button type="button" data-unit="ha" aria-pressed="false">Hectares</button></div>
+    <div class="seg" role="group" aria-label="Show results as"><button type="button" data-sv="list">List</button><button type="button" data-sv="map">Map</button></div></div></div>
   <div class="sumstrip" id="asum"></div>
+  <div class="af-scatter" id="aScatter" hidden></div>
   <details class="acc" id="aChartsW"><summary>Charts for these results <span>Prices, sizes, states</span></summary><div class="accin"><div class="chg" id="aCharts"></div></div></details>
   <div class="mapbox" id="amap" hidden><div id="lmapWrap"></div><details class="ausov" id="amapOvW"><summary>Simple map of all of Australia</summary><div id="amapOv"></div></details></div>
   <div class="rows" id="alist"></div>
@@ -2502,6 +2595,7 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
 <section class="view" id="v-saved" hidden aria-label="Saved">
   <div class="pg-band bleed"><div class="mx-w"><div><p class="mx-ey light">Saved</p><h2 class="pg-h">Your <em>shortlist</em>.</h2><p class="pg-l">Blocks you're watching, and the rules your alerts follow.</p></div><div class="pg-read" id="svRead"></div></div></div>
   <div class="sec"><h3>☆ Watching</h3></div>
+  <div class="af-idb-bar" id="afIdbBar"><span><b>Offline rural shortlist (IndexedDB)</b> · Saves watched blocks &amp; inspection notes for out-of-coverage drives.</span><button type="button" class="btn ghost" id="afCsvBtn">Export CSV</button></div>
   <div class="rows" id="watchList"></div>
   <div class="chg" id="savedCharts"></div>
   <div class="panel" id="rulesBox"><h3>My rules</h3>
@@ -3117,7 +3211,7 @@ const D=window.ACREAGE_DATA||{listings:[],guide:{},model:{}};
  "435935":["$980,000",47.0,"note","May be the same land as block 435936, listed at another price."]},
   DROP=["p","v","fair","cfair","offer","walk","ratio","lo","hi","drop","ppa"];
  (D.listings||[]).forEach(r=>{const c=CHK[String(r.id)];
-  if(c&&(r.pt||"").trim()===c[0]&&Math.abs((r.a||0)-c[1])<0.15){r._chk=1;r.pt=c[2]==="part"&&r.pt?"Ad: "+r.pt+". "+c[3]:c[3]+" Ad: "+(r.pt||"");
+  if(c&&(r.pt||"").trim()===c[0]&&Math.abs((r.a||0)-c[1])<0.15){r._chk=1;r.pt=c[3]+" Ad: "+(r.pt||"");
    if(c[2]==="part")DROP.forEach(k=>delete r[k]);else if(c[2]==="gone"){r.uo=true;r.v=null}else if(c[2]==="catch"){r.v=null;r._catch=1}return}
   // price words that say the whole block is gone: "SOLD", "LEASED!", "Under Contract" (not "must be sold" and the like)
   const w=(r.pt||"").trim().match(/^(sold|leased|under contract)!?$/i);
@@ -3156,7 +3250,13 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const money=n=>n==null?"–":"$"+Math.round(n).toLocaleString("en-AU");
 const short=n=>n==null?"–":n>=1e6?"$"+(n>=1e7?(n/1e6).toFixed(0):(n/1e6).toFixed(2).replace(/\.?0+$/,""))+"M":"$"+Math.round(n/1e3)+"k";
-const acres=a=>(a>=1000?Math.round(a).toLocaleString("en-AU"):(+a.toFixed(1)))+" ac";
+const HA_PER_AC=0.40468564224;
+let UNIT="ac";try{if(localStorage.getItem("af-unit")==="ha")UNIT="ha"}catch(e){}
+const areaVal=a=>UNIT==="ha"?a*HA_PER_AC:a;
+const acres=a=>{const v=areaVal(a||0);return (v>=1000?Math.round(v).toLocaleString("en-AU"):(+v.toFixed(1)))+(UNIT==="ha"?" ha":" ac")};
+const perArea=ppa=>ppa?money(UNIT==="ha"?ppa/HA_PER_AC:ppa)+(UNIT==="ha"?"/ha":"/ac"):"";
+const ageDays=x=>{if(x.dom!=null&&isFinite(x.dom))return Math.max(0,Math.round(x.dom));if(x.listed){const d=Date.parse(String(x.listed).slice(0,10)),ref=Date.parse((D.scanned||"").slice(0,10))||Date.now();if(!isNaN(d))return Math.max(0,Math.round((ref-d)/864e5))}return null};
+const agePill=x=>{const d=ageDays(x);if(d==null)return '<span class="pill af-age af-age-unk">Age unverified</span>';if(d<=7)return `<span class="pill af-age af-age-fresh">Fresh · ${d}d</span>`;if(d<=45)return `<span class="pill af-age af-age-mid">${d}d listed</span>`;return `<span class="pill af-age af-age-stale">${Math.max(2,Math.round(d/30.4))}mo · check status</span>`};
 const gone=x=>x.uo||x.sold;
 // the ad only hints at a price ("High $1m"): show its own words, never a made-up figure
 const noP=x=>x.rough?"No set price":"Price on request",adSays=x=>`Ad says “${x.pt}”`;
@@ -3177,7 +3277,13 @@ try{const sv=JSON.parse(localStorage.getItem("acreage-pref")||"{}");if(sv.pv!==2
 const save=()=>{try{localStorage.setItem("acreage-pref",JSON.stringify(pref))}catch(e){}};
 let WATCH={};try{WATCH=JSON.parse(localStorage.getItem("acreage-watch")||"{}")}catch(e){}
 Object.keys(WATCH).forEach(i=>{if(AKA[i]){const n=AKA[i].id;WATCH[n]=WATCH[n]||WATCH[i];delete WATCH[i]}});
-const saveWatch=()=>{try{localStorage.setItem("acreage-watch",JSON.stringify(WATCH))}catch(e){}};
+let AF_NOTES={};try{AF_NOTES=JSON.parse(localStorage.getItem("acreage-notes")||"{}")}catch(e){}
+const afIDB=(()=>{const DBN="acreage_shortlist_v1";let p=null;
+  const open=()=>p||(p=new Promise(res=>{if(!window.indexedDB)return res(null);try{const rq=indexedDB.open(DBN,1);rq.onupgradeneeded=e=>{const db=e.target.result;if(!db.objectStoreNames.contains("shortlist"))db.createObjectStore("shortlist",{keyPath:"id"});if(!db.objectStoreNames.contains("meta"))db.createObjectStore("meta",{keyPath:"k"})};rq.onsuccess=()=>res(rq.result);rq.onerror=()=>res(null)}catch(e){res(null)}}));
+  const sync=()=>{open().then(db=>{if(!db)return;try{const tx=db.transaction(["shortlist","meta"],"readwrite"),st=tx.objectStore("shortlist");st.clear();Object.keys(WATCH).forEach(id=>st.put({id:String(id),p:WATCH[id].p||null,d:WATCH[id].d||"",note:AF_NOTES[id]||"",updatedAt:Date.now()}));tx.objectStore("meta").put({k:"cmp",v:CMP})}catch(e){}})};
+  const load=()=>open().then(db=>!db?null:new Promise(res=>{try{const tx=db.transaction(["shortlist","meta"],"readonly"),o={};tx.objectStore("shortlist").getAll().onsuccess=e=>{o.rows=e.target.result||[]};tx.objectStore("meta").get("cmp").onsuccess=e=>{o.cmp=e.target.result&&e.target.result.v};tx.oncomplete=()=>res(o);tx.onerror=()=>res(null)}catch(e){res(null)}}));
+  return {sync,load}})();
+const saveWatch=()=>{try{localStorage.setItem("acreage-watch",JSON.stringify(WATCH));localStorage.setItem("acreage-notes",JSON.stringify(AF_NOTES))}catch(e){}afIDB.sync()};
 let LASTV="";try{LASTV=localStorage.getItem("acreage-lastvisit")||"";localStorage.setItem("acreage-lastvisit",(D.scanned||"").slice(0,10))}catch(e){}
 const newSince=x=>LASTV&&x.first&&x.first>LASTV;
 
@@ -3660,7 +3766,7 @@ function setView(v){
   document.querySelectorAll("section.view").forEach(s=>s.hidden=s.id!==(isBlock?"v-block":"v-"+v));
   const back=curView&&curView.startsWith("block-")&&v===lastList;curView=v;const tip=$("tip");if(tip)tip.hidden=true;
   navBtns.forEach(b=>b.setAttribute("aria-current",b.dataset.v===(isBlock?(lastList==="saved"?"saved":"search"):v)?"page":"false"));
-  if(isBlock){const x=byKey[v];$("bp").innerHTML=x?blockPage(x):'<div class="bp-bar"><button type="button" class="back" onclick="history.length>1?history.back():location.hash=\'home\'">Back</button></div><div class="empty">'+(/^block-fp/.test(v)?'That block came from Farm Property, which the finder no longer uses.':'That block is no longer listed. It has probably sold.')+'</div>';if(window.L5)L5.block(x);
+  if(isBlock){const x=byKey[v];$("bp").innerHTML=x?blockPage(x):'<div class="bp-bar"><button type="button" class="back" onclick="history.length>1?history.back():location.hash=\'home\'">Back</button></div><div class="empty">'+(/^block-fp/.test(v)?'That block came from a retired source that the finder no longer uses.':'That block is no longer listed. It has probably sold.')+'</div>';if(window.L5)L5.block(x);
     document.title=x?(x.sub+" "+x.s+" · Acreage Finder"):"Acreage Finder"}
   else{lastList=v;pref.tab=v;save();if(v==="compare")setTimeout(()=>{renderCompare();drawCmpBar()},0);document.title=(TITLES[v]?TITLES[v]+" · ":"")+"Acreage Finder"}
   window.scrollTo(0,back&&SY[v]||0);
@@ -3721,21 +3827,24 @@ function row(x,note){
   if(g.path&&g.path.length)tags.push('<span class="pill star">Growth path</span>');
   if(isNew(x)||newSince(x))tags.push('<span class="pill v-great">New</span>');
   if(x.drop)tags.push('<span class="pill v-high">Price cut</span>');
+  tags.push(agePill(x));
   const near=g.city&&g.city[1]<=150?`${g.city[0]} ${g.city[1]} min`:g.hol&&g.hol[1]<=60?`${g.hol[0]} ${g.hol[1]} min`:x.town?`${x.town[0]}`:"";
+  const inCmp=typeof CMP!=="undefined"&&CMP.includes(String(x.id));
   return `<a class="ri${window.L5?" has-ph":""}" href="#${blockKey(x)}">${window.L5?L5.thumb(x,"ri-ph"):""}<span class="gsb ${gsClass(x.gs)}" title="Growth score out of 100">${x.gs==null?"–":x.gs}<small>growth</small></span>
-   <span class="ri-main"><span class="ri-t">${esc(x.sub)} ${x.s} · ${acres(x.a)}</span><span class="ri-s">${near?esc(near)+" · ":""}${x.fair?`<span class="nw">likely sale ${short(x.fair)}</span>`:esc(x.type?x.type.split(",")[0]:"")}</span>${tags.length?`<span class="ri-tags">${tags.slice(0,3).join("")}</span>`:""}</span>
-   <span class="ri-p"><b>${x.p?short(x.p):x.rough?noP(x):"–"}</b><small>${x.ppa?money(x.ppa)+"/ac":x.rough?esc(adSays(x)):esc(cut(x.pt,24))}</small></span>${note?`<span class="ri-note">${note}</span>`:""}</a>`}
+   <span class="ri-main"><span class="ri-t">${esc(x.sub)} ${x.s} · ${acres(x.a)}</span><span class="ri-s">${near?esc(near)+" · ":""}${x.fair?`<span class="nw">likely sale ${short(x.fair)}</span>`:esc(x.type?x.type.split(",")[0]:"")}</span>${tags.length?`<span class="ri-tags">${tags.slice(0,4).join("")}</span>`:""}</span>
+   <span class="ri-p"><b>${x.p?short(x.p):x.rough?noP(x):"–"}</b><small>${x.ppa?perArea(x.ppa):x.rough?esc(adSays(x)):esc(cut(x.pt,24))}</small><span role="button" tabindex="0" class="af-cmp-pill" data-c="${esc(x.id)}" aria-pressed="${inCmp}">${inCmp?"✓ Comparing":"+ Compare"}</span></span>${note?`<span class="ri-note">${note}</span>`:""}</a>`}
 function card(x){
   const vk=vkey(x),g=x.gx||{},t=[];
   if(x.gstar)t.push('<span class="pill star">★ Standout</span>');else if(x.gok)t.push('<span class="pill v-great">Must-haves ✓</span>');
   if(vk!=="none")t.push(`<span class="pill v-${vk}">${vk==="why"?"Unusually cheap":VN[vk]}</span>`);
   if(g.path&&g.path.length&&t.length<2)t.push('<span class="pill star">Growth path</span>');
+  t.push(agePill(x));
   const near=g.city&&g.city[1]<=150?`${g.city[0]} · ${g.city[1]} min`:g.hol&&g.hol[1]<=60?`${g.hol[0]} · ${g.hol[1]} min`:x.town?x.town[0]:"";
   return `<a class="pc" href="#${blockKey(x)}">${window.L5?L5.thumb(x,"pc-ph"):""}<span class="pc-top"><span class="pc-st">${esc(x.s)}</span><span class="pc-gs ${gsClass(x.gs)}"><b>${x.gs==null?"–":x.gs}</b>growth</span></span>
   <span class="pc-t">${esc(x.sub)}</span><span class="pc-s">${acres(x.a)}${near?" · "+esc(near):""}</span>
-  <span class="pc-p"><b>${x.p?short(x.p):x.rough?noP(x):"–"}</b><small>${x.ppa?money(x.ppa)+"/ac":x.rough?esc(adSays(x)):""}</small></span>
+  <span class="pc-p"><b>${x.p?short(x.p):x.rough?noP(x):"–"}</b><small>${x.ppa?perArea(x.ppa):x.rough?esc(adSays(x)):""}</small></span>
   <span class="pc-f">${x.fair?"Likely sale <b>"+short(x.fair)+"</b>":"&nbsp;"}</span>
-  <span class="pc-tags">${t.slice(0,2).join("")}</span></a>`}
+  <span class="pc-tags">${t.slice(0,3).join("")}</span></a>`}
 const cards=(list,empty)=>list.length?list.map(card).join(""):`<div class="empty-row">${empty}</div>`;
 const rows=(list,empty)=>list.length?list.map(x=>row(x)).join(""):`<div class="empty-row">${empty}</div>`;
 
@@ -3764,6 +3873,75 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-preset]");
 
 // ---- SEARCH
 const PRESETS=[["all","All"],["star","★ Standouts"],["ok","Must-haves ✓"],["path","Growth path"],["great","Great deals"],["new","New"],["drop","Price cuts"],["mine","My rules"]];
+const RCHIPS=[["nocatch","Clean title (no catches)"],["water","Water / Dam / Creek"],["sealed","Sealed road"],["nocov","No covenant"],["house","Has house"],["bush","Bare bush"]];
+const ruralSet=new Set(Array.isArray(pref.rc)?pref.rc:[]);
+function drawRuralChips(){
+  const host=$("rchips");if(!host)return;
+  host.innerHTML='<span class="af-rlbl">Read the catch first:</span>'+RCHIPS.map(([k,l])=>`<button type="button" class="af-rchip" data-rc="${k}" aria-pressed="${ruralSet.has(k)}">${l}</button>`).join("")+(ruralSet.size?'<button type="button" class="af-rchip af-rchip-clear" data-rc-clear="1">Clear ('+ruralSet.size+')</button>':"");
+}
+if($("rchips"))$("rchips").onclick=e=>{
+  const cl=e.target.closest("[data-rc-clear]");if(cl){ruralSet.clear();pref.rc=[];save();drawRuralChips();alimit=FIRST_ROWS;renderSearch();return}
+  const b=e.target.closest("[data-rc]");if(!b)return;const k=b.dataset.rc;
+  if(ruralSet.has(k))ruralSet.delete(k);else{if(k==="house")ruralSet.delete("bush");if(k==="bush")ruralSet.delete("house");ruralSet.add(k)}
+  pref.rc=[...ruralSet];save();drawRuralChips();alimit=FIRST_ROWS;renderSearch();
+};
+drawRuralChips();
+function matchRural(x){
+  if(!ruralSet.size)return true;
+  const fl=x.flags||[],ft=x.feats||[],g=x.gx||{},c=x.chk||{};
+  if(ruralSet.has("nocatch")&&(x._catch||fl.some(z=>["covenant","nobuild","lease","flood","access"].includes(z))||c.flood))return false;
+  if(ruralSet.has("water")&&!(ft.some(z=>["dam","bore","creek","river"].includes(z))||g.mapcreek))return false;
+  if(ruralSet.has("sealed")&&!ft.includes("bitumen"))return false;
+  if(ruralSet.has("nocov")&&fl.some(z=>["covenant","nobuild","lease"].includes(z)))return false;
+  if(ruralSet.has("house")&&!x.house)return false;
+  if(ruralSet.has("bush")&&x.house)return false;
+  return true;
+}
+function renderScatter(r){
+  const el=$("aScatter");if(!el)return;
+  if(sview==="map"){el.hidden=true;return}
+  const pts=r.filter(x=>x.p&&x.a>0&&x.ppa>0).slice(0,160);
+  if(pts.length<3){el.hidden=true;el.innerHTML="";return}
+  el.hidden=false;
+  const uMul=UNIT==="ha"?1/HA_PER_AC:1,uLab=UNIT==="ha"?"$/ha":"$/ac",sLab=UNIT==="ha"?"ha":"ac";
+  const ys=pts.map(x=>x.ppa*uMul),medY=median(ys);
+  const xs=pts.map(x=>areaVal(x.a));
+  const minX=Math.log10(Math.max(1,Math.min(...xs))),maxX=Math.log10(Math.max(2,Math.max(...xs)));
+  const minY=Math.log10(Math.max(50,Math.min(...ys)*0.85)),maxY=Math.log10(Math.max(200,Math.max(...ys)*1.15));
+  const sx=v=>52+((Math.log10(Math.max(1,v))-minX)/Math.max(0.01,maxX-minX))*566;
+  const sy=v=>172-((Math.log10(Math.max(50,v))-minY)/Math.max(0.01,maxY-minY))*146;
+  const medPy=sy(medY).toFixed(1);
+  const outliers=pts.filter(x=>x.ppa*uMul<=medY*0.78&&!x._catch).length;
+  const dots=pts.map(x=>{
+    const cx=sx(areaVal(x.a)).toFixed(1),cy=sy(x.ppa*uMul).toFixed(1);
+    const isCatch=!!x._catch||(x.flags||[]).some(z=>["covenant","nobuild","lease","flood"].includes(z));
+    const isOut=x.ppa*uMul<=medY*0.78&&!isCatch;
+    const fill=isCatch?"#C87A28":isOut?"#1A6B43":"#607280";
+    const rad=x.gstar?5.8:isOut?4.8:3.6;
+    const ring=x.gstar?' stroke="#C93F1C" stroke-width="1.6"':"";
+    return `<a href="#${blockKey(x)}"><circle class="af-sc-dot" cx="${cx}" cy="${cy}" r="${rad}" fill="${fill}" fill-opacity="${isOut?.92:.7}"${ring}><title>${esc(x.sub)} ${x.s} · ${acres(x.a)} · ${short(x.p)} (${perArea(x.ppa)})</title></circle></a>`;
+  }).join("");
+  el.innerHTML=`<div class="af-sc-hd"><h4>${uLab} vs Lot Size outlier check (${pts.length} blocks)</h4><span>Median ${money(medY)}/${sLab} · <b>${outliers}</b> clean bargain outlier${outliers===1?"":"s"} below median · tap any dot to open</span></div>
+    <svg viewBox="0 0 640 198" role="img" aria-label="${uLab} outlier comparison chart">
+      <line x1="52" y1="26" x2="52" y2="172" stroke="currentColor" stroke-opacity=".2"/>
+      <line x1="52" y1="172" x2="622" y2="172" stroke="currentColor" stroke-opacity=".2"/>
+      <line x1="52" y1="${medPy}" x2="622" y2="${medPy}" stroke="#062F37" stroke-width="1.4" stroke-dasharray="5 4" stroke-opacity=".65"/>
+      <text x="620" y="${(parseFloat(medPy)-5).toFixed(1)}" text-anchor="end" font-size="11" font-weight="700" fill="#062F37">Median ${money(medY)}/${sLab}</text>
+      <text x="48" y="30" text-anchor="end" font-size="10.5" fill="currentColor" fill-opacity=".65">${short(Math.pow(10,maxY))}</text>
+      <text x="48" y="174" text-anchor="end" font-size="10.5" fill="currentColor" fill-opacity=".65">${short(Math.pow(10,minY))}</text>
+      <text x="52" y="190" font-size="10.5" fill="currentColor" fill-opacity=".65">${Math.round(Math.pow(10,minX))} ${sLab}</text>
+      <text x="622" y="190" text-anchor="end" font-size="10.5" fill="currentColor" fill-opacity=".65">${Math.round(Math.pow(10,maxX)).toLocaleString("en-AU")} ${sLab}</text>
+      ${dots}
+    </svg>
+    <div class="af-sc-leg"><span><i style="background:#1A6B43"></i>Clean bargain outlier (&gt;22% below median)</span><span><i style="background:#C87A28"></i>Has catch / covenant / flood</span><span><i style="background:#607280"></i>Typical market</span><span><i style="background:#1A6B43;outline:2px solid #C93F1C"></i>Standout</span></div>`;
+}
+function setUnit(u){
+  UNIT=u==="ha"?"ha":"ac";try{localStorage.setItem("af-unit",UNIT)}catch(e){}
+  document.querySelectorAll("[data-unit]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.unit===UNIT)));
+  renderHome();renderSearch();renderSaved();if(curView==="compare")renderCompare();
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-unit]");if(b)setUnit(b.dataset.unit)});
+document.querySelectorAll("[data-unit]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.unit===UNIT)));
 const PAGE_ROWS=30,FIRST_ROWS=matchMedia("(max-width:759px)").matches?10:matchMedia("(min-width:1400px)").matches?12:10;
 let preset=pref.preset||"all",alimit=FIRST_ROWS;
 $("qchips").innerHTML=PRESETS.map(([k,t])=>`<button type="button" class="chip" data-q="${k}">${t}</button>`).join("");
@@ -3790,13 +3968,14 @@ function renderSearch(){
   const changed=FIDS.filter(k=>k!=="asort"&&String(f[k])!==String(FDEF[k])).length;$("fCount").textContent=changed||"";
   [...$("qchips").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.q===preset));
   const q=window.L5&&L5.typed&&L5.typed()?"":$("aq").value.trim().toLowerCase(),rules=preset==="mine"?getRules():null;
-  let r=L.filter(x=>(f.agone||!gone(x))&&(!window.L5||L5.inArea(x,sview))&&l5f(x,f)&&(!f.as||x.s===f.as)&&(!+f.amax||(x.p&&x.p<=+f.amax))&&(!+f.amin||x.a>=+f.amin)&&(!f.av||(f.av==="none"?!x.p:f.av==="check"?!!x._catch:x.v===f.av))
+  let r=L.filter(x=>(f.agone||!gone(x))&&(!window.L5||L5.inArea(x,sview))&&l5f(x,f)&&matchRural(x)&&(!f.as||x.s===f.as)&&(!+f.amax||(x.p&&x.p<=+f.amax))&&(!+f.amin||x.a>=+f.amin)&&(!f.av||(f.av==="none"?!x.p:x.v===f.av))
     &&(!f.ahouse||x.house)&&(!f.aclean||!(x.flags||[]).some(g=>["covenant","nobuild","lease"].includes(g)))
     &&(!q||(x.addr+" "+x.sub+" "+x.pc+" "+(x.ag||"")+" "+(x.lga||"")).toLowerCase().includes(q)));
   r=r.filter({all:()=>true,star:x=>x.gstar,ok:x=>x.gok,path:x=>x.gx&&x.gx.path&&x.gx.path.length,great:x=>x.v==="great",new:x=>isNew(x)||newSince(x),drop:x=>x.drop,mine:x=>!!(rules&&Object.keys(rules).length)&&matchRules(x,rules)}[preset]||(()=>true));
   const k={ratio:(a,b)=>score(b)-score(a),new:(a,b)=>String(b.first||"").localeCompare(String(a.first||""))||score(b)-score(a),p:(a,b)=>(a.p||9e9)-(b.p||9e9),ppa:(a,b)=>(a.ppa||9e9)-(b.ppa||9e9),a:(a,b)=>b.a-a.a,gs:(a,b)=>(b.gs??-1)-(a.gs??-1),dom:(a,b)=>(b.dom||0)-(a.dom||0),cuts:(a,b)=>(b.cuts||0)-(a.cuts||0)||(b.dom||0)-(a.dom||0)}[f.asort]||((a,b)=>score(b)-score(a));
   r.sort(k);
   searchSummary(r);
+  renderScatter(r);
   $("acount").textContent=r.length.toLocaleString("en-AU")+(r.length===1?" block":" blocks")+(preset!=="all"?" · "+PRESETS.find(p=>p[0]===preset)[1]:"");
   if(window.L5)L5.chip($("acount"),sview);
   [...document.querySelectorAll("[data-sv]")].forEach(b=>b.setAttribute("aria-pressed",b.dataset.sv===sview));
@@ -3835,24 +4014,27 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(
 // ---- COMPARE: up to 3 blocks side by side
 let CMP=[];try{CMP=JSON.parse(localStorage.getItem("acreage-cmp")||"[]")}catch(e){}
 CMP=[...new Set(CMP.map(i=>AKA[i]?String(AKA[i].id):i))];
-const saveCmp=()=>{try{localStorage.setItem("acreage-cmp",JSON.stringify(CMP))}catch(e){};drawCmpBar()};
+const saveCmp=()=>{try{localStorage.setItem("acreage-cmp",JSON.stringify(CMP))}catch(e){};afIDB.sync();drawCmpBar()};
 function drawCmpBar(){const n=CMP.filter(i=>byId[i]).length,b=$("cmpbar");b.hidden=n<2||!["home","search","saved"].includes(curView)||location.hash.startsWith("#block");b.textContent=`Compare ${n} blocks →`}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;const i=String(b.dataset.c);
+function toggleCmp(i){
   if(CMP.includes(i))CMP=CMP.filter(v=>v!==i);else{CMP.push(i);if(CMP.length>3){const o=byId[CMP.shift()];toast("Compare holds 3 blocks, so "+(o?o.sub+" "+o.s:"the first one")+" was taken off.")}}saveCmp();
-  document.querySelectorAll(`[data-c="${CSS.escape(i)}"]`).forEach(x=>{x.setAttribute("aria-pressed",CMP.includes(i));x.textContent=CMP.includes(i)?"✓ Comparing":"Compare"});
-  if(curView==="compare")renderCompare()});
+  document.querySelectorAll(`[data-c="${CSS.escape(i)}"]`).forEach(x=>{x.setAttribute("aria-pressed",String(CMP.includes(i)));x.textContent=CMP.includes(i)?"✓ Comparing":x.classList.contains("af-cmp-pill")?"+ Compare":"Compare"});
+  if(curView==="compare")renderCompare();
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;e.preventDefault();e.stopPropagation();toggleCmp(String(b.dataset.c))});
+document.addEventListener("keydown",e=>{const b=e.target.closest(".af-cmp-pill[data-c]");if(b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.stopPropagation();toggleCmp(String(b.dataset.c))}});
 function renderCompare(){
   const xs=CMP.map(i=>byId[i]).filter(Boolean);
-  if(xs.length<2){$("cmp").innerHTML=`<div class="empty-row">${xs.length?"You have picked 1 block ("+esc(xs[0].sub)+" "+xs[0].s+"). Open another and tap <b>Compare</b>.":"Open a block and tap <b>Compare</b>. Pick 2 or 3 to see them side by side."}<p><a class="btn cmp-go" href="search.html">Find blocks</a></p></div>`;return}
+  if(xs.length<2){$("cmp").innerHTML=`<div class="empty-row">${xs.length?"You have picked 1 block ("+esc(xs[0].sub)+" "+xs[0].s+"). Open another and tap <b>+ Compare</b>.":"Tap <b>+ Compare</b> on any 2 or 3 blocks to see them side by side."}<p><a class="btn cmp-go" href="search.html">Find blocks</a></p></div>`;return}
   const g=x=>x.gx||{},yn=v=>v?'<span class="yes">Yes</span>':'<span class="no">No</span>';
   const rowsC=[["Asking",x=>x.p?short(x.p):"–"],["Likely sale",x=>x.fair?short(x.fair):"–"],["Open offer at",x=>x.offer?short(x.offer):"–"],["Walk away above",x=>x.walk?short(x.walk):"–"],
-    ["Size",x=>acres(x.a)],["Per acre",x=>x.ppa?money(x.ppa):"–"],["Growth score",x=>x.gs==null?"–":`<b>${x.gs}</b>/100`],["Ticks must-haves",x=>yn(x.gok)],["Standout",x=>yn(x.gstar)],
-    ["Price verdict",x=>x.rough&&vkey(x)==="none"?"Rough price only":VN[vkey(x)]],["Growth path",x=>g(x).path&&g(x).path.length?esc(g(x).path[0].split(":")[0]):"–"],
+    ["Size",x=>acres(x.a)],[UNIT==="ha"?"Per hectare":"Per acre",x=>x.ppa?perArea(x.ppa):"–"],["Growth score",x=>x.gs==null?"–":`<b>${x.gs}</b>/100`],["Ticks must-haves",x=>yn(x.gok)],["Standout",x=>yn(x.gstar)],
+    ["Price verdict",x=>x.rough&&vkey(x)==="none"?"Rough price only":VN[vkey(x)]],["Read the catch first",x=>{const fl=(x.flags||[]).map(k=>FLAG[k]||k);return x._catch||fl.length?esc([x._catch?"Checked ad catch":"",...fl].filter(Boolean).join(" · ")):"No major catches flagged"}],["Growth path",x=>g(x).path&&g(x).path.length?esc(g(x).path[0].split(":")[0]):"–"],
     ["Nearest city",x=>g(x).city?`${esc(g(x).city[0])} ${g(x).city[1]} min`:"–"],["Holiday area",x=>g(x).hol?`${esc(g(x).hol[0])} ${g(x).hol[1]} min`:"–"],["Town",x=>g(x).town?`${esc(g(x).town[0])} ${g(x).town[1]} min`:"–"],
     ["Water",x=>{const f=x.feats||[];return f.includes("creek")||f.includes("river")||g(x).mapcreek?"Creek or river":f.includes("dam")||f.includes("bore")?"Dam or bore":"–"}],
-    ["Rain a year",x=>x.rain?x.rain+" mm":"–"],["Risks",x=>{const c=x.chk||{},r=[...(g(x).bad||[]),c.flood&&"mapped flood area",c.fire&&"bushfire prone",c.veg&&"protected vegetation",c.burnt&&"burnt recently",c.scl&&"strategic cropping land"].filter(Boolean);return r.length?esc([...new Set(r)].join(", ")):"None found"}],["For sale",x=>x.dom!=null?(x.dom<45?x.dom+" days":Math.round(x.dom/30.4)+" months"):"–"],
+    ["Rain a year",x=>x.rain?x.rain+" mm":"–"],["Risks",x=>{const c=x.chk||{},r=[...(g(x).bad||[]),c.flood&&"mapped flood area",c.fire&&"bushfire prone",c.veg&&"protected vegetation",c.burnt&&"burnt recently",c.scl&&"strategic cropping land"].filter(Boolean);return r.length?esc([...new Set(r)].join(", ")):"None found"}],["Listing age",x=>agePill(x)],
     ["Price cuts",x=>x.cuts||0]];
-  $("cmp").innerHTML=`<div class="bp-bar"><button type="button" class="back" onclick="history.length>1?history.back():location.hash='home'">Back</button></div>
+  $("cmp").innerHTML=`<div class="bp-bar"><button type="button" class="back" onclick="history.length>1?history.back():location.hash='home'">Back</button><div class="af-unit" role="group" aria-label="Area units"><button type="button" data-unit="ac" aria-pressed="${UNIT==="ac"}">Acres</button><button type="button" data-unit="ha" aria-pressed="${UNIT==="ha"}">Hectares</button></div></div>
    <div class="tablewrap cmpt"><table><thead><tr><th></th>${xs.map(x=>`<th><a href="#${blockKey(x)}">${esc(x.sub)} ${x.s}</a><button type="button" class="more" data-c="${esc(x.id)}">Remove</button></th>`).join("")}</tr></thead>
    <tbody>${rowsC.map(([t,f])=>`<tr><td>${t}</td>${xs.map(x=>`<td>${f(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
 window.addEventListener("hashchange",()=>{if(curView==="compare")renderCompare();drawCmpBar()});
@@ -3867,10 +4049,20 @@ function renderSaved(){
   const ids=Object.keys(WATCH);
   $("watchList").innerHTML=ids.length?ids.map(i=>{const x=byId[i],w=WATCH[i];
     if(!x)return `<div class="ri"><span class="gsb">–</span><span class="ri-main"><span class="ri-t">A block you saved is no longer listed</span><span class="ri-s">It has probably sold.</span></span><button type="button" class="watch" data-w="${esc(i)}" aria-pressed="true">Remove</button></div>`;
-    const ch=x.p&&w.p&&x.p!==w.p?`<b>Price ${x.p<w.p?"dropped":"went up"}:</b> ${short(w.p)} → ${short(x.p)} since you saved it on ${esc(w.d)}.`:"";return row(x,ch)}).join("")
+    const ch=x.p&&w.p&&x.p!==w.p?`<b>Price ${x.p<w.p?"dropped":"went up"}:</b> ${short(w.p)} → ${short(x.p)} since you saved it on ${esc(w.d)}.`:"";
+    return `<div>${row(x,ch)}<input type="text" class="af-note-in" data-af-note="${esc(i)}" value="${esc(AF_NOTES[i]||"")}" placeholder="Offline rural inspection note (road access, dam level, phone reception...)"></div>`}).join("")
     :`<div class="empty-row">Nothing saved yet. Open any block and tap ☆ Save to keep an eye on its price.</div>`;
   renderHome();savedCharts(ids);try{savedRead()}catch(e){}
 }
+document.addEventListener("change",e=>{const inp=e.target.closest("[data-af-note]");if(!inp)return;AF_NOTES[inp.dataset.afNote]=inp.value;saveWatch();toast("Inspection note saved offline")});
+if($("afCsvBtn"))$("afCsvBtn").onclick=()=>{
+  const ids=Object.keys(WATCH);if(!ids.length){toast("No saved blocks to export yet");return}
+  const c=v=>{const s=String(v==null?"":v);return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+  const lines=[["Suburb","State","Size","Ask","Per Area","Growth","Age (days)","Catches","Notes"].map(c).join(",")];
+  ids.forEach(i=>{const x=byId[i];if(!x)return;lines.push([x.sub,x.s,acres(x.a),x.p||"",x.ppa?perArea(x.ppa):"",x.gs??"",ageDays(x)??"",(x.flags||[]).join("; "),AF_NOTES[i]||""].map(c).join(","))});
+  const blob=new Blob([lines.join("\r\n")],{type:"text/csv;charset=utf-8;"});const u=URL.createObjectURL(blob);const a=document.createElement("a");a.href=u;a.download="acreage-shortlist-"+(LATEST||"export")+".csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);toast("Exported "+ids.length+" saved block"+(ids.length===1?"":"s"));
+};
+afIDB.load().then(o=>{if(!o)return;let ch=false;(o.rows||[]).forEach(r=>{if(!WATCH[r.id]){WATCH[r.id]={p:r.p,d:r.d};ch=true}if(r.note&&!AF_NOTES[r.id]){AF_NOTES[r.id]=r.note;ch=true}});if(Array.isArray(o.cmp)&&o.cmp.length&&!CMP.length){CMP=o.cmp;ch=true}if(ch){renderSaved();drawCmpBar()}});
 document.addEventListener("click",e=>{const w=e.target.closest(".watch[data-w]");if(!w)return;e.preventDefault();const i=w.dataset.w,x=byId[i];
   if(WATCH[i])delete WATCH[i];else WATCH[i]={p:x&&x.p||null,d:(D.scanned||"").slice(0,10)};saveWatch();
   document.querySelectorAll(`.watch[data-w="${CSS.escape(i)}"]`).forEach(b=>{b.setAttribute("aria-pressed",!!WATCH[i]);b.textContent=WATCH[i]?"★ Saved":"☆ Save"});renderSaved()});
@@ -3878,6 +4070,93 @@ $("rShow").onclick=()=>{freshSearch();setPreset("mine");go("search")};
 
 // ---- BLOCK PAGE
 const AGENT_QS=["Why are the owners selling, and how long has it been for sale?","Has it had any offers, and what did similar blocks nearby sell for?","Is there legal road access the whole way in, and who maintains the road?","Any easements, covenants, or native vegetation that can't be cleared?","Water: licences, bores (how deep, how much), dam sizes, does the creek run all year?","Power and phone: is there a grid connection, and how far is the nearest pole?","Flood and bushfire: has it flooded or burnt, and what bushfire rating would a house need?","Has the council approved a house site, cabins or anything else? Any past development applications?"];
+let AF_DD_CHK={};try{AF_DD_CHK=JSON.parse(localStorage.getItem("acreage-dd-chk")||"{}")||{}}catch(e){AF_DD_CHK={}}
+const saveDD=()=>{try{localStorage.setItem("acreage-dd-chk",JSON.stringify(AF_DD_CHK))}catch(e){}};
+function ddBrief(x){
+  const id=String(x.id);
+  const ac=typeof x.a==="number"&&isFinite(x.a)&&x.a>0?x.a:null;
+  const ha=ac!=null?ac*HA_PER_AC:null;
+  const p=typeof x.p==="number"&&isFinite(x.p)&&x.p>0?x.p:null;
+  const ppa=typeof x.ppa==="number"&&isFinite(x.ppa)&&x.ppa>0?x.ppa:(p&&ac?p/ac:null);
+  const ppha=ppa?ppa/HA_PER_AC:null;
+  const acTxt=ac!=null?(ac>=1000?Math.round(ac).toLocaleString("en-AU"):(+ac.toFixed(1)))+" ac":"–";
+  const haTxt=ha!=null?(ha>=1000?Math.round(ha).toLocaleString("en-AU"):(+ha.toFixed(1)))+" ha":"–";
+  const catches=[];
+  if(x._catch)catches.push("Verified ad catch — read listing note");
+  if(x.mt_warn)catches.push("Multi-title price range — confirm what price covers");
+  if(x.uo)catches.push("Under offer / contract");
+  (x.flags||[]).forEach(k=>catches.push(FLAG[k]||k));
+  const ck=x.chk||{};
+  if(ck.flood)catches.push("Mapped flood area");
+  if(ck.fire)catches.push("Bushfire prone");
+  if(ck.veg)catches.push("Protected vegetation");
+  if(ck.burnt)catches.push("Burnt recently");
+  if(ck.scl)catches.push("Strategic cropping land");
+  ((x.gx&&x.gx.bad)||[]).forEach(b=>catches.push(b));
+  const uniqCatches=[...new Set(catches.filter(Boolean))];
+  const catchHtml=uniqCatches.length
+    ?uniqCatches.map(c=>`<span class="af-dd-chip bad">Catch: ${esc(c)}</span>`).join("")
+    :'<span class="af-dd-chip ok">No automated catches flagged — still verify title, zoning &amp; hazards</span>';
+  const links=[];
+  const st=String(x.s||"").toUpperCase();
+  if(st==="QLD"){
+    links.push(["QLD Globe (Cadastre / Flood / Fire / Veg)","https://qldglobe.information.qld.gov.au/",1]);
+    links.push(["QLD FloodCheck","https://floodcheck.information.qld.gov.au/",1]);
+    links.push(["QLD SPP Planning Map","https://spp.dsdilgp.qld.gov.au/",1]);
+    links.push(["NSW SIX Maps (Reference)","https://maps.six.nsw.gov.au/",0]);
+  }else if(st==="NSW"){
+    links.push(["NSW SIX Maps (Cadastre & Aerial)","https://maps.six.nsw.gov.au/",1]);
+    links.push(["NSW Planning Portal (Zone / Bushfire / Flood)","https://www.planningportal.nsw.gov.au/spatialviewer/",1]);
+    links.push(["QLD Globe (Reference)","https://qldglobe.information.qld.gov.au/",0]);
+  }else{
+    const ST_PORTAL={VIC:["VicPlan (Zoning / Overlays)","https://mapshare.vic.gov.au/vicplan/"],SA:["PlanSA SAPPA","https://sappa.plan.sa.gov.au/"],WA:["PlanWA Spatial","https://espatial.dplh.wa.gov.au/planwa/"],TAS:["LISTmap Tasmania","https://maps.thelist.tas.gov.au/"],NT:["NT NR Maps","https://nrmaps.nt.gov.au/"]};
+    if(ST_PORTAL[st])links.push([ST_PORTAL[st][0],ST_PORTAL[st][1],1]);
+    links.push(["QLD Globe (QLD Checks)","https://qldglobe.information.qld.gov.au/",0]);
+    links.push(["NSW Planning Portal (NSW Checks)","https://www.planningportal.nsw.gov.au/spatialviewer/",0]);
+  }
+  if(typeof x.lat==="number"&&isFinite(x.lat)&&typeof x.lng==="number"&&isFinite(x.lng)){
+    links.push(["Google Maps Satellite Pin",`https://www.google.com/maps/search/?api=1&query=${x.lat},${x.lng}`,1]);
+  }
+  const ddItems=[
+    ["water","Water, dam & bore security","Check dam depth/catchment, seasonal vs permanent creek, registered bore licence, flow rate (L/s) & water quality, and rainwater tank capacity."],
+    ["power","Power, solar & phone reception","Check distance to nearest mains transformer/pole & connection cost, off-grid solar aspect, and 4G signal on-site (not just at the gate)."],
+    ["access","Legal road access & boundaries","Confirm gazetted/formed legal road access, all-weather 2WD/4WD crossings, easements/right-of-way, fencing and survey pegs."],
+    ["hazards","Flood, bushfire (BAL) & clearing rules","Verify official QLD/NSW flood & bushfire prone overlays, native vegetation/PMAV clearing limits, and likely house BAL rating."],
+    ["zoning",`Council zoning, title & dwelling right (${x.zone?esc(x.zone):"verify with council"})`,`Confirm ${x.lga?esc(x.lga)+" Council":"local council"} zone, minimum lot size, dwelling entitlement, covenants, rates and a ~$30 Title Search.`]
+  ];
+  const saved=AF_DD_CHK[id]||{};
+  const done=ddItems.filter(it=>!!saved[it[0]]).length;
+  const note=AF_NOTES[id]||"";
+  return `<section class="af-dd-brief" id="afDdBrief" data-dd-id="${esc(id)}" aria-label="Property Due-Diligence Brief">
+    <div class="af-dd-hd">
+      <h3>Property Due-Diligence Brief <span class="af-dd-cnt" data-dd-cnt="${esc(id)}">${done}/${ddItems.length}${done===ddItems.length?" ready":" checked"}</span></h3>
+      <button type="button" class="af-dd-print" data-dd-print="${esc(id)}">Print Due-Diligence Brief</button>
+    </div>
+    <div class="af-dd-kpis">
+      <div class="af-dd-kpi"><small>Land Size</small><b>${acTxt} (${haTxt})</b></div>
+      <div class="af-dd-kpi"><small>Asking Price</small><b>${p?short(p):noP(x)}</b></div>
+      <div class="af-dd-kpi"><small>Price / Acre</small><b>${ppa?money(ppa)+"/ac":"–"}</b></div>
+      <div class="af-dd-kpi"><small>Price / Hectare</small><b>${ppha?money(ppha)+"/ha":"–"}</b></div>
+      <div class="af-dd-kpi"><small>Likely Sale / Walk</small><b>${x.fair?short(x.fair):"–"}${x.walk?" · "+short(x.walk):""}</b></div>
+      <div class="af-dd-kpi"><small>Council / Zone</small><b>${esc(x.lga||x.s||"Check council")}${x.zone?" · "+esc(x.zone):""}</b></div>
+    </div>
+    <div class="af-dd-chips" aria-label="Catch-first summary">${catchHtml}</div>
+    <div class="af-dd-links" aria-label="Official flood, bushfire and council zoning links">${links.map(([l,u,pri])=>`<a class="af-dd-link${pri?" pri":""}" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} &nearr;</a>`).join("")}</div>
+    <div class="af-dd-list">${ddItems.map(([k,t,d])=>{const on=!!saved[k];return `<label class="af-dd-item${on?" is-done":""}"><input type="checkbox" data-dd-chk="${esc(id)}" data-dd-key="${k}"${on?" checked":""}><span><b>${t}</b><small>${d}</small></span></label>`}).join("")}</div>
+    <p class="af-dd-disc">Honest reminder: public state portals are free to verify directly. Confirm flood, bushfire, zoning, water licences and legal access with ${x.lga?esc(x.lga)+" Council":"council"} and your conveyancer before signing.</p>
+    <div class="af-dd-pnote"><b>Saved / On-Site Inspection Notes:</b>${note?`<p style="margin:4pt 0">${esc(note)}</p>`:""}<div class="af-dd-lines"></div></div>
+  </section>`;
+}
+function triggerDDPrint(){
+  document.body.classList.add("af-printing-dd");
+  const clean=()=>document.body.classList.remove("af-printing-dd");
+  window.addEventListener("afterprint",clean,{once:true});
+  setTimeout(clean,4000);
+  if(typeof window.print==="function")window.print();
+}
+document.addEventListener("change",e=>{const cb=e.target&&e.target.matches&&e.target.matches("[data-dd-chk]")?e.target:null;if(!cb)return;const id=cb.dataset.ddChk,k=cb.dataset.ddKey;if(!AF_DD_CHK[id])AF_DD_CHK[id]={};AF_DD_CHK[id][k]=!!cb.checked;saveDD();const row=cb.closest(".af-dd-item");if(row)row.classList.toggle("is-done",!!cb.checked);const box=cb.closest("[data-dd-id]");if(box){const all=box.querySelectorAll("[data-dd-chk]");let dn=0;all.forEach(c=>{if(c.checked)dn++});const cnt=box.querySelector("[data-dd-cnt]");if(cnt)cnt.textContent=`${dn}/${all.length}${dn===all.length?" ready":" checked"}`}});
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-dd-print]");if(!b)return;e.preventDefault();triggerDDPrint()});
+window.AFDD={ddBrief,areaVal,acres,perArea,ageDays};
 function ticksFor(x){
   const g=x.gx||{},f=new Set(x.feats||[]),W=[],sm=g.sua?g.sua[1]:999,tm=g.town?g.town[1]:999,cm=g.city?g.city[1]:999,hm=g.hol?g.hol[1]:999,cst=g.coast??999,pk=g.park?g.park[1]:999,wd=g.wine?g.wine[1]:999,rn=x.rain||0,hp=g.hosp?g.hosp[1]:999,road=g.road?" by road":"";
   if(g.cheap_area!=null)W.push([g.cheap_area<=0.9,g.cheap_area<=1?`Area still cheap: about ${Math.round((1-g.cheap_area)*100)}% under the state's price per acre (cheap areas caught up fastest)`:`Area already ${Math.round((g.cheap_area-1)*100)}% dearer than the state's price per acre`]);
@@ -3940,7 +4219,7 @@ function blockPage(x){
   return `<div class="bp-bar"><button type="button" class="back" onclick="history.length>1?history.back():location.hash='home'">Back</button></div>
   <div class="bp-hero"><div class="bp-head"><div class="pills">${pills}</div><h2>${esc(name)}</h2><div class="bp-loc">${esc(x.sub)} ${x.s} ${esc(x.pc)}${x.lga?" · "+esc(x.lga)+" council":""}${x.type?" · "+esc(x.type.split(",")[0]):""}</div>
    <div class="bp-price"><b>${x.p?short(x.p):noP(x)}</b><span>${x.rough?esc(adSays(x)):esc(cut(x.pt,60))}</span></div></div>
-  <div class="kf">${kf}</div></div>${window.L5?L5.blockAerial(x):""}${take}${priceRuler(x)}
+  <div class="kf">${kf}</div></div>${window.L5?L5.blockAerial(x):""}${take}${priceRuler(x)}${ddBrief(x)}
   <div class="tabs2" role="tablist">${["Overview","Price","Area","Checklist","Workings"].map((t,i)=>`<button type="button" role="tab" data-tab="${i}" aria-selected="${i===0}">${t}</button>`).join("")}</div>
   <div class="tabp" data-p="0">
   ${sec(I("growth")+"Growth outlook",growth+growthRank(x))}
@@ -3958,7 +4237,7 @@ function blockPage(x){
   </div><div class="tabp" data-p="4" hidden>
   ${blockMethod(x)}
   </div>
-  <div class="actbar"><div class="ab-sum"><small>Asking</small><b>${x.p?short(x.p):noP(x)}</b>${x.fair?`<div class="ab-kv"><span>Likely sale</span><b>${short(x.fair)}</b></div>`:""}${x.offer?`<div class="ab-kv"><span>Open your offer at</span><b>${short(x.offer)}</b></div><div class="ab-kv"><span>Walk away above</span><b>${short(x.walk)}</b></div>`:""}${x.gs!=null?`<div class="ab-kv"><span>Growth score</span><b>${x.gs}/100</b></div>`:""}</div><a class="go" href="${esc(x.u)}" target="_blank" rel="noopener">Open the listing ↗</a><button type="button" class="watch" data-w="${esc(x.id)}" aria-pressed="${!!WATCH[x.id]}">${WATCH[x.id]?"★ Saved":"☆ Save"}</button><button type="button" class="watch cmpbtn" data-c="${esc(x.id)}" aria-pressed="${CMP.includes(String(x.id))}">${CMP.includes(String(x.id))?"✓ Comparing":"Compare"}</button>${window.L5?L5.shareBtn(x):""}${x.ag?`<p class="ab-ag">Listed by ${esc(x.ag)}</p>`:""}</div>`;
+  <div class="actbar"><div class="ab-sum"><small>Asking</small><b>${x.p?short(x.p):noP(x)}</b>${x.fair?`<div class="ab-kv"><span>Likely sale</span><b>${short(x.fair)}</b></div>`:""}${x.offer?`<div class="ab-kv"><span>Open your offer at</span><b>${short(x.offer)}</b></div><div class="ab-kv"><span>Walk away above</span><b>${short(x.walk)}</b></div>`:""}${x.gs!=null?`<div class="ab-kv"><span>Growth score</span><b>${x.gs}/100</b></div>`:""}</div><a class="go" href="${esc(x.u)}" target="_blank" rel="noopener">Open the listing ↗</a><button type="button" class="watch" data-w="${esc(x.id)}" aria-pressed="${!!WATCH[x.id]}">${WATCH[x.id]?"★ Saved":"☆ Save"}</button><button type="button" class="watch cmpbtn" data-c="${esc(x.id)}" aria-pressed="${CMP.includes(String(x.id))}">${CMP.includes(String(x.id))?"✓ Comparing":"Compare"}</button><button type="button" class="watch" data-dd-print="${esc(x.id)}">Print Brief</button>${window.L5?L5.shareBtn(x):""}${x.ag?`<p class="ab-ag">Listed by ${esc(x.ag)}</p>`:""}</div>`;
 }
 
 
@@ -4097,7 +4376,7 @@ function blockMethod(x){
   return `<div class="dpanel wide"><b class="dp-h">The workings</b><ul class="dp-list">${rows.map(([a,b])=>`<li><span>${a}</span><span>${b}</span></li>`).join("")}</ul></div>`}
 function searchSummary(r){
   const P=r.filter(x=>x.p),g=r.filter(x=>x.gs!=null);
-  $("asum").innerHTML=r.length?[["Blocks",r.length.toLocaleString("en-AU")],["Middle price",P.length?short(median(P.map(x=>x.p))):"–"],["Per acre",P.length?money(median(P.filter(x=>x.ppa).map(x=>x.ppa))):"–"],["Middle growth",g.length?Math.round(median(g.map(x=>x.gs)))+"/100":"–"]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join(""):"";
+  $("asum").innerHTML=r.length?[["Blocks",r.length.toLocaleString("en-AU")],["Middle price",P.length?short(median(P.map(x=>x.p))):"–"],[UNIT==="ha"?"Per hectare":"Per acre",P.length?perArea(median(P.filter(x=>x.ppa).map(x=>x.ppa))):"–"],["Middle growth",g.length?Math.round(median(g.map(x=>x.gs)))+"/100":"–"]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join(""):"";
   if(!$("aChartsW").open){$("aCharts").innerHTML="";return}
   const pb=[0,300e3,500e3,750e3,1e6,1.5e6,2.5e6,1e12],pl=["<$300k","$300–500k","$500–750k","$750k–1M","$1–1.5M","$1.5–2.5M","$2.5M+"];
   const ps=pl.map((l,i)=>({l,v:P.filter(x=>x.p>=pb[i]&&x.p<pb[i+1]).length}));
