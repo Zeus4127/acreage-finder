@@ -1,6 +1,60 @@
 {
 "alerts": [
 {
+"id": "442491",
+"when": "2026-12-29T07:17+00:00",
+"title": "New block for your rules: Bonnie Doon VIC",
+"text": "13 acres, asking $560,000, Growth 27/100, likely sale $525,000",
+"url": "https://farmbuy.com/lot-4-650-glen-creek-road-bonnie-doon-vic-3720-442491",
+"def": 0,
+"m": {
+"p": 560000.0,
+"a": 12.7,
+"tk": 22,
+"ck": 164,
+"rain": 941,
+"s": "VIC",
+"house": 0,
+"v": "high",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 0,
+"lots": 0,
+"gok": 1,
+"gs": 27,
+"star": 0
+}
+},
+{
+"id": "442489",
+"when": "2026-12-29T07:17+00:00",
+"title": "New block for your rules: Cypress Gardens QLD",
+"text": "23 acres, asking $795,000, Growth 36/100, likely sale $786,000",
+"url": "https://farmbuy.com/cypress-gardens-qld-4357-442489",
+"def": 0,
+"m": {
+"p": 795000.0,
+"a": 22.7,
+"tk": 34,
+"ck": 130,
+"rain": 579,
+"s": "QLD",
+"house": 1,
+"v": "good",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 0,
+"lots": 0,
+"gok": 0,
+"gs": 36,
+"star": 0
+}
+},
+{
 "id": "442487",
 "when": "2026-12-29T02:17+00:00",
 "title": "New block for your rules: Windellama NSW",
@@ -10585,5 +10639,5 @@
 }
 }
 ],
-"updated": "2026-12-29T02:17+00:00"
+"updated": "2026-12-29T07:17+00:00"
 }
