@@ -2482,6 +2482,139 @@ main,#v-home{max-width:100%!important;overflow-x:clip!important}
   .af-dd-lines{height:40pt;margin-top:4pt;border-bottom:.75pt solid #888;background:repeating-linear-gradient(to bottom,transparent 0,transparent 19pt,#bbb 19pt,#bbb 20pt)}
 }
 
+/* ===== Wave 14B Flagship Polish: Spatial & Hazard Overlays, Global Ac/Ha, 5 Rural Chips, Click-to-Card Scatter, 3-Block Compare, 390px Sticky Bar, 800px Header ===== */
+.af-unit{display:inline-flex;align-items:center;border:1.5px solid var(--line2);border-radius:8px;background:var(--surface);padding:2px;gap:2px;font-variant-numeric:tabular-nums}
+.af-unit button{border:0;background:transparent;color:var(--ink);font:700 14px/1 B,sans-serif;padding:6px 10px;min-height:34px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.af-unit button[aria-pressed="true"]{background:var(--navy);color:var(--cream)}
+.af-unit-top{margin-left:auto;flex:none}
+/* 800px tablet & desktop single-row header clearance + visible freshness line */
+@media(min-width:760px){
+  html body .topin{display:flex!important;align-items:center;gap:6px 12px;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));flex-wrap:wrap}
+  html body .bar1{display:contents}
+  html body .brand{order:1;flex:none}
+  html body .af-unit-top{order:2;margin-left:0;flex:none}
+  html body .dnav{order:3;display:flex!important;margin-top:0;flex:1 1 auto;min-width:0;gap:2px;overflow-x:auto;scrollbar-width:none}
+  html body .dnav::-webkit-scrollbar{display:none}
+  html body .dnav :is(button,a){border-bottom:none;border-radius:6px;padding:8px 10px;font-size:15.5px;white-space:nowrap}
+  html body .cta{order:4;display:inline-flex!important;min-height:40px;padding:7px 14px;font-size:15.5px;flex:none}
+  html body .bar1 .live{order:5;display:inline-flex!important;align-items:center;gap:6px;flex:1 0 100%;font-size:13px!important;line-height:1.2;color:var(--ink2);margin:0;padding-top:1px}
+  html body .bnav{display:none!important}
+  html body .af-mobbar{display:none!important}
+  html body .searchbar{top:calc(env(safe-area-inset-top,0px) + 78px)}
+  html body .tabs2{top:calc(env(safe-area-inset-top,0px) + 78px)}
+}
+@media(min-width:1200px){
+  html body .topin{flex-wrap:nowrap;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+  html body .bar1 .live{order:4;flex:none;font-size:13.5px!important;padding-top:0;white-space:nowrap}
+  html body .cta{order:5}
+  html body .searchbar{top:calc(env(safe-area-inset-top,0px) + 64px)}
+  html body .tabs2{top:calc(env(safe-area-inset-top,0px) + 64px)}
+}
+@media(min-width:760px) and (max-width:960px){
+  html body .topin{gap:4px 8px}
+  html body .brand{font-size:22px!important}
+  html body .dnav :is(button,a){padding:7px 8px;font-size:14.5px}
+  html body .af-unit-top button{padding:5px 8px;font-size:13px;min-height:32px}
+  html body .cta{padding:6px 11px;font-size:14.5px;min-height:36px}
+}
+/* 390px mobile: compact single-row header nav + visible freshness line + sticky 48px Map | List | Compare (N) bottom bar */
+@media(max-width:759px){
+  html body .topin{padding:7px max(12px,env(safe-area-inset-right,0px)) 4px max(12px,env(safe-area-inset-left,0px))}
+  html body .bar1{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+  html body .brand{order:1;font-size:23px!important;min-height:36px!important}
+  html body .af-unit-top{order:2;margin-left:auto}
+  html body .bar1 .live{order:3;display:inline-flex!important;align-items:center;gap:5px;flex:1 0 100%;font-size:12.5px!important;line-height:1.25;color:var(--ink2);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html body .dnav{display:flex!important;margin-top:3px;gap:1px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;justify-content:space-between}
+  html body .dnav::-webkit-scrollbar{display:none}
+  html body .dnav :is(button,a){padding:5px 6px;font-size:13px!important;letter-spacing:-.01em;white-space:nowrap;flex:none;border-radius:6px;min-height:34px}
+  html body .hero4{height:750px!important}
+  html body .words4{bottom:14px!important;left:14px!important;right:14px!important}
+  html body .words4 h2{font-size:clamp(44px,12.2vw,58px)!important;line-height:.9!important}
+  html body .words4 .hsearch{margin-top:10px!important}
+  html body .words4 .mx-ctas{margin-top:6px!important;gap:2px 14px!important}
+  html body .words4 .mx-ctas .mx-btn{min-height:32px!important;padding:4px 0!important;font-size:14.5px!important}
+  html body .bnav{display:none!important}
+  html body .cmpbar{display:none!important}
+  html body .af-mobbar{position:fixed;left:0;right:0;bottom:0;z-index:42;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--navy);border-top:1px solid rgba(251,238,211,.2);height:calc(48px + env(safe-area-inset-bottom,0px));padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(6,47,55,.22)}
+  html body .af-mobbar button{border:0;background:transparent;color:var(--cream);font:700 15px/1 B,sans-serif;border-radius:6px;height:40px;min-height:40px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;gap:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+  html body .af-mobbar button[aria-pressed="true"]{background:var(--gold);color:#fff}
+  html body .mx-foot{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))!important}
+  html body .actbar{bottom:calc(52px + env(safe-area-inset-bottom,0px))!important}
+  html body .searchbar{top:calc(env(safe-area-inset-top,0px) + 102px)}
+}
+@media(min-width:760px) and (max-width:999px){
+  html body .hero4{height:820px!important}
+  html body .words4{bottom:50px!important}
+  html body .words4 h2{font-size:clamp(46px,5.8vw,70px)!important}
+  html body .words4 .hsearch{margin-top:14px!important}
+  html body .words4 .mx-ctas{margin-top:8px!important}
+  html body .words4 .mx-ctas .mx-btn{min-height:34px!important;padding:5px 0!important}
+  html body .note4{bottom:12px!important;left:clamp(20px,5vw,80px);right:auto;text-align:left}
+}
+.pin4{max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis}
+/* Theme-harmonized 5 Rural Filter Chips + live result count badge */
+.af-rchips{display:flex!important;flex-wrap:wrap!important;align-items:center;gap:6px!important;padding:6px 0 4px!important;margin:2px 0 6px!important}
+.af-rchips .af-rlbl{font:700 13px/1.1 B,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);opacity:1;padding-right:4px}
+.af-rchip{min-height:38px!important;padding:6px 12px!important;border-radius:6px!important;border:1.5px solid var(--line2)!important;background:var(--surface)!important;color:var(--ink)!important;font:600 14.5px/1.15 B,sans-serif!important;font-variant-numeric:tabular-nums;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.af-rchip small{font-size:12.5px;opacity:.75;font-weight:600}
+.af-rchip[aria-pressed="true"]{background:var(--navy)!important;border-color:var(--navy)!important;color:var(--cream)!important}
+.af-rchip[aria-pressed="true"] small{opacity:.9;color:var(--cream)}
+.af-rchip-clear{background:transparent!important;border-style:dashed!important}
+.af-rc-badge{margin-left:auto;display:inline-flex;align-items:center;padding:5px 11px;border-radius:6px;background:var(--navy);color:var(--cream);font:700 13.5px/1.15 B,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(min-width:1000px){
+  html body #v-search.mapon{grid-template-rows:auto auto auto auto minmax(0,1fr)!important}
+  html body #v-search.mapon>.qchips{margin:0 16px 8px!important;padding:0!important}
+  html body #v-search.mapon>.af-rchips{grid-row:3!important;margin:0 16px 8px!important;padding:0!important;flex-wrap:wrap!important;overflow-x:visible!important;gap:4px!important}
+  html body #v-search.mapon>.af-rchips .af-rchip{flex:0 1 auto!important;white-space:nowrap!important;min-height:30px!important;padding:4px 8px!important;font-size:12.5px!important}
+  html body #v-search.mapon>.af-rchips .af-rchip small{font-size:11.5px}
+  html body #v-search.mapon>.af-rchips .af-rc-badge{font-size:12px!important;padding:4px 8px!important}
+  html body #v-search.mapon>.af-rchips .af-rlbl{display:none}
+  html body #v-search.mapon>.rbar{grid-row:4!important;z-index:2}
+  html body #v-search.mapon>.rbar .af-unit{display:none!important}
+  html body #v-search.mapon #lmapList{grid-column:1!important;grid-row:5!important}
+  html body #v-search.mapon .mp-stage{grid-row:1/6!important}
+  html body #v-search.mapon>#fPanel{grid-row:1/6!important}
+  html body #v-search.mapon>.pg-band{grid-row:6!important}
+  html body #v-search.mapon>#aChartsW{grid-row:7!important}
+  html body #v-search.mapon .ausov{grid-row:8!important}
+}
+/* Pure-SVG $/Area vs Lot Size Scatter Plot + Click-to-Card highlight */
+.af-scatter{margin:8px 0 14px;padding:14px 16px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-variant-numeric:tabular-nums;scroll-margin-top:88px}
+#alist .ri{scroll-margin-top:88px}
+.af-sc-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px;margin-bottom:8px}
+.af-sc-hd h4{margin:0;font:800 19px/1.1 BC,sans-serif;color:var(--navy)}
+.af-sc-hd span{font-size:14px;color:var(--ink2)}
+.af-sc-dot{cursor:pointer;transition:transform .12s,stroke-width .12s;outline:none}
+.af-sc-hit{cursor:pointer;outline:none}
+.af-sc-dot:hover,.af-sc-dot:focus-visible,.af-sc-pt:focus-visible .af-sc-dot{stroke:var(--navy);stroke-width:2.4}
+.af-sc-dot.is-sel{stroke:var(--gold)!important;stroke-width:3!important}
+.af-sc-pick{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding:8px 12px;border-radius:8px;background:var(--navy);color:var(--cream);font-size:14.5px;font-variant-numeric:tabular-nums}
+.af-sc-pick a{color:#fff;font-weight:700;text-decoration:underline;white-space:nowrap}
+.af-card-hl{outline:3px solid var(--gold)!important;box-shadow:0 0 0 6px rgba(201,63,28,.22)!important;background:#fff7e6!important;transition:box-shadow .25s}
+/* Free Public Spatial & Hazard Map Layer Switcher */
+.l5-layers-ctl{display:grid;gap:5px;justify-items:end;max-width:calc(100vw - 24px)}
+.l5-ovbar{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface);border-radius:8px;padding:3px;box-shadow:0 1px 6px rgba(6,47,55,.32);border:1px solid var(--line2)}
+.l5-ovbar button{border:0;background:transparent;color:var(--ink);font:700 13.5px/1 B,sans-serif;padding:7px 10px;min-height:36px;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.l5-ovbar button i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.l5-ovbar button[aria-pressed="true"]{background:var(--navy);color:var(--cream)}
+.l5-ovnote{margin:6px 2px 0;padding:7px 11px;border-radius:8px;background:var(--surface);border:1px solid var(--line2);color:var(--ink2);font:600 13.5px/1.35 B,sans-serif;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.l5-ovnote[hidden]{display:none}
+@media(min-width:1000px){
+  html body #v-search.mapon .l5-ovnote{position:absolute;z-index:820;left:16px;top:14px;max-width:min(480px,calc(100% - 340px));margin:0;box-shadow:0 2px 10px rgba(6,47,55,.28)}
+}
+/* 1-tap Spatial Deep-Links on cards, popups, block pages & compare */
+.af-sp-row{display:flex;flex-wrap:wrap;gap:5px;grid-column:1/-1;padding:6px 14px 0}
+.af-sp-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;min-height:30px;border-radius:6px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);font:600 13px/1 B,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.af-sp-btn:hover{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.l5-pop .af-sp-row{padding:6px 0 2px}
+/* 3-Block Compare Matrix Polish */
+.af-cmp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 10px}
+.af-idb-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:6px;background:var(--surface);border:1px solid var(--line2);color:var(--ink2);font:600 13px/1.1 B,sans-serif}
+.af-idb-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.af-cmp-win{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:4px;background:var(--sky);color:#fff;font:700 12px/1.2 B,sans-serif;vertical-align:1px}
+.af-cmp-note{width:100%;min-height:54px;padding:7px 9px;border-radius:6px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);font:500 13.5px/1.3 B,sans-serif;resize:vertical}
+.af-cmp-empty-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px}
+
 </style>
 <script>if(location.protocol==="file:"&&/Android/.test(navigator.userAgent))document.documentElement.classList.add("in-app")</script>
 
@@ -2499,7 +2632,7 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
 <body>
 <div id="splash" role="status" aria-label="Loading listings"><div class="sp-in"><span class="logo"></span><b>Acreage Finder</b><small>Loading every rural block in Australia…</small><i class="sp-bar"></i></div></div>
 <header class="top"><div class="topin">
-  <div class="bar1"><a class="brand" href="index.html" aria-label="Acreage Finder home"><span class="logo" aria-hidden="true"></span>Acreage Finder</a><span class="live"><span class="dot"></span><span id="scanned">loading…</span></span></div>
+  <div class="bar1"><a class="brand" href="index.html" aria-label="Acreage Finder home"><span class="logo" aria-hidden="true"></span>Acreage Finder</a><span class="live"><span class="dot"></span><span id="scanned">loading…</span></span><div class="af-unit af-unit-top" role="group" aria-label="Area units"><button type="button" data-unit="ac" aria-pressed="true">Acres</button><button type="button" data-unit="ha" aria-pressed="false">Ha</button></div></div>
   <nav class="dnav" id="dnav" aria-label="Sections">
     <a href="index.html" data-v="home">Home</a><a href="search.html" data-v="search">Search</a><a href="saved.html" data-v="saved">Saved</a><a href="insights.html" data-v="insights">Insights</a><a href="tools.html" data-v="more">Tools</a><a href="how.html" data-v="how">How it works</a>
   </nav>
@@ -2595,7 +2728,7 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
 <section class="view" id="v-saved" aria-label="Saved">
   <div class="pg-band bleed"><div class="mx-w"><div><p class="mx-ey light">Saved</p><h2 class="pg-h">Your <em>shortlist</em>.</h2><p class="pg-l">Blocks you're watching, and the rules your alerts follow.</p></div><div class="pg-read" id="svRead"></div></div></div>
   <div class="sec"><h3>☆ Watching</h3></div>
-  <div class="af-idb-bar" id="afIdbBar"><span><b>Offline rural shortlist (IndexedDB)</b> · Saves watched blocks &amp; inspection notes for out-of-coverage drives.</span><button type="button" class="btn ghost" id="afCsvBtn">Export CSV</button></div>
+  <div class="af-idb-bar" id="afIdbBar"><span><b>Saved on this device</b> · Keeps your watched blocks &amp; inspection notes in this browser.</span><button type="button" class="btn ghost" id="afCsvBtn">Export CSV</button></div>
   <div class="rows" id="watchList"></div>
   <div class="chg" id="savedCharts"></div>
   <div class="panel" id="rulesBox"><h3>My rules</h3>
@@ -2797,7 +2930,7 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
   <div><h4>Find</h4><ul><li><a href="search.html" data-preset="star">Standouts</a></li><li><a href="search.html" data-preset="path">Growth path</a></li><li><a href="search.html" data-preset="ok">Must-haves</a></li><li><a href="search.html" data-preset="great">Great deals</a></li></ul></div>
   <div><h4>Learn</h4><ul><li><a href="insights.html" data-sec="insights:pulse">Market pulse</a></li><li><a href="insights.html" data-sec="insights:growth">Growth by area</a></li><li><a href="tools.html" data-sec="more:buy">Before you buy</a></li><li><a href="tools.html" data-sec="more:check">Check any listing</a></li><li><a href="tools.html" data-dopt aria-expanded="false">Colours and style</a></li><li><a href="how.html">How it works</a></li><li class="app-only-web"><a href="https://zeus4127.github.io/acreage-finder/AcreageFinder.apk" rel="noopener">Android app</a></li></ul></div>
   <div><h4>Your land</h4><ul><li><a href="saved.html">Saved blocks</a></li><li><a href="saved.html" data-sec="saved::rulesBox">My rules and alerts</a></li><li><a href="compare.html">Compare blocks</a></li></ul></div>
-  <p class="mx-legal">Not financial advice. Prices and scores are estimates from public data: check with the agent, the council and a valuer before you buy. Photos: CSIRO and Wikimedia Commons, free licences. Pictures from above: EOxCloudless (cloudless.eox.at) by EOX, contains modified Copernicus Sentinel data 2016, CC BY 4.0. Home map: NASA.</p>
+  <p class="mx-legal">Not financial advice. Prices and scores are estimates from public data: check with the agent, the council and a valuer before you buy. Photos: CSIRO and Wikimedia Commons, free licences. Pictures from above: Esri World Imagery (Esri, Maxar, Earthstar Geographics), with EOxCloudless (cloudless.eox.at) by EOX (modified Copernicus Sentinel data 2016, CC BY 4.0) fallback. Home map: NASA.</p>
 </div></footer>
 </main>
 
@@ -2813,6 +2946,11 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
     <div><button type="button" class="btn ghost" id="lookReset">Back to the standard look</button></div></div>
 </aside>
 <a class="cmpbar" id="cmpbar" href="compare.html" hidden></a>
+<nav class="af-mobbar" id="afMobBar" aria-label="Quick view switcher">
+  <button type="button" data-mb="map" aria-pressed="false">Map</button>
+  <button type="button" data-mb="list" aria-pressed="false">List</button>
+  <button type="button" data-mb="compare" aria-pressed="false">Compare (<span id="afMobCmpN">0</span>)</button>
+</nav>
 <nav class="bnav" id="bnav" aria-label="Sections">
   <a href="index.html" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
   <a href="search.html" data-v="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg>Search</a>
@@ -2838,12 +2976,57 @@ const LF=window.leaflet||null;
 try{if(LF&&LF.noConflict)LF.noConflict()}catch(e){}
 const TILE=256,AUS=[[-44.5,111.5],[-9.5,155]];
 const SRC={
- sat:{u:(z,x,y)=>`https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/${z}/${y}/${x}.jpg`,t:"https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",max:14,by:'<a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a> by EOX, contains modified Copernicus Sentinel data 2016, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>'},
- sat2:{u:(z,x,y)=>`https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/${z}/${y}/${x}.jpg`,max:14,by:""},
+ sat:{u:(z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`,t:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",max:18,by:'Imagery © <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a>, Maxar, Earthstar Geographics'},
+ sat2:{u:(z,x,y)=>`https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/${z}/${y}/${x}.jpg`,max:14,by:'<a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a> Sentinel-2'},
  street:{t:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",max:19,by:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}};
-let P={s:"street",b:"sat"};try{Object.assign(P,JSON.parse(localStorage.getItem("af-l5")||"{}"))}catch(e){}
+let P={s:"street",b:"sat",ov:{}};try{Object.assign(P,JSON.parse(localStorage.getItem("af-l5")||"{}"))}catch(e){}
+if(!P.ov||typeof P.ov!=="object")P.ov={};
 const saveP=()=>{try{localStorage.setItem("af-l5",JSON.stringify(P))}catch(e){}};
 const el$=id=>document.getElementById(id);
+const EMPTY_TILE="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=";
+// Convert XYZ tile coordinates to EPSG:3857 Web Mercator bounding box for free public ArcGIS MapServer /export overlays
+function tileBbox3857(z,x,y){
+  const R=20037508.342789244,res=2*R/Math.pow(2,z);
+  const minX=-R+x*res,maxX=-R+(x+1)*res,maxY=R-y*res,minY=R-(y+1)*res;
+  const toLat=m=>(2*Math.atan(Math.exp(m/6378137))-Math.PI/2)*180/Math.PI;
+  const toLng=m=>m/6378137*180/Math.PI;
+  return{bbox:`${minX.toFixed(2)},${minY.toFixed(2)},${maxX.toFixed(2)},${maxY.toFixed(2)}`,s:toLat(minY),n:toLat(maxY),w:toLng(minX),e:toLng(maxX)}}
+function makeArcgisOverlay(url,layers,minZ,regionCheck,opacity,onErr){
+  const C=LF.TileLayer.extend({
+    getTileUrl(c){
+      if(c.z<minZ)return EMPTY_TILE;
+      const b=tileBbox3857(c.z,c.x,c.y);
+      if(regionCheck&&!regionCheck(b))return EMPTY_TILE;
+      return `${url}/export?f=image&transparent=true&format=png32&bbox=${b.bbox}&bboxSR=3857&imageSR=3857&size=256,256${layers?"&layers=show:"+layers:""}`;
+    }
+  });
+  const ly=new C("",{opacity:opacity||0.72,maxZoom:18,minZoom:3,tileSize:256,crossOrigin:false});
+  if(onErr)ly.on("tileerror",onErr);
+  return ly}
+const IN_QLD=b=>b.n>-29.5&&b.s<-9.0&&b.e>137.5&&b.w<154.2;
+const IN_NSW=b=>b.n>-37.8&&b.s<-28.0&&b.e>140.8&&b.w<154.0;
+const OV_META={
+  cadastre:{name:"Cadastre",dot:"#EDBB45",qldZ:11,nswZ:11,src:"QLD Spatial DCDB & NSW SIX Maps Lot Boundaries"},
+  flood:{name:"Flood",dot:"#219EBC",qldZ:9,nswZ:14,src:"QLD FloodCheck Studies & NSW Planning Flood Map"},
+  bushfire:{name:"Bushfire",dot:"#C93F1C",qldZ:9,nswZ:12,src:"NSW RFS Bushfire Prone Land & QLD Fire Scar"}
+};
+const STATE_PORTAL={
+  QLD:["QLD Globe ↗","https://qldglobe.information.qld.gov.au/"],
+  NSW:["SIX Maps ↗","https://maps.six.nsw.gov.au/"],
+  VIC:["VicPlan ↗","https://mapshare.vic.gov.au/vicplan/"],
+  SA:["PlanSA ↗","https://sappa.plan.sa.gov.au/"],
+  WA:["PlanWA ↗","https://espatial.dplh.wa.gov.au/planwa/"],
+  TAS:["LISTmap ↗","https://maps.thelist.tas.gov.au/"],
+  NT:["NR Maps ↗","https://nrmaps.nt.gov.au/"]
+};
+function spatialLinksHtml(x,asBtn){
+  if(!x||!isFinite(x.lat)||!isFinite(x.lng))return"";
+  const lat=(+x.lat).toFixed(5),lng=(+x.lng).toFixed(5),st=String(x.s||"").toUpperCase();
+  const ge=`https://earth.google.com/web/@${lat},${lng},800a,1800d,35y,0h,0t,0r`;
+  const items=[["Google Earth ↗",ge]];
+  if(STATE_PORTAL[st])items.push(STATE_PORTAL[st]);
+  else items.push(STATE_PORTAL.QLD,STATE_PORTAL.NSW);
+  return `<span class="af-sp-row">${items.map(([l,u])=>asBtn?`<span role="link" tabindex="0" class="af-sp-btn" data-ext-url="${esc(u)}">${l}</span>`:`<a class="af-sp-btn" href="${esc(u)}" target="_blank" rel="noopener">${l}</a>`).join("")}</span>`}
 // the main script hands over its helpers once they exist (it runs inside its own function, so they are not global)
 let L=[],byId={},esc=String,short=String,acres=String,gone=()=>false,blockKey=()=>"",row=()=>"",setSview=()=>{},renderSearch=()=>{},app=null;
 function use(o){app=o;({L,byId,esc,short,acres,gone,blockKey,row,setSview,renderSearch}=o)}
@@ -2896,12 +3079,66 @@ function baseMap(el,which,key){
       if(k==="sat"&&e.tile&&!e.tile.dataset.f&&e.coords.z<=SRC.sat2.max){e.tile.dataset.f="1";e.tile.src=SRC.sat2.u(e.coords.z,e.coords.x,e.coords.y);return}
       bad++;if(!ok&&bad>=4){wrap.classList.add("l5-notiles");const ov=el$("amapOvW");if(ov&&el.id==="lmap")ov.open=true}});
     return ly};
-  const layers={street:mk("street"),sat:mk("sat")};let cur=null,tog=null;
+  const layers={street:mk("street"),sat:mk("sat")};let cur=null,tog=null,ovBar=null,ovErrs={};
+  const ovNote=document.createElement("div");ovNote.className="l5-ovnote";ovNote.hidden=true;wrap.appendChild(ovNote);
+  const markOvErr=k=>{ovErrs[k]=(ovErrs[k]||0)+1;updateOvNote()};
+  const overlays={
+    cadastre:LF.layerGroup([
+      makeArcgisOverlay("https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework/MapServer","4",11,IN_QLD,0.82,()=>markOvErr("cadastre")),
+      makeArcgisOverlay("https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Cadastre/MapServer","4,9",11,IN_NSW,0.82,()=>markOvErr("cadastre"))
+    ]),
+    flood:LF.layerGroup([
+      makeArcgisOverlay("https://spatial-gis.information.qld.gov.au/arcgis/rest/services/FloodCheck/FloodStudies/MapServer","",9,IN_QLD,0.62,()=>markOvErr("flood")),
+      makeArcgisOverlay("https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/ePlanning/Planning_Portal_Hazard/MapServer","230",14,IN_NSW,0.62,()=>markOvErr("flood"))
+    ]),
+    bushfire:LF.layerGroup([
+      makeArcgisOverlay("https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/ePlanning/Planning_Portal_Hazard/MapServer","229",12,IN_NSW,0.58,()=>markOvErr("bushfire")),
+      makeArcgisOverlay("https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/FireScarMapping/MapServer","",9,IN_QLD,0.55,()=>markOvErr("bushfire"))
+    ])
+  };
+  const updateOvNote=()=>{
+    const on=Object.keys(OV_META).filter(k=>!!P.ov[k]);
+    if(!on.length){ovNote.hidden=true;return}
+    ovNote.hidden=false;
+    const z=m.getZoom()||4;
+    let inNSW=true,inQLD=true;
+    try{const b=m.getBounds();if(b&&b.isValid()){const vb={s:b.getSouth(),n:b.getNorth(),w:b.getWest(),e:b.getEast()};inNSW=IN_NSW(vb);inQLD=IN_QLD(vb)}}catch(e){}
+    const needParts=[];
+    if(P.ov.cadastre&&z<OV_META.cadastre.qldZ)needParts.push("QLD/NSW lot boundaries");
+    if(P.ov.flood){
+      if(z<OV_META.flood.qldZ)needParts.push("QLD & NSW flood lines");
+      else if(z<OV_META.flood.nswZ&&(inNSW||!inQLD))needParts.push("NSW flood lines");
+    }
+    if(P.ov.bushfire){
+      if(z<OV_META.bushfire.qldZ)needParts.push("QLD & NSW bushfire lines");
+      else if(z<OV_META.bushfire.nswZ&&(inNSW||!inQLD))needParts.push("NSW bushfire lines");
+    }
+    const failed=on.filter(k=>(ovErrs[k]||0)>=3);
+    const srcs=on.map(k=>OV_META[k].src).join(" + ");
+    let msg=`<span><b>Free government map${on.length>1?"s":""}:</b> ${esc(srcs)}.`;
+    if(failed.length)msg+=` <em>Government map service busy or offline — verify directly via QLD Globe / SIX Maps.</em>`;
+    else if(needParts.length)msg+=` <em>Zoom in closer to see ${needParts.join(" and ")}.</em>`;
+    msg+=` Blank area does not guarantee zero hazard — confirm with council.</span>`;
+    ovNote.innerHTML=msg};
+  const toggleOv=k=>{
+    if(!overlays[k])return;
+    P.ov[k]=!P.ov[k];ovErrs[k]=0;saveP();
+    if(P.ov[k])overlays[k].addTo(m);else m.removeLayer(overlays[k]);
+    if(ovBar)ovBar.querySelectorAll("[data-ov]").forEach(b=>b.setAttribute("aria-pressed",String(!!P.ov[b.dataset.ov])));
+    updateOvNote()};
   const set=k=>{if(!layers[k])k="street";if(cur)m.removeLayer(layers[cur]);cur=k;layers[k].addTo(m);P[key]=k;saveP();if(key==="m")setTimeout(()=>{labels();under()},0);if(tog)tog.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ly===k)))};
   const T=LF.Control.extend({options:{position:"topright"},onAdd(){
-    tog=LF.DomUtil.create("div","l5-tog");tog.innerHTML='<button type="button" data-ly="street">Map</button><button type="button" data-ly="sat">Satellite</button>';
-    LF.DomEvent.disableClickPropagation(tog);tog.addEventListener("click",e=>{const b=e.target.closest("[data-ly]");if(b)set(b.dataset.ly)});return tog}});
+    const box=LF.DomUtil.create("div","l5-layers-ctl");
+    tog=LF.DomUtil.create("div","l5-tog",box);tog.innerHTML='<button type="button" data-ly="sat">Satellite</button><button type="button" data-ly="street">Map</button>';
+    ovBar=LF.DomUtil.create("div","l5-ovbar",box);
+    ovBar.setAttribute("role","group");ovBar.setAttribute("aria-label","Free government QLD and NSW hazard and cadastre maps");
+    ovBar.innerHTML=Object.entries(OV_META).map(([k,o])=>`<button type="button" data-ov="${k}" aria-pressed="${!!P.ov[k]}" title="${esc(o.src)}"><i style="background:${o.dot}"></i>${o.name}</button>`).join("");
+    LF.DomEvent.disableClickPropagation(box);
+    box.addEventListener("click",e=>{const b=e.target.closest("[data-ly]");if(b){set(b.dataset.ly);return}const o=e.target.closest("[data-ov]");if(o)toggleOv(o.dataset.ov)});
+    return box}});
   m.addControl(new T());set(which);
+  Object.keys(OV_META).forEach(k=>{if(P.ov[k])overlays[k].addTo(m)});
+  m.on("zoomend moveend",updateOvNote);updateOvNote();
   m.on("click",()=>m.scrollWheelZoom.enable());m.on("mouseout",()=>m.scrollWheelZoom.disable());
   return m}
 function pins(grp,list){
@@ -2911,7 +3148,7 @@ function pins(grp,list){
     const st=x.gstar?{radius:7,color:c.navy,weight:2,fillColor:c.gold,fillOpacity:1}:x.gok?{radius:5.5,color:"#fff",weight:1.5,fillColor:c.ok,fillOpacity:.95}:{radius:4.5,color:"#fff",weight:1,fillColor:"#5F7387",fillOpacity:.9};
     const mk=LF.circleMarker([x.lat,x.lng],st);mk.afx=x;grp.addLayer(mk)})}
 function popHtml(xs,k=5){
-  return `<div class="l5-pop">${xs.slice(0,k).map(x=>`<a href="#${blockKey(x)}"><b>${esc(x.sub)} ${x.s} · ${acres(x.a)}</b><span>${x.p?short(x.p):"Price on request"}${x.fair?" · likely sale "+short(x.fair):""}</span><span>${x.gs!=null?"Growth "+x.gs+"/100":"No growth score yet"}${x.gstar?" · ★ Standout":x.gok?" · Must-haves ✓":""}${x.approx?" · spot is approximate":""}</span><em>Open this block →</em></a>`).join("")}${xs.length>k?`<div class="more">and ${xs.length-k} more right here. Zoom in to see them apart.</div>`:""}</div>`}
+  return `<div class="l5-pop">${xs.slice(0,k).map(x=>`<a href="#${blockKey(x)}"><b>${esc(x.sub)} ${x.s} · ${acres(x.a)}</b><span>${x.p?short(x.p):"Price on request"}${x.ppa&&app&&app.perArea?" ("+app.perArea(x.ppa)+")":""}${x.fair?" · likely sale "+short(x.fair):""}</span><span>${x.gs!=null?"Growth "+x.gs+"/100":"No growth score yet"}${x.gstar?" · ★ Standout":x.gok?" · Must-haves ✓":""}${x.approx?" · spot is approximate":""}</span><em>Open this block →</em></a>${spatialLinksHtml(x,false)}`).join("")}${xs.length>k?`<div class="more">and ${xs.length-k} more right here. Zoom in to see them apart.</div>`:""}</div>`}
 function popAt(m,e,list){ // several blocks can share one spot (a town centre), so a tap lists every block under the finger
   const p=m.latLngToContainerPoint(e.latlng),near=[];
   for(const x of list){if(!x.lat||!x.lng)continue;const q=m.latLngToContainerPoint([x.lat,x.lng]),d=(q.x-p.x)**2+(q.y-p.y)**2;if(d<=169)near.push([d,x])}
@@ -3001,7 +3238,8 @@ function areaList(){
   const box=el$("lmapList"),el=el$("lmap");if(!box||!sm||!el||!el.offsetWidth)return;labels();
   const b=boundsOf(sm),vis=shaped()?slist:slist.filter(x=>inB(x,b)),n=vis.length,Pp=vis.filter(x=>x.p),md=a=>a.length?app.median(a):null;
   const gs=vis.filter(x=>x.gs!=null).map(x=>x.gs),gd=vis.filter(x=>x.v==="great"||x.v==="good").length,wide=matchMedia("(min-width:1000px)").matches,k=wide?shown:3;
-  const st=[["blocks",n.toLocaleString("en-AU")],["middle price",Pp.length?short(md(Pp.map(x=>x.p))):"–"],["good or great",gd.toLocaleString("en-AU")],["middle size",n?acres(Math.round(md(vis.map(x=>x.a)))):"–"],["per acre",Pp.length?app.money(md(Pp.map(x=>x.ppa).filter(Boolean))):"–"],["middle growth",gs.length?Math.round(md(gs))+"/100":"–"]];
+  const isHa=app&&app.unit&&app.unit()==="ha",pMed=Pp.length?md(Pp.map(x=>x.ppa).filter(Boolean)):null;
+  const st=[["blocks",n.toLocaleString("en-AU")],["middle price",Pp.length?short(md(Pp.map(x=>x.p))):"–"],["good or great",gd.toLocaleString("en-AU")],["middle size",n?acres(Math.round(md(vis.map(x=>x.a)))):"–"],[isHa?"per ha":"per acre",pMed&&app&&app.perArea?app.perArea(pMed).replace(/\/(ac|ha)$/,""):(pMed?app.money(pMed):"–")],["middle growth",gs.length?Math.round(md(gs))+"/100":"–"]];
   el$("mpCount").textContent=n?`See ${n.toLocaleString("en-AU")} block${n===1?"":"s"}`:"No blocks";el$("mpCount").disabled=!n;
   const y=box.scrollTop,same=box.dataset.k===areaKey()+n;box.dataset.k=areaKey()+n;
   box.innerHTML=`<div class="mp-card"><h3>${esc(areaName())}</h3><div class="mp-st">${st.map(([l,v])=>`<div><b>${v}</b><small>${l}</small></div>`).join("")}</div>${n||shaped()?`<div class="mp-bt">${n?'<button type="button" class="btn" id="l5AreaBtn">Show as a list</button>':""}${shaped()?'<button type="button" class="btn ghost" id="mpClear">All of Australia</button>':""}</div>`:""}${shaped()&&noSpot()?`<p>${noSpot()} blocks have no map position, so they only show under all of Australia.</p>`:""}</div>`
@@ -3060,10 +3298,10 @@ function toMap(){const s=document.querySelector(".searchbar"),h=document.querySe
 // the map on a block page (made when its tab first shows)
 let bm=null,bro=null;
 function blockMapBox(x){
-  if(!LF||!x||!x.lat||!x.lng)return"";const q=`${x.lat},${x.lng}`;
-  return `<div><div class="lmini" id="bpMap"></div><div class="l5-note">The map pictures can't load here. Use the Google Maps button instead.</div></div>
-  <div class="l5-links"><a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Open in Google Maps ↗</a><a href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">Directions ↗</a></div>
-  <div class="muted" style="font-size:16px">${x.approx?"The listing doesn't give the exact spot, so the dashed circle shows the area. ":"The gold marker is this block. "}Dots are other blocks for sale nearby: tap one to open it.</div>`}
+  if(!LF||!x||!x.lat||!x.lng)return"";const q=`${x.lat},${x.lng}`,ge=`https://earth.google.com/web/@${(+x.lat).toFixed(5)},${(+x.lng).toFixed(5)},800a,1800d,35y,0h,0t,0r`,st=String(x.s||"").toUpperCase(),sp=STATE_PORTAL[st];
+  return `<div><div class="lmini" id="bpMap"></div><div class="l5-note">The map pictures can't load here. Use the Google Maps or Google Earth buttons instead.</div></div>
+  <div class="l5-links"><a href="${ge}" target="_blank" rel="noopener">Google Earth ↗</a>${sp?`<a href="${sp[1]}" target="_blank" rel="noopener">${sp[0]}</a>`:""}<a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Google Maps ↗</a><a href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">Directions ↗</a></div>
+  <div class="muted" style="font-size:16px">${x.approx?"The listing doesn't give the exact spot, so the dashed circle shows the area. ":"The gold marker is this block. "}Toggle Cadastre, Flood or Bushfire overlays top-right. Dots are other blocks for sale nearby.</div>`}
 function block(x){
   if(bm){try{bm.remove()}catch(e){}bm=null}if(bro){bro.disconnect();bro=null}
   const el=el$("bpMap");if(!LF||!el||!x||!x.lat||!x.lng)return;
@@ -3094,8 +3332,8 @@ document.addEventListener("click",e=>{
     if(navigator.share)navigator.share({title:title+" · Acreage Finder",url}).catch(()=>{});
     else copyText(url).then(()=>done("Link copied"),()=>done("Couldn't copy"))}});
 
-window.L5={ok:!!LF,use,get app(){return app},aer,thumb,blockAerial,blockMapBox,block,searchMap,inArea,clearArea,toMap,typed,findTown,fillTowns,rangeHtml,paintRange,kmTo,KM,ALL,K0,homePlace,homeKm:k=>{homeK=k},chip,shareBtn,
-  stats:()=>({leaflet:!!LF,searchMap:!!sm,pins:sgrp?sgrp.getLayers().length:0,blockMap:!!bm,area:!!area,labels:lgrp?lgrp.getLayers().length:0,place:Z.place,km:KM[Z.k],shown:slist.length,centre:sm?sm.getCenter():null,zoom:sm?sm.getZoom():null})};
+window.L5={ok:!!LF,use,get app(){return app},aer,thumb,blockAerial,blockMapBox,block,searchMap,inArea,clearArea,toMap,typed,findTown,fillTowns,rangeHtml,paintRange,kmTo,KM,ALL,K0,homePlace,homeKm:k=>{homeK=k},chip,shareBtn,spatialLinksHtml,areaList,
+  stats:()=>({leaflet:!!LF,searchMap:!!sm,pins:sgrp?sgrp.getLayers().length:0,blockMap:!!bm,area:!!area,labels:lgrp?lgrp.getLayers().length:0,place:Z.place,km:KM[Z.k],shown:slist.length,centre:sm?sm.getCenter():null,zoom:sm?sm.getZoom():null,overlays:Object.assign({},P.ov)})};
 })();
 </script>
 <!--/L5JS-->
@@ -3759,7 +3997,7 @@ const VIEWS=["home","search","saved","insights","more","compare","how"];
 const navBtns=[...document.querySelectorAll("#bnav [data-v],#dnav [data-v]")];
 const blockKey=x=>"block-"+String(x.id).replace(/[^A-Za-z0-9-]/g,"-");
 const byKey={};L.forEach(x=>byKey[blockKey(x)]=x);Object.keys(AKA).forEach(i=>byKey[blockKey({id:i})]=AKA[i]);
-if(window.L5)L5.use({L,byId,byKey,esc,short,acres,gone,blockKey,row,setSview,renderSearch,go,median,money,fresh:x=>isNew(x)||newSince(x)}); // Level 5 maps and pictures use these helpers
+if(window.L5)L5.use({L,byId,byKey,esc,short,acres,perArea,unit:()=>UNIT,gone,blockKey,row,setSview,renderSearch,go,median,money,fresh:x=>isNew(x)||newSince(x)}); // Level 5 maps and pictures use these helpers
 let lastList="home";
 function setView(v){
   const isBlock=v.startsWith("block-");
@@ -3769,6 +4007,7 @@ function setView(v){
   if(isBlock){const x=byKey[v];$("bp").innerHTML=x?blockPage(x):'<div class="bp-bar"><button type="button" class="back" onclick="history.length>1?history.back():location.hash=\'home\'">Back</button></div><div class="empty">'+(/^block-fp/.test(v)?'That block came from a retired source that the finder no longer uses.':'That block is no longer listed. It has probably sold.')+'</div>';if(window.L5)L5.block(x);
     document.title=x?(x.sub+" "+x.s+" · Acreage Finder"):"Acreage Finder"}
   else{lastList=v;pref.tab=v;save();if(v==="compare")setTimeout(()=>{renderCompare();drawCmpBar()},0);document.title=(TITLES[v]?TITLES[v]+" · ":"")+"Acreage Finder"}
+  if(typeof syncMobBar==="function")syncMobBar();
   window.scrollTo(0,back&&SY[v]||0);
 }
 let curView=null;const SY={};if("scrollRestoration" in history)history.scrollRestoration="manual";
@@ -3830,9 +4069,9 @@ function row(x,note){
   tags.push(agePill(x));
   const near=g.city&&g.city[1]<=150?`${g.city[0]} ${g.city[1]} min`:g.hol&&g.hol[1]<=60?`${g.hol[0]} ${g.hol[1]} min`:x.town?`${x.town[0]}`:"";
   const inCmp=typeof CMP!=="undefined"&&CMP.includes(String(x.id));
-  return `<a class="ri${window.L5?" has-ph":""}" href="#${blockKey(x)}">${window.L5?L5.thumb(x,"ri-ph"):""}<span class="gsb ${gsClass(x.gs)}" title="Growth score out of 100">${x.gs==null?"–":x.gs}<small>growth</small></span>
+  return `<a class="ri${window.L5?" has-ph":""}" data-bid="${esc(x.id)}" href="#${blockKey(x)}">${window.L5?L5.thumb(x,"ri-ph"):""}<span class="gsb ${gsClass(x.gs)}" title="Growth score out of 100">${x.gs==null?"–":x.gs}<small>growth</small></span>
    <span class="ri-main"><span class="ri-t">${esc(x.sub)} ${x.s} · ${acres(x.a)}</span><span class="ri-s">${near?esc(near)+" · ":""}${x.fair?`<span class="nw">likely sale ${short(x.fair)}</span>`:esc(x.type?x.type.split(",")[0]:"")}</span>${tags.length?`<span class="ri-tags">${tags.slice(0,4).join("")}</span>`:""}</span>
-   <span class="ri-p"><b>${x.p?short(x.p):x.rough?noP(x):"–"}</b><small>${x.ppa?perArea(x.ppa):x.rough?esc(adSays(x)):esc(cut(x.pt,24))}</small><span role="button" tabindex="0" class="af-cmp-pill" data-c="${esc(x.id)}" aria-pressed="${inCmp}">${inCmp?"✓ Comparing":"+ Compare"}</span></span>${note?`<span class="ri-note">${note}</span>`:""}</a>`}
+   <span class="ri-p"><b>${x.p?short(x.p):x.rough?noP(x):"–"}</b><small>${x.ppa?perArea(x.ppa):x.rough?esc(adSays(x)):esc(cut(x.pt,24))}</small><span role="button" tabindex="0" class="af-cmp-pill" data-c="${esc(x.id)}" aria-pressed="${inCmp}">${inCmp?"✓ Comparing":"+ Compare"}</span></span>${window.L5&&L5.spatialLinksHtml?L5.spatialLinksHtml(x,true):""}${note?`<span class="ri-note">${note}</span>`:""}</a>`}
 function card(x){
   const vk=vkey(x),g=x.gx||{},t=[];
   if(x.gstar)t.push('<span class="pill star">★ Standout</span>');else if(x.gok)t.push('<span class="pill v-great">Must-haves ✓</span>');
@@ -3873,75 +4112,107 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-preset]");
 
 // ---- SEARCH
 const PRESETS=[["all","All"],["star","★ Standouts"],["ok","Must-haves ✓"],["path","Growth path"],["great","Great deals"],["new","New"],["drop","Price cuts"],["mine","My rules"]];
-const RCHIPS=[["nocatch","Clean title (no catches)"],["water","Water / Dam / Creek"],["sealed","Sealed road"],["nocov","No covenant"],["house","Has house"],["bush","Bare bush"]];
-const ruralSet=new Set(Array.isArray(pref.rc)?pref.rc:[]);
-function drawRuralChips(){
+const RCHIPS=[["water","Water/Dam/Creek"],["sealed","Sealed Road"],["nocov","No Covenant"],["house","House"],["bush","Bare Bush"]];
+const ruralSet=new Set((Array.isArray(pref.rc)?pref.rc:[]).filter(k=>RCHIPS.some(c=>c[0]===k)));
+const matchSingleRural=(x,k)=>{
+  const fl=x.flags||[],ft=x.feats||[],g=x.gx||{};
+  if(k==="water")return ft.some(z=>["dam","bore","creek","river"].includes(z))||!!g.mapcreek;
+  if(k==="sealed")return ft.includes("bitumen");
+  if(k==="nocov")return !fl.some(z=>["covenant","nobuild","lease"].includes(z));
+  if(k==="house")return !!x.house;
+  if(k==="bush")return !x.house&&(ft.includes("bush")||/bush/i.test(x.type||""));
+  return true};
+function drawRuralChips(baseList,matchedCount){
   const host=$("rchips");if(!host)return;
-  host.innerHTML='<span class="af-rlbl">Read the catch first:</span>'+RCHIPS.map(([k,l])=>`<button type="button" class="af-rchip" data-rc="${k}" aria-pressed="${ruralSet.has(k)}">${l}</button>`).join("")+(ruralSet.size?'<button type="button" class="af-rchip af-rchip-clear" data-rc-clear="1">Clear ('+ruralSet.size+')</button>':"");
+  const cntFor=k=>baseList?baseList.filter(x=>matchSingleRural(x,k)).length:null;
+  const tot=matchedCount!=null?matchedCount:(baseList?baseList.length:liveL.length);
+  host.innerHTML='<span class="af-rlbl">Rural filters:</span>'+RCHIPS.map(([k,l])=>{
+    const c=cntFor(k);
+    return `<button type="button" class="af-rchip" data-rc="${k}" aria-pressed="${ruralSet.has(k)}">${l}${c!=null?` <small>(${c.toLocaleString("en-AU")})</small>`:""}</button>`;
+  }).join("")+(ruralSet.size?'<button type="button" class="af-rchip af-rchip-clear" data-rc-clear="1">Clear ('+ruralSet.size+')</button>':"")
+  +`<span class="af-rc-badge" id="rcBadge" aria-live="polite">${tot.toLocaleString("en-AU")} ${tot===1?"block":"blocks"}</span>`;
 }
 if($("rchips"))$("rchips").onclick=e=>{
-  const cl=e.target.closest("[data-rc-clear]");if(cl){ruralSet.clear();pref.rc=[];save();drawRuralChips();alimit=FIRST_ROWS;renderSearch();return}
+  const cl=e.target.closest("[data-rc-clear]");if(cl){ruralSet.clear();pref.rc=[];save();alimit=FIRST_ROWS;renderSearch();return}
   const b=e.target.closest("[data-rc]");if(!b)return;const k=b.dataset.rc;
   if(ruralSet.has(k))ruralSet.delete(k);else{if(k==="house")ruralSet.delete("bush");if(k==="bush")ruralSet.delete("house");ruralSet.add(k)}
-  pref.rc=[...ruralSet];save();drawRuralChips();alimit=FIRST_ROWS;renderSearch();
+  pref.rc=[...ruralSet];save();alimit=FIRST_ROWS;renderSearch();
 };
 drawRuralChips();
 function matchRural(x){
-  if(!ruralSet.size)return true;
-  const fl=x.flags||[],ft=x.feats||[],g=x.gx||{},c=x.chk||{};
-  if(ruralSet.has("nocatch")&&(x._catch||fl.some(z=>["covenant","nobuild","lease","flood","access"].includes(z))||c.flood))return false;
-  if(ruralSet.has("water")&&!(ft.some(z=>["dam","bore","creek","river"].includes(z))||g.mapcreek))return false;
-  if(ruralSet.has("sealed")&&!ft.includes("bitumen"))return false;
-  if(ruralSet.has("nocov")&&fl.some(z=>["covenant","nobuild","lease"].includes(z)))return false;
-  if(ruralSet.has("house")&&!x.house)return false;
-  if(ruralSet.has("bush")&&x.house)return false;
+  for(const k of ruralSet)if(!matchSingleRural(x,k))return false;
   return true;
 }
+let lastSearchR=[],selScatterId=null;
 function renderScatter(r){
   const el=$("aScatter");if(!el)return;
   if(sview==="map"){el.hidden=true;return}
   const pts=r.filter(x=>x.p&&x.a>0&&x.ppa>0).slice(0,160);
   if(pts.length<3){el.hidden=true;el.innerHTML="";return}
   el.hidden=false;
-  const uMul=UNIT==="ha"?1/HA_PER_AC:1,uLab=UNIT==="ha"?"$/ha":"$/ac",sLab=UNIT==="ha"?"ha":"ac";
-  const ys=pts.map(x=>x.ppa*uMul),medY=median(ys);
-  const xs=pts.map(x=>areaVal(x.a));
-  const minX=Math.log10(Math.max(1,Math.min(...xs))),maxX=Math.log10(Math.max(2,Math.max(...xs)));
-  const minY=Math.log10(Math.max(50,Math.min(...ys)*0.85)),maxY=Math.log10(Math.max(200,Math.max(...ys)*1.15));
-  const sx=v=>52+((Math.log10(Math.max(1,v))-minX)/Math.max(0.01,maxX-minX))*566;
-  const sy=v=>172-((Math.log10(Math.max(50,v))-minY)/Math.max(0.01,maxY-minY))*146;
-  const medPy=sy(medY).toFixed(1);
-  const outliers=pts.filter(x=>x.ppa*uMul<=medY*0.78&&!x._catch).length;
+  const ha=UNIT==="ha",uM=ha?1/HA_PER_AC:1,uL=ha?"$/Ha":"$/Acre",sL=ha?"ha":"ac",lg=Math.log10;
+  const ys=pts.map(x=>x.ppa*uM),mV=median(ys),xs=pts.map(x=>areaVal(x.a));
+  const x0=lg(Math.max(1,Math.min(...xs))),x1=lg(Math.max(2,Math.max(...xs))),y0=lg(Math.max(50,Math.min(...ys)*.85)),y1=lg(Math.max(200,Math.max(...ys)*1.15));
+  const sx=v=>52+((lg(Math.max(1,v))-x0)/Math.max(.01,x1-x0))*566,sy=v=>172-((lg(Math.max(50,v))-y0)/Math.max(.01,y1-y0))*146,mY=sy(mV).toFixed(1);
+  let out=0;
   const dots=pts.map(x=>{
-    const cx=sx(areaVal(x.a)).toFixed(1),cy=sy(x.ppa*uMul).toFixed(1);
-    const isCatch=!!x._catch||(x.flags||[]).some(z=>["covenant","nobuild","lease","flood"].includes(z));
-    const isOut=x.ppa*uMul<=medY*0.78&&!isCatch;
-    const fill=isCatch?"#C87A28":isOut?"#1A6B43":"#607280";
-    const rad=x.gstar?5.8:isOut?4.8:3.6;
-    const ring=x.gstar?' stroke="#C93F1C" stroke-width="1.6"':"";
-    return `<a href="#${blockKey(x)}"><circle class="af-sc-dot" cx="${cx}" cy="${cy}" r="${rad}" fill="${fill}" fill-opacity="${isOut?.92:.7}"${ring}><title>${esc(x.sub)} ${x.s} · ${acres(x.a)} · ${short(x.p)} (${perArea(x.ppa)})</title></circle></a>`;
+    const v=x.ppa*uM,id=String(x.id),cat=!!x._catch||(x.flags||[]).some(z=>z==="covenant"||z==="nobuild"||z==="lease"||z==="flood"),b=v<=mV*.78&&!cat;
+    if(b)out++;
+    const cx=sx(areaVal(x.a)).toFixed(1),cy=sy(v).toFixed(1),lbl=`${esc(x.sub)} ${x.s} · ${acres(x.a)} · ${short(x.p)} (${perArea(x.ppa)})`;
+    return `<g class="af-sc-pt" tabindex="0" role="button" aria-label="${lbl}" data-sid="${esc(id)}"><circle class="af-sc-dot${selScatterId===id?" is-sel":""}" data-sid="${esc(id)}" cx="${cx}" cy="${cy}" r="${x.gstar?6.2:b?5.4:4.2}" fill="${cat?"#9A5B00":b?"#0C7081":"#587278"}" fill-opacity="${b?.95:.72}"${x.gstar?' stroke="#C93F1C" stroke-width="1.8"':""}/><circle class="af-sc-hit" data-sid="${esc(id)}" cx="${cx}" cy="${cy}" r="28" fill="transparent" stroke="none"><title>${lbl}</title></circle></g>`;
   }).join("");
-  el.innerHTML=`<div class="af-sc-hd"><h4>${uLab} vs Lot Size outlier check (${pts.length} blocks)</h4><span>Median ${money(medY)}/${sLab} · <b>${outliers}</b> clean bargain outlier${outliers===1?"":"s"} below median · tap any dot to open</span></div>
-    <svg viewBox="0 0 640 198" role="img" aria-label="${uLab} outlier comparison chart">
-      <line x1="52" y1="26" x2="52" y2="172" stroke="currentColor" stroke-opacity=".2"/>
-      <line x1="52" y1="172" x2="622" y2="172" stroke="currentColor" stroke-opacity=".2"/>
-      <line x1="52" y1="${medPy}" x2="622" y2="${medPy}" stroke="#062F37" stroke-width="1.4" stroke-dasharray="5 4" stroke-opacity=".65"/>
-      <text x="620" y="${(parseFloat(medPy)-5).toFixed(1)}" text-anchor="end" font-size="11" font-weight="700" fill="#062F37">Median ${money(medY)}/${sLab}</text>
-      <text x="48" y="30" text-anchor="end" font-size="10.5" fill="currentColor" fill-opacity=".65">${short(Math.pow(10,maxY))}</text>
-      <text x="48" y="174" text-anchor="end" font-size="10.5" fill="currentColor" fill-opacity=".65">${short(Math.pow(10,minY))}</text>
-      <text x="52" y="190" font-size="10.5" fill="currentColor" fill-opacity=".65">${Math.round(Math.pow(10,minX))} ${sLab}</text>
-      <text x="622" y="190" text-anchor="end" font-size="10.5" fill="currentColor" fill-opacity=".65">${Math.round(Math.pow(10,maxX)).toLocaleString("en-AU")} ${sLab}</text>
-      ${dots}
-    </svg>
-    <div class="af-sc-leg"><span><i style="background:#1A6B43"></i>Clean bargain outlier (&gt;22% below median)</span><span><i style="background:#C87A28"></i>Has catch / covenant / flood</span><span><i style="background:#607280"></i>Typical market</span><span><i style="background:#1A6B43;outline:2px solid #C93F1C"></i>Standout</span></div>`;
+  el.innerHTML=`<div class="af-sc-hd"><h4>${uL} vs Lot Size Outlier Plot (${pts.length} blocks)</h4><span>Median ${money(mV)}/${sL} · <b>${out}</b> clean bargain${out===1?"":"s"} · click any dot to jump to card</span></div><div class="af-sc-pick" id="afScPick" hidden></div><svg viewBox="0 0 640 198" role="img" aria-label="${uL} vs lot size"><line x1="52" y1="26" x2="52" y2="172" stroke="currentColor" stroke-opacity=".22"/><line x1="52" y1="172" x2="622" y2="172" stroke="currentColor" stroke-opacity=".22"/><line x1="52" y1="${mY}" x2="622" y2="${mY}" stroke="#062F37" stroke-width="1.4" stroke-dasharray="5 4" stroke-opacity=".7"/><text x="620" y="${(+mY-5).toFixed(1)}" text-anchor="end" font-size="11" font-weight="700" fill="#062F37">Median ${money(mV)}/${sL}</text><text x="48" y="30" text-anchor="end" font-size="10.5" fill="currentColor" opacity=".72">${short(10**y1)}</text><text x="48" y="174" text-anchor="end" font-size="10.5" fill="currentColor" opacity=".72">${short(10**y0)}</text><text x="52" y="190" font-size="10.5" fill="currentColor" opacity=".72">${Math.round(10**x0)} ${sL}</text><text x="622" y="190" text-anchor="end" font-size="10.5" fill="currentColor" opacity=".72">${Math.round(10**x1).toLocaleString("en-AU")} ${sL}</text>${dots}</svg><div class="af-sc-leg"><span><i style="background:#0C7081"></i>Clean bargain (&gt;22% below median)</span><span><i style="background:#9A5B00"></i>Catch / covenant / flood</span><span><i style="background:#587278"></i>Typical</span><span><i style="background:#0C7081;outline:2px solid #C93F1C"></i>Standout</span></div>`;
+}
+function focusScatterBlock(sid){
+  const x=byId[sid];if(!x)return;selScatterId=String(sid);
+  document.querySelectorAll("#aScatter .af-sc-dot").forEach(d=>d.classList.toggle("is-sel",d.dataset.sid===selScatterId));
+  const pk=$("afScPick");if(pk){pk.hidden=false;pk.innerHTML=`<span>Selected: <b>${esc(x.sub)} ${x.s}</b> · ${acres(x.a)} · ${short(x.p)} (${perArea(x.ppa)})</span><a href="#${blockKey(x)}">Open full dossier →</a>`}
+  let c=$("alist").querySelector(`[data-bid="${CSS.escape(selScatterId)}"]`);
+  if(!c&&lastSearchR.length){const i=lastSearchR.findIndex(o=>String(o.id)===selScatterId);if(i>=0){alimit=Math.max(alimit,i+1);$("alist").innerHTML=rows(lastSearchR.slice(0,alimit),"No blocks match.");$("amore").hidden=lastSearchR.length<=alimit;c=$("alist").querySelector(`[data-bid="${CSS.escape(selScatterId)}"]`)}}
+  document.querySelectorAll("#alist .af-card-hl").forEach(n=>n.classList.remove("af-card-hl"));
+  if(c){c.classList.add("af-card-hl");c.scrollIntoView({behavior:"smooth",block:"center"});c.focus({preventScroll:true})}
+}
+const onSc=e=>{
+  const d=e.target.closest&&e.target.closest("#aScatter [data-sid]");
+  if(!d)return;
+  if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;
+  e.preventDefault();
+  let sid=d.dataset.sid;
+  if(e.type==="click"&&d.classList.contains("af-sc-hit")&&typeof e.clientX==="number"&&(e.clientX||e.clientY)){
+    const svg=d.closest("svg");
+    if(svg){
+      const r=svg.getBoundingClientRect();
+      if(r.width>0&&r.height>0){
+        const px=(e.clientX-r.left)*640/r.width,py=(e.clientY-r.top)*198/r.height;
+        let bestD=29*29,bestId=sid;
+        svg.querySelectorAll(".af-sc-dot[data-sid]").forEach(c=>{const dx=+c.getAttribute("cx")-px,dy=+c.getAttribute("cy")-py,dd=dx*dx+dy*dy;if(dd<bestD){bestD=dd;bestId=c.dataset.sid}});
+        sid=bestId;
+      }
+    }
+  }
+  focusScatterBlock(sid);
+};
+document.addEventListener("click",onSc);document.addEventListener("keydown",onSc);
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ext-url]");if(!b)return;e.preventDefault();e.stopPropagation();window.open(b.dataset.extUrl,"_blank","noopener")});
+document.addEventListener("keydown",e=>{const b=e.target.closest&&e.target.closest("[data-ext-url]");if(b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.stopPropagation();window.open(b.dataset.extUrl,"_blank","noopener")}});
+function updateFactsUnit(){
+  const fc=$("facts");if(!fc||!fc.lastChild)return;
+  const medPpa=live.length?median(live.map(x=>x.p/x.a)):null;
+  fc.lastChild.querySelector("b").textContent=medPpa?money(UNIT==="ha"?medPpa/HA_PER_AC:medPpa):"–";
+  fc.lastChild.querySelector("small").textContent=UNIT==="ha"?"median per hectare":"median per acre";
 }
 function setUnit(u){
   UNIT=u==="ha"?"ha":"ac";try{localStorage.setItem("af-unit",UNIT)}catch(e){}
   document.querySelectorAll("[data-unit]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.unit===UNIT)));
-  renderHome();renderSearch();renderSaved();if(curView==="compare")renderCompare();
+  updateFactsUnit();renderHome();renderSearch();renderSaved();
+  if(window.L5&&L5.areaList)L5.areaList();
+  if(curView==="compare")renderCompare();
+  if(curView&&curView.startsWith("block-")&&byKey[curView]){$("bp").innerHTML=blockPage(byKey[curView]);if(window.L5)L5.block(byKey[curView])}
+  window.dispatchEvent(new CustomEvent("af-unit-change",{detail:UNIT}));
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-unit]");if(b)setUnit(b.dataset.unit)});
 document.querySelectorAll("[data-unit]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.unit===UNIT)));
+updateFactsUnit();
 const PAGE_ROWS=30,FIRST_ROWS=matchMedia("(max-width:759px)").matches?10:matchMedia("(min-width:1400px)").matches?12:10;
 let preset=pref.preset||"all",alimit=FIRST_ROWS;
 $("qchips").innerHTML=PRESETS.map(([k,t])=>`<button type="button" class="chip" data-q="${k}">${t}</button>`).join("");
@@ -3968,12 +4239,15 @@ function renderSearch(){
   const changed=FIDS.filter(k=>k!=="asort"&&String(f[k])!==String(FDEF[k])).length;$("fCount").textContent=changed||"";
   [...$("qchips").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.q===preset));
   const q=window.L5&&L5.typed&&L5.typed()?"":$("aq").value.trim().toLowerCase(),rules=preset==="mine"?getRules():null;
-  let r=L.filter(x=>(f.agone||!gone(x))&&(!window.L5||L5.inArea(x,sview))&&l5f(x,f)&&matchRural(x)&&(!f.as||x.s===f.as)&&(!+f.amax||(x.p&&x.p<=+f.amax))&&(!+f.amin||x.a>=+f.amin)&&(!f.av||(f.av==="none"?!x.p:x.v===f.av))
+  let baseR=L.filter(x=>(f.agone||!gone(x))&&(!window.L5||L5.inArea(x,sview))&&l5f(x,f)&&(!f.as||x.s===f.as)&&(!+f.amax||(x.p&&x.p<=+f.amax))&&(!+f.amin||x.a>=+f.amin)&&(!f.av||(f.av==="none"?!x.p:x.v===f.av))
     &&(!f.ahouse||x.house)&&(!f.aclean||!(x.flags||[]).some(g=>["covenant","nobuild","lease"].includes(g)))
     &&(!q||(x.addr+" "+x.sub+" "+x.pc+" "+(x.ag||"")+" "+(x.lga||"")).toLowerCase().includes(q)));
-  r=r.filter({all:()=>true,star:x=>x.gstar,ok:x=>x.gok,path:x=>x.gx&&x.gx.path&&x.gx.path.length,great:x=>x.v==="great",new:x=>isNew(x)||newSince(x),drop:x=>x.drop,mine:x=>!!(rules&&Object.keys(rules).length)&&matchRules(x,rules)}[preset]||(()=>true));
+  baseR=baseR.filter({all:()=>true,star:x=>x.gstar,ok:x=>x.gok,path:x=>x.gx&&x.gx.path&&x.gx.path.length,great:x=>x.v==="great",new:x=>isNew(x)||newSince(x),drop:x=>x.drop,mine:x=>!!(rules&&Object.keys(rules).length)&&matchRules(x,rules)}[preset]||(()=>true));
+  let r=baseR.filter(matchRural);
   const k={ratio:(a,b)=>score(b)-score(a),new:(a,b)=>String(b.first||"").localeCompare(String(a.first||""))||score(b)-score(a),p:(a,b)=>(a.p||9e9)-(b.p||9e9),ppa:(a,b)=>(a.ppa||9e9)-(b.ppa||9e9),a:(a,b)=>b.a-a.a,gs:(a,b)=>(b.gs??-1)-(a.gs??-1),dom:(a,b)=>(b.dom||0)-(a.dom||0),cuts:(a,b)=>(b.cuts||0)-(a.cuts||0)||(b.dom||0)-(a.dom||0)}[f.asort]||((a,b)=>score(b)-score(a));
   r.sort(k);
+  lastSearchR=r;
+  drawRuralChips(baseR,r.length);
   searchSummary(r);
   renderScatter(r);
   $("acount").textContent=r.length.toLocaleString("en-AU")+(r.length===1?" block":" blocks")+(preset!=="all"?" · "+PRESETS.find(p=>p[0]===preset)[1]:"");
@@ -4002,8 +4276,17 @@ function ausMap(list,focus){
   const me=focus&&focus.lat?`<circle class="pin-me" cx="${mx(focus.lng).toFixed(1)}" cy="${my(focus.lat).toFixed(1)}" r="${r*2.2}"/>`:"";
   return `<svg class="ausmap" viewBox="${vb}" role="img" aria-label="Map of blocks"><g class="states">${st}</g>${pts}${me}</svg>`}
 let sview=pref.sv||"list";
-function setSview(v){sview=v;pref.sv=v;save();[...document.querySelectorAll("[data-sv]")].forEach(b=>b.setAttribute("aria-pressed",b.dataset.sv===v));renderSearch()}
+function syncMobBar(){
+  const n=CMP.filter(i=>byId[i]).length,cEl=$("afMobCmpN");
+  if(cEl)cEl.textContent=n;
+  const bar=$("afMobBar");if(!bar)return;
+  bar.querySelectorAll("[data-mb]").forEach(b=>{
+    const m=b.dataset.mb,on=(m==="compare"&&curView==="compare")||(m==="map"&&curView==="search"&&sview==="map")||(m==="list"&&curView==="search"&&sview==="list");
+    b.setAttribute("aria-pressed",String(on))})}
+function setSview(v){sview=v;pref.sv=v;save();[...document.querySelectorAll("[data-sv]")].forEach(b=>b.setAttribute("aria-pressed",b.dataset.sv===v));renderSearch();syncMobBar()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-sv]");if(b){setSview(b.dataset.sv);if(window.L5&&b.dataset.sv==="map")L5.toMap()}});
+document.addEventListener("click",e=>{const b=e.target.closest("#afMobBar [data-mb]");if(!b)return;const m=b.dataset.mb;
+  if(m==="compare"){go("compare")}else{setSview(m);if(curView!=="search")go("search");if(window.L5&&m==="map")L5.toMap()}syncMobBar()});
 
 
 document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(!t)return;const i=t.dataset.tab,root=t.closest("#bp");
@@ -4015,28 +4298,51 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(
 let CMP=[];try{CMP=JSON.parse(localStorage.getItem("acreage-cmp")||"[]")}catch(e){}
 CMP=[...new Set(CMP.map(i=>AKA[i]?String(AKA[i].id):i))];
 const saveCmp=()=>{try{localStorage.setItem("acreage-cmp",JSON.stringify(CMP))}catch(e){};afIDB.sync();drawCmpBar()};
-function drawCmpBar(){const n=CMP.filter(i=>byId[i]).length,b=$("cmpbar");b.hidden=n<2||!["home","search","saved"].includes(curView)||location.hash.startsWith("#block");b.textContent=`Compare ${n} blocks →`}
+function drawCmpBar(){const n=CMP.filter(i=>byId[i]).length,b=$("cmpbar");b.hidden=n<2||!["home","search","saved"].includes(curView)||location.hash.startsWith("#block");b.textContent=`Compare ${n} blocks →`;syncMobBar()}
 function toggleCmp(i){
   if(CMP.includes(i))CMP=CMP.filter(v=>v!==i);else{CMP.push(i);if(CMP.length>3){const o=byId[CMP.shift()];toast("Compare holds 3 blocks, so "+(o?o.sub+" "+o.s:"the first one")+" was taken off.")}}saveCmp();
   document.querySelectorAll(`[data-c="${CSS.escape(i)}"]`).forEach(x=>{x.setAttribute("aria-pressed",String(CMP.includes(i)));x.textContent=CMP.includes(i)?"✓ Comparing":x.classList.contains("af-cmp-pill")?"+ Compare":"Compare"});
   if(curView==="compare")renderCompare();
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;e.preventDefault();e.stopPropagation();toggleCmp(String(b.dataset.c))});
+document.addEventListener("click",e=>{
+  if(e.target.closest("#afLoadTop3")){const top=(STARS.length>=3?STARS:liveL.filter(x=>x.p&&x.ppa)).slice(0,3).map(x=>String(x.id));if(top.length>=2){CMP=top;saveCmp();renderCompare();toast("Loaded top "+top.length+" blocks to compare")}return}
+  if(e.target.closest("#afCmpClear")){CMP=[];saveCmp();renderCompare();toast("Comparison cleared");return}
+  if(e.target.closest("#afCmpCsv")){const xs=CMP.map(i=>byId[i]).filter(Boolean);if(!xs.length)return;const c=v=>{const s=String(v==null?"":v);return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+    const lines=[["Suburb","State","Size","Asking","Per Area","Growth","Water","Sealed Road","Catches","Device Note"].map(c).join(",")];
+    xs.forEach(x=>{const f=x.feats||[];lines.push([x.sub,x.s,acres(x.a),x.p||"",x.ppa?perArea(x.ppa):"",x.gs??"",f.filter(z=>["creek","dam","bore"].includes(z)).join("/")||"none",f.includes("bitumen")?"Yes":"Not stated - check",(x.flags||[]).join("; "),AF_NOTES[x.id]||""].map(c).join(","))});
+    const blob=new Blob([lines.join("\r\n")],{type:"text/csv;charset=utf-8;"});const u=URL.createObjectURL(blob);const a=document.createElement("a");a.href=u;a.download="acreage-compare-"+(LATEST||"export")+".csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);toast("Exported comparison CSV");return}
+});
 document.addEventListener("keydown",e=>{const b=e.target.closest(".af-cmp-pill[data-c]");if(b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.stopPropagation();toggleCmp(String(b.dataset.c))}});
 function renderCompare(){
   const xs=CMP.map(i=>byId[i]).filter(Boolean);
-  if(xs.length<2){$("cmp").innerHTML=`<div class="empty-row">${xs.length?"You have picked 1 block ("+esc(xs[0].sub)+" "+xs[0].s+"). Open another and tap <b>+ Compare</b>.":"Tap <b>+ Compare</b> on any 2 or 3 blocks to see them side by side."}<p><a class="btn cmp-go" href="search.html">Find blocks</a></p></div>`;return}
+  if(xs.length<2){$("cmp").innerHTML=`<div class="empty-row">${xs.length?"You have picked 1 block ("+esc(xs[0].sub)+" "+xs[0].s+"). Tap <b>+ Compare</b> on 1 or 2 more blocks to compare side by side.":"Tap <b>+ Compare</b> on up to 3 blocks to inspect prices, catches, water, hazards & notes saved on this device side by side."}<div class="af-cmp-empty-acts"><button type="button" class="btn" id="afLoadTop3">Compare top 3 Standouts</button><a class="btn ghost cmp-go" href="search.html">Find blocks</a></div></div>`;syncMobBar();return}
   const g=x=>x.gx||{},yn=v=>v?'<span class="yes">Yes</span>':'<span class="no">No</span>';
-  const rowsC=[["Asking",x=>x.p?short(x.p):"–"],["Likely sale",x=>x.fair?short(x.fair):"–"],["Open offer at",x=>x.offer?short(x.offer):"–"],["Walk away above",x=>x.walk?short(x.walk):"–"],
-    ["Size",x=>acres(x.a)],[UNIT==="ha"?"Per hectare":"Per acre",x=>x.ppa?perArea(x.ppa):"–"],["Growth score",x=>x.gs==null?"–":`<b>${x.gs}</b>/100`],["Ticks must-haves",x=>yn(x.gok)],["Standout",x=>yn(x.gstar)],
-    ["Price verdict",x=>x.rough&&vkey(x)==="none"?"Rough price only":VN[vkey(x)]],["Read the catch first",x=>{const fl=(x.flags||[]).map(k=>FLAG[k]||k);return x._catch||fl.length?esc([x._catch?"Checked ad catch":"",...fl].filter(Boolean).join(" · ")):"No major catches flagged"}],["Growth path",x=>g(x).path&&g(x).path.length?esc(g(x).path[0].split(":")[0]):"–"],
-    ["Nearest city",x=>g(x).city?`${esc(g(x).city[0])} ${g(x).city[1]} min`:"–"],["Holiday area",x=>g(x).hol?`${esc(g(x).hol[0])} ${g(x).hol[1]} min`:"–"],["Town",x=>g(x).town?`${esc(g(x).town[0])} ${g(x).town[1]} min`:"–"],
-    ["Water",x=>{const f=x.feats||[];return f.includes("creek")||f.includes("river")||g(x).mapcreek?"Creek or river":f.includes("dam")||f.includes("bore")?"Dam or bore":"–"}],
-    ["Rain a year",x=>x.rain?x.rain+" mm":"–"],["Risks",x=>{const c=x.chk||{},r=[...(g(x).bad||[]),c.flood&&"mapped flood area",c.fire&&"bushfire prone",c.veg&&"protected vegetation",c.burnt&&"burnt recently",c.scl&&"strategic cropping land"].filter(Boolean);return r.length?esc([...new Set(r)].join(", ")):"None found"}],["Listing age",x=>agePill(x)],
-    ["Price cuts",x=>x.cuts||0]];
-  $("cmp").innerHTML=`<div class="bp-bar"><button type="button" class="back" onclick="history.length>1?history.back():location.hash='home'">Back</button><div class="af-unit" role="group" aria-label="Area units"><button type="button" data-unit="ac" aria-pressed="${UNIT==="ac"}">Acres</button><button type="button" data-unit="ha" aria-pressed="${UNIT==="ha"}">Hectares</button></div></div>
-   <div class="tablewrap cmpt"><table><thead><tr><th></th>${xs.map(x=>`<th><a href="#${blockKey(x)}">${esc(x.sub)} ${x.s}</a><button type="button" class="more" data-c="${esc(x.id)}">Remove</button></th>`).join("")}</tr></thead>
-   <tbody>${rowsC.map(([t,f])=>`<tr><td>${t}</td>${xs.map(x=>`<td>${f(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
+  const ppas=xs.filter(x=>x.ppa>0).map(x=>x.ppa),bestPpa=ppas.length?Math.min(...ppas):null;
+  const gss=xs.filter(x=>x.gs!=null).map(x=>x.gs),bestGs=gss.length?Math.max(...gss):null;
+  const rowsC=[
+    ["Asking",x=>x.p?`<b>${short(x.p)}</b>`:"–"],
+    ["Likely sale",x=>x.fair?short(x.fair):"–"],
+    ["Open offer / Walk",x=>x.offer||x.walk?`${x.offer?short(x.offer):"–"} / ${x.walk?short(x.walk):"–"}`:"–"],
+    ["Size",x=>acres(x.a)],
+    [UNIT==="ha"?"Per hectare":"Per acre",x=>x.ppa?perArea(x.ppa)+(bestPpa&&x.ppa===bestPpa?`<span class="af-cmp-win">★ Lowest</span>`:""):"–"],
+    ["Growth score",x=>x.gs==null?"–":`<b>${x.gs}</b>/100`+(bestGs!=null&&x.gs===bestGs?`<span class="af-cmp-win">★ Top</span>`:"")],
+    ["Ticks must-haves",x=>yn(x.gok)],
+    ["Price verdict",x=>x.rough&&vkey(x)==="none"?"Rough price only":VN[vkey(x)]],
+    ["Read the catch first",x=>{const fl=(x.flags||[]).map(k=>FLAG[k]||k);return x._catch||fl.length?`<span class="pill v-over">${esc([x._catch?"Checked ad catch":"",...fl].filter(Boolean).join(" · "))}</span>`:'<span class="yes">No major catches flagged</span>'}],
+    ["Water / Dam / Creek",x=>{const f=x.feats||[];return f.includes("creek")||f.includes("river")||g(x).mapcreek?"Creek or river":f.includes("dam")||f.includes("bore")?"Dam or bore":"Not listed"}],
+    ["Road & Dwellings",x=>{const f=x.feats||[];return (f.includes("bitumen")?"Sealed road":"Not stated — check")+" · "+(x.house?"Has house":"Bare land")}],
+    ["Town / City drive",x=>[g(x).town?`${esc(g(x).town[0])} ${g(x).town[1]}m`:"",g(x).city?`${esc(g(x).city[0])} ${g(x).city[1]}m`:""].filter(Boolean).join(" · ")||"–"],
+    ["Rain a year",x=>x.rain?x.rain+" mm":"–"],
+    ["Mapped hazards",x=>{const c=x.chk||{},r=[...(g(x).bad||[]),c.flood&&"flood area",c.fire&&"bushfire prone",c.veg&&"protected veg",c.burnt&&"burnt recently"].filter(Boolean);return r.length?esc([...new Set(r)].join(", ")):"None flagged"}],
+    ["Spatial deep-links",x=>window.L5&&L5.spatialLinksHtml?L5.spatialLinksHtml(x,false):"–"],
+    ["Listing age",x=>agePill(x)],
+    ["Notes (saved on this device)",x=>`<textarea class="af-cmp-note" data-af-note="${esc(x.id)}" placeholder="Notes saved on this device (gate access, dam level, mobile signal)...">${esc(AF_NOTES[x.id]||"")}</textarea>`]
+  ];
+  $("cmp").innerHTML=`<div class="af-cmp-bar"><button type="button" class="back" onclick="history.length>1?history.back():location.hash='home'">Back</button><div class="af-unit" role="group" aria-label="Area units"><button type="button" data-unit="ac" aria-pressed="${UNIT==="ac"}">Acres</button><button type="button" data-unit="ha" aria-pressed="${UNIT==="ha"}">Hectares</button></div><span class="af-idb-pill">Saved on this device</span><button type="button" class="btn ghost" id="afCmpCsv">Export CSV</button><button type="button" class="btn ghost" id="afCmpClear">Clear</button></div>
+   <div class="tablewrap cmpt"><table><thead><tr><th>Compare (${xs.length}/3)</th>${xs.map(x=>`<th><a href="#${blockKey(x)}">${esc(x.sub)} ${x.s}</a><button type="button" class="more" data-c="${esc(x.id)}">Remove</button></th>`).join("")}</tr></thead>
+   <tbody>${rowsC.map(([t,f])=>`<tr><td>${t}</td>${xs.map(x=>`<td>${f(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  syncMobBar()}
 window.addEventListener("hashchange",()=>{if(curView==="compare")renderCompare();drawCmpBar()});
 if(curView==="compare")renderCompare();
 
@@ -4050,11 +4356,11 @@ function renderSaved(){
   $("watchList").innerHTML=ids.length?ids.map(i=>{const x=byId[i],w=WATCH[i];
     if(!x)return `<div class="ri"><span class="gsb">–</span><span class="ri-main"><span class="ri-t">A block you saved is no longer listed</span><span class="ri-s">It has probably sold.</span></span><button type="button" class="watch" data-w="${esc(i)}" aria-pressed="true">Remove</button></div>`;
     const ch=x.p&&w.p&&x.p!==w.p?`<b>Price ${x.p<w.p?"dropped":"went up"}:</b> ${short(w.p)} → ${short(x.p)} since you saved it on ${esc(w.d)}.`:"";
-    return `<div>${row(x,ch)}<input type="text" class="af-note-in" data-af-note="${esc(i)}" value="${esc(AF_NOTES[i]||"")}" placeholder="Offline rural inspection note (road access, dam level, phone reception...)"></div>`}).join("")
+    return `<div>${row(x,ch)}<input type="text" class="af-note-in" data-af-note="${esc(i)}" value="${esc(AF_NOTES[i]||"")}" placeholder="Note saved on this device (road access, dam level, phone reception...)"></div>`}).join("")
     :`<div class="empty-row">Nothing saved yet. Open any block and tap ☆ Save to keep an eye on its price.</div>`;
   renderHome();savedCharts(ids);try{savedRead()}catch(e){}
 }
-document.addEventListener("change",e=>{const inp=e.target.closest("[data-af-note]");if(!inp)return;AF_NOTES[inp.dataset.afNote]=inp.value;saveWatch();toast("Inspection note saved offline")});
+document.addEventListener("change",e=>{const inp=e.target.closest("[data-af-note]");if(!inp)return;AF_NOTES[inp.dataset.afNote]=inp.value;saveWatch();toast("Note saved on this device")});
 if($("afCsvBtn"))$("afCsvBtn").onclick=()=>{
   const ids=Object.keys(WATCH);if(!ids.length){toast("No saved blocks to export yet");return}
   const c=v=>{const s=String(v==null?"":v);return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
@@ -4115,6 +4421,7 @@ function ddBrief(x){
     links.push(["NSW Planning Portal (NSW Checks)","https://www.planningportal.nsw.gov.au/spatialviewer/",0]);
   }
   if(typeof x.lat==="number"&&isFinite(x.lat)&&typeof x.lng==="number"&&isFinite(x.lng)){
+    links.push(["Google Earth 3D",`https://earth.google.com/web/@${x.lat.toFixed(5)},${x.lng.toFixed(5)},800a,1800d,35y,0h,0t,0r`,1]);
     links.push(["Google Maps Satellite Pin",`https://www.google.com/maps/search/?api=1&query=${x.lat},${x.lng}`,1]);
   }
   const ddItems=[
@@ -4185,7 +4492,7 @@ function blockPage(x){
   const name=(x.addr||"").replace(/,?\s*(QLD|NSW|VIC|SA|WA|TAS|NT)\s*\d{4}$/,"")||x.sub;
   const pills=[x.gstar?'<span class="pill star">★ Standout</span>':x.gok?'<span class="pill v-great">Ticks your must-haves</span>':'<span class="pill v-none">Misses a must-have</span>',
     `<span class="pill v-${vk}">${x.rough&&vk==="none"?"Rough price only":VN[vk]}</span>`,`<span class="pill st">${x.s}</span>`,(g.path&&g.path.length)?'<span class="pill star">Growth path</span>':"",(isNew(x)||newSince(x))?'<span class="pill v-great">New</span>':"",x.drop?`<span class="pill v-high">Cut ${short(x.drop[0])} → ${short(x.drop[1])}</span>`:""].join("");
-  const kf=[["Size",acres(x.a)],["Likely sale",x.fair?short(x.fair):"–"],["Per acre",x.ppa?money(x.ppa):"–"],["Offer from",x.offer?short(x.offer):"–"],["Walk away",x.walk?short(x.walk):"–"],["For sale",x.dom!=null?(x.dom<45?x.dom+" days":Math.round(x.dom/30.4)+" mths"):"–"]]
+  const kf=[["Size",acres(x.a)],["Likely sale",x.fair?short(x.fair):"–"],[UNIT==="ha"?"Per hectare":"Per acre",x.ppa?perArea(x.ppa).replace(/\/(ac|ha)$/,""):"–"],["Offer from",x.offer?short(x.offer):"–"],["Walk away",x.walk?short(x.walk):"–"],["For sale",x.dom!=null?(x.dom<45?x.dom+" days":Math.round(x.dom/30.4)+" mths"):"–"]]
     .map(([a,b])=>`<div><small>${a}</small><span>${b}</span></div>`).join("");
   const take=t?`<div class="take"><b>${esc(t.head.replace(/^[^A-Za-z]+/,""))}</b>${t.good.length?`<div class="minis">${t.good.slice(0,5).map(s=>`<span class="mini">${esc(s)}</span>`).join("")}</div>`:""}${t.bad.length?`<div class="minis">${t.bad.slice(0,5).map(s=>`<span class="mini bad">${esc(s)}</span>`).join("")}</div>`:""}</div>`:"";
   // growth
@@ -4440,7 +4747,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";")
 const h=$("h4"),m=$("m4"),c=$("c4");let k=1,mx=0,my=0,W=0,placed=[],near=null;
 function layout(){
   W=h.clientWidth;if(!W)return false;const ph=W<=760;
-  const mw=ph?W*1.04:W<1000?Math.min(W*.86,680):Math.min(W*.86,(h.clientHeight-74)*43.75/35.4);mx=ph?-W*.02:W-mw-Math.max(0,(W-mw)*.08);my=ph?2:8;
+  const mw=ph?W*1.04:W<1000?Math.min(W*.80,600):Math.min(W*.86,(h.clientHeight-74)*43.75/35.4);mx=ph?-W*.02:W-mw-Math.max(0,(W-mw)*.08);my=ph?2:8;
   Object.assign(m.style,{width:mw+"px",left:mx+"px",top:my+"px"});k=mw/DEG;
   const dp=Math.max(2,devicePixelRatio||1),H=mw*1580/1920;c.width=mw*dp;c.height=H*dp;const g=c.getContext("2d");g.setTransform(dp,0,0,dp,0,0);
   /* every block gets its own spot on a fine honeycomb, so the crowded east coast reads as a texture instead of a white crust */
@@ -4462,14 +4769,20 @@ function pins(){
   // left label for the most western block, bottom right for the most southern, so the lines don't cross
   if(ph)pick.length=Math.min(2,pick.length);pick.sort((a,b)=>a.lng-b.lng);if(!ph&&pick[2]&&pick[2].lat<pick[1].lat)pick.push(pick.splice(1,1)[0]);
   /* labels sit in open sea, each in the free spot nearest its own block, so no line runs across the country */
-  const H4=h.clientHeight,X=g=>(g-L0)*k+mx,Y=t=>(-9-t)*k+my,wb=h.querySelector(".words4").getBoundingClientRect(),hb=h.getBoundingClientRect(),nb=h.querySelector(".note4"),nt=nb?nb.getBoundingClientRect().top-hb.top:1e9,
-    BW=212,sea=[[127,-34.6],[131.5,-36.2],[134,-38.2],[137,-39.5],[147.4,-37.9],[151.6,-34.5],[154.3,-29],[153.6,-24],[149.5,-17.5],[146.6,-13],[138.2,-11],[119,-15.5],[112,-20],[108.5,-28],[122,-37.5],[150,-41.5]].map(([g,t])=>[Math.max(8,Math.min(X(g),W-BW-10)),Math.max(84,Math.min(Y(t),H4-70,nt-72))]).filter(([x,y])=>!(x<wb.right-hb.left+14&&x+BW>wb.left-hb.left-14&&y+62>wb.top-hb.top-14));
-  const at=ph?[[W*.04,188],[W*.56,126]]:[[W*.36,H4*.17],[W*.85,H4*(W<1300?.52:.7)],[W*.7,H4*.13]];
+  const H4=h.clientHeight,X=g=>(g-L0)*k+mx,Y=t=>(-9-t)*k+my,wb=h.querySelector(".words4").getBoundingClientRect(),hb=h.getBoundingClientRect(),nb=h.querySelector(".note4"),nt=nb&&nb.offsetHeight?nb.getBoundingClientRect().top-hb.top:H4-12,
+    wbTop=wb.top-hb.top,wbLeft=wb.left-hb.left,wbRight=wb.right-hb.left,
+    BW=242,sea=[[127,-34.6],[131.5,-36.2],[134,-38.2],[137,-39.5],[147.4,-37.9],[151.6,-34.5],[154.3,-29],[153.6,-24],[149.5,-17.5],[146.6,-13],[138.2,-11],[119,-15.5],[112,-20],[108.5,-28],[122,-37.5],[150,-41.5]].map(([g,t])=>[Math.max(10,Math.min(X(g),W-BW-12)),Math.max(24,Math.min(Y(t),H4-76,nt-76))]).filter(([x,y])=>!(x<wbRight+14&&x+BW>wbLeft-14&&y+68>wbTop-14));
+  const at=ph?[[W*.04,174],[W*.54,108]]:[[W*.36,H4*.17],[W*.82,H4*(W<1300?.52:.68)],[W*.68,H4*.13]];
   if(!ph){const P=pick.map(x=>[X(x.lng),Y(x.lat)]),hit=(q,p)=>p[0]>q[0]-14&&p[0]<q[0]+BW+14&&p[1]>q[1]-14&&p[1]<q[1]+72;let best=[1e9,null];
     const go=(i,u,d)=>{if(d>=best[0])return;if(i===P.length){best=[d,u];return}sea.forEach(q=>{if(hit(q,P[i])||u.some(v=>Math.abs(v[0]-q[0])<BW+10&&Math.abs(v[1]-q[1])<72))return;const cx=Math.max(q[0],Math.min(P[i][0],q[0]+BW)),cy=Math.max(q[1],Math.min(P[i][1],q[1]+58));go(i+1,[...u,q],d+Math.hypot(cx-P[i][0],cy-P[i][1])+(P.some((p,j)=>j!==i&&hit(q,p))?400:0))})};
     go(0,[],0);if(best[1])best[1].forEach((q,i)=>at[i]=q)}
-  pick.forEach((x,i)=>{if(!at[i])return;const a=document.createElement("a");a.className="pin4";a.href="#"+key(x);a.innerHTML=`<b>${money(x.p)}</b>${esc(x.sub)} ${x.s}${ph?"":", "+Math.round(x.a)+" acres"}`;box.append(a);
-    const w=a.offsetWidth,ht=a.offsetHeight,ax=Math.min(at[i][0],W-w-10),ay=at[i][1];a.style.left=ax+"px";a.style.top=ay+"px";
+  const fmtArea=a=>{const ha=localStorage.getItem("af-unit")==="ha";const v=ha?a*0.40468564224:a;return Math.round(v).toLocaleString("en-AU")+(ha?" ha":" acres")};
+  pick.forEach((x,i)=>{if(!at[i])return;const a=document.createElement("a");a.className="pin4";a.href="#"+key(x);a.innerHTML=`<b>${money(x.p)}</b>${esc(x.sub)} ${x.s}${ph?"":", "+fmtArea(x.a)}`;a.style.left="0px";a.style.top="0px";box.append(a);
+    const r=a.getBoundingClientRect(),w=Math.ceil(r.width||a.offsetWidth),ht=Math.ceil(r.height||a.offsetHeight);
+    let ax=Math.max(10,Math.min(at[i][0],W-w-12));
+    let ay=Math.max(10,Math.min(at[i][1],H4-ht-12,nt-ht-10));
+    if(ax<wbRight+10&&ax+w>wbLeft-10&&ay+ht>wbTop-10)ay=Math.max(10,wbTop-ht-12);
+    a.style.left=ax+"px";a.style.top=ay+"px";
     const px=(x.lng-L0)*k+mx,py=(-9-x.lat)*k+my,cx=Math.max(ax,Math.min(px,ax+w)),cy=Math.max(ay,Math.min(py,ay+ht));sv+=`<path d="M${cx} ${cy}L${px} ${py}"/><circle cx="${px}" cy="${py}" r="${ph?5:8}"/>`});
   svg.innerHTML=sv+(near?`<ellipse cx="${(near.t.lng-L0)*k+mx}" cy="${(-9-near.t.lat)*k+my}" rx="${near.km/111.32/Math.cos(near.t.lat*Math.PI/180)*k}" ry="${near.km/111.2*k}"/><circle cx="${(near.t.lng-L0)*k+mx}" cy="${(-9-near.t.lat)*k+my}" r="${ph?4:6}"/>`:"");h.classList.toggle("near4",!!near)}
 h.addEventListener("pointermove",e=>{const t=$("tip4"),b=h.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let hit=null,d=9;
@@ -4485,8 +4798,8 @@ h.addEventListener("click",e=>{if(e.target.closest(".words4,.pin4,a,button")||e.
     go.textContent=n==null||(!t&&!top)?"Find blocks":n?`Show ${n.toLocaleString("en-AU")} block${n===1?"":"s"}`:"None this close";if(W)layout()};
   const soon=()=>{if(!raf)raf=requestAnimationFrame(upd)};
   i.addEventListener("input",()=>{own=true;kk=+i.value;soon()});q.addEventListener("input",soon);q.addEventListener("change",soon);q.addEventListener("focus",X.fillTowns);top$.addEventListener("change",soon);upd()})();
-let lastW=0;new ResizeObserver(()=>{if(h.clientWidth&&h.clientWidth!==lastW){lastW=h.clientWidth;layout()}}).observe(h);
-if(document.fonts)document.fonts.ready.then(()=>{if(h.clientWidth)pins()});
+let lastW=0,lastH=0;new ResizeObserver(()=>{if(h.clientWidth&&(h.clientWidth!==lastW||h.clientHeight!==lastH)){lastW=h.clientWidth;lastH=h.clientHeight;layout()}}).observe(h);
+if(document.fonts)document.fonts.ready.then(()=>{if(h.clientWidth)requestAnimationFrame(()=>pins())});
 /* the satellite map beside the picks: rest on a block and the map goes there */
 const LF=window.leaflet,el=$("hFly");let fm=null,mark=null;
 function ensure(){if(fm||!LF||!el||!el.offsetWidth)return fm;fm=LF.map(el,{zoomControl:false,scrollWheelZoom:false,minZoom:3,maxZoom:15});fm.attributionControl.setPrefix(false);
@@ -4495,7 +4808,8 @@ function ensure(){if(fm||!LF||!el||!el.offsetWidth)return fm;fm=LF.map(el,{zoomC
 function show(x,move){if(!x||!x.lat||!ensure())return;const z=x.approx?11:x.a<300?14:x.a<1500?13:12;
   if(mark)mark.remove();mark=x.approx?LF.circle([x.lat,x.lng],{radius:3000,color:"#fbeed3",weight:3,dashArray:"8 7",fill:false}):LF.circleMarker([x.lat,x.lng],{radius:13,color:"#fbeed3",weight:4,fillColor:"#c93f1c",fillOpacity:1});mark.addTo(fm);
   if(move&&!matchMedia("(prefers-reduced-motion:reduce)").matches)fm.flyTo([x.lat,x.lng],z,{duration:1.4});else fm.setView([x.lat,x.lng],z);
-  const cap=$("hFlyCap");cap.href="#"+key(x);cap.innerHTML=`<b>${x.p?money(x.p):"Ask"}</b><span><strong>${esc(x.sub)} ${x.s}</strong>${Math.round(x.a).toLocaleString("en-AU")} acres${x.approx?", area shown":""}</span><i>See this block</i>`;cur=String(x.id)}
+  const cap=$("hFlyCap");const isHa=localStorage.getItem("af-unit")==="ha",av=isHa?x.a*0.40468564224:x.a;cap.href="#"+key(x);cap.innerHTML=`<b>${x.p?money(x.p):"Ask"}</b><span><strong>${esc(x.sub)} ${x.s}</strong>${Math.round(av).toLocaleString("en-AU")}${isHa?" ha":" acres"}${x.approx?", area shown":""}</span><i>See this block</i>`;cur=String(x.id)}
+window.addEventListener("af-unit-change",()=>{if(W)pins();if(cur&&byId[cur])show(byId[cur],false)});
 let cur=null;
 const idOf=a=>{const hsh=a.getAttribute("href").slice(1);return D.listings.find(x=>key(x)===hsh)};
 const box=$("hPicks");
