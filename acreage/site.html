@@ -2653,7 +2653,7 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
         <div class="rg" id="hRange"></div>
         <button type="submit" id="go4">Find blocks</button>
       </form>
-      <div class="mx-ctas"><a class="mx-btn" href="#search" data-preset="star">See top picks</a><a class="mx-btn line" href="#search" data-preset="all">Browse every block</a><a class="mx-btn line app-only-web" href="https://zeus4127.github.io/acreage-finder/AcreageFinder.apk" rel="noopener">Get the Android app</a></div>
+      <div class="mx-ctas"><a class="mx-btn" href="#search" data-preset="star">See top picks</a><a class="mx-btn line" href="#search" data-preset="all">Browse every block</a><a class="mx-btn line app-only-web" href="#more" data-sec="more:app">Android app (paused)</a></div>
     </div>
     <p class="note4"><span class="mx-live"><i class="mx-dot"></i>Scanned today<span class="mx-st"> · QLD · NSW · VIC · SA · WA · TAS · NT</span></span><span>Photo: NASA, sea recoloured</span></p>
   </div>
@@ -2682,7 +2682,7 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
   </div>
 
   <div class="mx-sec hc ph-off" id="hChanged"><div class="sec"><h3>What changed</h3><a href="#insights">Market pulse</a></div><div class="hc-row"><div class="tiles" id="hTiles"></div><a class="pulse-mini" id="hPulse" href="#insights" hidden></a></div></div>
-<div class="mx-util bleed"><div class="mx-w"><span><i class="mx-dot"></i>Updated every morning · <b id="uCount">every rural block in Australia</b></span><span class="mx-ul"><a class="app-only-web" href="https://zeus4127.github.io/acreage-finder/AcreageFinder.apk" rel="noopener">Get the Android app</a><a href="#insights" data-sec="insights:pulse">Market pulse</a><a href="#saved" data-sec="saved::rulesBox">My rules</a><a href="#more" data-sec="more:check">Check a listing</a></span></div></div>
+<div class="mx-util bleed"><div class="mx-w"><span><i class="mx-dot"></i>Updated every morning · <b id="uCount">every rural block in Australia</b></span><span class="mx-ul"><a class="app-only-web" href="#more" data-sec="more:app">Android app (paused)</a><a href="#insights" data-sec="insights:pulse">Market pulse</a><a href="#saved" data-sec="saved::rulesBox">My rules</a><a href="#more" data-sec="more:check">Check a listing</a></span></div></div>
     </section>
 
 <!-- SEARCH: one place to find any block. Quick filters up top, more filters behind a button, compact rows. -->
@@ -2837,9 +2837,8 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
     <li>Domain and realestate.com.au rural sections block automatic scanning. Use the "Check a listing" tab for anything you find there.</li>
     <li>Council sales of land for unpaid rates (Walgett and Central Darling in NSW run these).</li>
     <li>Trust for Nature (VIC) and the NSW Biodiversity Conservation Trust sell covenanted bush below market.</li></ul></div></div>
-  <div class="ptab app-only-web" data-ptp="app" role="tabpanel" hidden>  <div class="panel getapp app-only-web" id="appBox"><div><h3>Get the Android app</h3><p class="what">The same finder on your phone, with alerts for new blocks that match your rules. It updates itself with new listings every day.</p>
-    <ol class="plain"><li>Tap <b>Download the app</b> on your Android phone.</li><li>Open the downloaded file. If your phone asks, allow installs from your browser.</li><li>Open Acreage Finder. To update later, download it again and install over the top.</li></ol></div>
-    <a class="mx-btn" href="https://zeus4127.github.io/acreage-finder/AcreageFinder.apk" rel="noopener">Download the app</a><p class="what" style="font-size:16px">Android only, free. iPhone: use this website, or add it to your home screen from Safari's Share menu.</p></div>
+  <div class="ptab app-only-web" data-ptp="app" role="tabpanel" hidden>  <div class="panel getapp app-only-web" id="appBox"><div><h3>Android app download paused</h3><p class="what">The old Android app download is paused while a corrected version is being prepared. Use this website in your phone browser in the meantime — it has every block, map and daily update.</p></div>
+    <p class="what" style="font-size:16px">Tip: add this website to your phone home screen from Chrome (Android) or Safari Share menu (iPhone).</p></div>
 </div>
 </section>
 
@@ -2928,7 +2927,7 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
 <footer class="mx-foot bleed"><div class="mx-w mx-fg">
   <div><b class="mx-fb"><span class="logo" aria-hidden="true"></span>Acreage Finder</b><p>Every rural block of 10 acres and up in Australia, scored for growth and priced against real sales. Updated every morning.</p><p><a class="mx-cred" href="#how" data-sec="how:data">Photo credits</a></p><button type="button" class="mx-menu" aria-expanded="false">Show the site menu</button></div>
   <div><h4>Find</h4><ul><li><a href="#search" data-preset="star">Standouts</a></li><li><a href="#search" data-preset="path">Growth path</a></li><li><a href="#search" data-preset="ok">Must-haves</a></li><li><a href="#search" data-preset="great">Great deals</a></li></ul></div>
-  <div><h4>Learn</h4><ul><li><a href="#insights" data-sec="insights:pulse">Market pulse</a></li><li><a href="#insights" data-sec="insights:growth">Growth by area</a></li><li><a href="#more" data-sec="more:buy">Before you buy</a></li><li><a href="#more" data-sec="more:check">Check any listing</a></li><li><a href="#more" data-dopt aria-expanded="false">Colours and style</a></li><li><a href="#how">How it works</a></li><li class="app-only-web"><a href="https://zeus4127.github.io/acreage-finder/AcreageFinder.apk" rel="noopener">Android app</a></li></ul></div>
+  <div><h4>Learn</h4><ul><li><a href="#insights" data-sec="insights:pulse">Market pulse</a></li><li><a href="#insights" data-sec="insights:growth">Growth by area</a></li><li><a href="#more" data-sec="more:buy">Before you buy</a></li><li><a href="#more" data-sec="more:check">Check any listing</a></li><li><a href="#more" data-dopt aria-expanded="false">Colours and style</a></li><li><a href="#how">How it works</a></li><li class="app-only-web"><a href="#more" data-sec="more:app">Android app (paused)</a></li></ul></div>
   <div><h4>Your land</h4><ul><li><a href="#saved">Saved blocks</a></li><li><a href="#saved" data-sec="saved::rulesBox">My rules and alerts</a></li><li><a href="#compare">Compare blocks</a></li></ul></div>
   <p class="mx-legal">Not financial advice. Prices and scores are estimates from public data: check with the agent, the council and a valuer before you buy. Photos: CSIRO and Wikimedia Commons, free licences. Pictures from above: Esri World Imagery (Esri, Maxar, Earthstar Geographics), with EOxCloudless (cloudless.eox.at) by EOX (modified Copernicus Sentinel data 2016, CC BY 4.0) fallback. Home map: NASA.</p>
 </div></footer>
