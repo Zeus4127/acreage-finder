@@ -21,9 +21,10 @@ else
 fi
 # The website is built from site.html (acreage.html is the phone app's page). A site that fails its check is never published.
 NEW="$(mktemp -d)"; trap 'rm -rf "$NEW"' EXIT
-python3 -I build_site.py "$NEW" && node checks/check_site.js "$NEW" || { echo "SITE: check failed; the last good website stays up"; exit 1; }
+python3 -I sync_shared.py --check && python3 -I build_site.py "$NEW" && python3 -I public_clean.py --check "$NEW" && python3 -I checks/check_list.py "$NEW" && node checks/check_site.js "$NEW" && node checks/check_hazards.js "$NEW" || { echo "SITE: check failed; the last good website stays up"; exit 1; }
 mkdir -p "$WT/media"; cp "$NEW"/*.html "$NEW"/*.js "$NEW"/*.json "$WT/"; cp "$NEW"/media/* "$WT/media/"
-[ -s android/out/AcreageFinder.apk ] && cp android/out/AcreageFinder.apk "$WT/AcreageFinder.apk"   # the app download link on the site
+# Old Android APK stays off the public website.
+rm -f "$WT/AcreageFinder.apk" "$WT/CLAUDE.md" "$WT/HANDOVER.md"
 touch "$WT/.nojekyll"
 cd "$WT"
 git add -A

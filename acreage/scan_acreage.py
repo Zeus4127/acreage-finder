@@ -95,7 +95,7 @@ def several_prices(t):
 
 # Agents' phone numbers and email addresses are kept out of every saved and public file, and so is the ads' own
 # wording: only what the finder reads from an ad (features, catches, how many titles) is kept.
-# Sources that forbid reuse stay permanently excluded (Ryan's rule, 26 Dec 2026).
+# Sources that forbid reuse stay permanently excluded.
 USE_LEGACY_PORTAL = False
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 # "Contact NAME", "Contact - NAME", "SOLD by NAME", "Contact Agent NAME", "Call NAME or NAME": a person's name in the price words.
@@ -108,8 +108,22 @@ owner owners selling seller sellers enquiries enquiry enquire inquiries inquiry 
 immediately details detail info information offer offers offering auction tender private sale negotiation expressions eoi set
 date buyers buyer interested welcome welcomed direct anytime early soon please first more viewing inspection inspections
 agents' property land farm acres ac ha with without and or only or & guide range plus from over under contract sold leased
-team sales real estate rural first national elders harcourts ray white ljhooker hooker nutrien landmark
-sheep cattle horses horse goats stock livestock house home shed sheds water power views dam dams creek river bore fencing yards""".split())
+team sales sheep cattle horses horse goats stock livestock house home shed sheds water power views dam dams creek river bore fencing yards""".split())
+AGENCY_PT_RE = re.compile(
+    r"\b(?:ray\s+white|nutrien\s+harcourts|nutrien\s+ag|l\.?j\.?\s*hooker|first\s+national"
+    r"|raine\s*(?:&|and)\s*horne|century\s*21|re\s*/\s*max|belle\s+property|sotheby'?s|one\s+agency"
+    r"|stockdale\s*(?:&|and)\s*leggo|barry\s+plant|jellis\s+craig|hocking\s*stuart"
+    r"|richardson\s*(?:&|and)\s*wrench|marshall\s+white|kay\s*(?:&|and)\s*burton|rt\s+edgar"
+    r"|laing\s*\+?\s*simmons|inglis\s+rural|webster\s+nolan|knight\s+frank"
+    r"|prd\s+(?:real\s+estate|nationwide)|professionals\s+real\s+estate|stone\s+real\s+estate"
+    r"|landmark\s+(?:harcourts|rural|real\s+estate)|ruralco\s+property|colliers\s+international"
+    r"|biggin\s*(?:&|and)\s*scott|nelson\s+alexander|starr\s+partners|place\s+estate\s+agents"
+    r"|image\s+property|buxton\s+real\s+estate|meares\s*(?:&|and)\s*associates|mcculloch\s+agencies"
+    r"|davidson\s+cameron|garry\s+nash|paine\s*(?:&|and)\s*coates|burgess\s+rawson"
+    r"|real\s+estate|estate\s+agents?|pty\.?\s*ltd\.?|elders|harcourts|nutrien|mcgrath"
+    r"|colliers|cbre|savills|ruralco|dijones|woodards|fletchers|bresicwhitney|ljhooker|landmark|realty)\b",
+    re.I,
+)
 SLASH_PAIR = re.compile(r"([/|]\s*)([A-Z][a-z'’-]+)\s+(?:&|and)\s+([A-Z][a-z'’-]+)(\s+[A-Z]{2,4})?\s*$")
 def _named(m):
     key, sep, ag, run = m.group(1), m.group(2), m.group(3) or "", m.group(4)
@@ -123,11 +137,13 @@ def _named(m):
     rest = run.split(None, i)[i] if i < len(words) else ""
     return key + (" " if sep.strip() else sep) + ("AGENT" if key.isupper() else "agent") + (" " + rest if rest else "")
 def strip_contacts(t):
-    """The same words without phone numbers, email addresses or a person's name ("Contact NAME" becomes "Contact agent")."""
+    """The same words without phone numbers, email addresses, agency names or a person's name ("Contact NAME" becomes "Contact agent")."""
     if not t: return t
     u = EMAIL.sub(" ", PHONE.sub(" ", t))
     u = NAMED.sub(_named, u)
     u = SLASH_PAIR.sub(lambda m: m.group(1) + "agent" if not ({m.group(2).lower(), m.group(3).lower()} & NOT_NAME) else m.group(0), u)
+    u = AGENCY_PT_RE.sub(" ", u)
+    u = re.sub(r"\s*[-–—|/,:;]+\s*$", "", u)
     return t if u == t else re.sub(r"\s+([.,])", r"\1", re.sub(r"\s{2,}", " ", u)).strip()
 
 TITLES = re.compile(r"\b(two|three|four|[234])\s+(?:separate\s+|freehold\s+)?titles\b", re.I)
@@ -735,7 +751,7 @@ def fp_listings(rows):
         out.append({"id": "fp" + x["id"], "s": x["state"], "sub": sub.title() if sub.isupper() else sub, "addr": f"{addr} {x['state']} {pc}",
                     "pc": pc, "a": round(x["acres"], 1), "pt": pt, "p": parse_price(pt),
                     "uo": "under" in status or "under offer" in pt.lower() or "under contract" in pt.lower(),
-                    "ct": x.get("status") or "", "type": ty, "u": x["url"], "ag": "", "bed": x.get("bed") or 0,
+                    "ct": x.get("status") or "", "type": ty, "u": x["url"], "bed": x.get("bed") or 0,
                     "feats": feats, "flags": flags, "desc": "" if read else None, "nt": nt, "sold": "sold" in status,
                     "lat": x.get("lat"), "lng": x.get("lng"), "src": "fp"})
         have.setdefault(pc, []).append(x["acres"])
@@ -822,7 +838,7 @@ def main():
             "a": round(a, 1), "pt": html.unescape(c.get("priceText") or "").strip(), "p": parse_price(c.get("priceText")),
             "uo": bool(c.get("underOffer")) or "under offer" in (c.get("priceText") or "").lower() or "under contract" in (c.get("contractText") or "").lower() or bool(GONE_PT.search(html.unescape(c.get("priceText") or "").strip())),
             "ct": c.get("contractText") or "", "type": ", ".join(c.get("types") or []),
-            "u": c.get("url"), "ag": c.get("realestate") or "",
+            "u": c.get("url"),
             "bed": int(float((c.get("meta") or {}).get("bed") or 0)),
         })
     print(len(rows), "listings over", MIN_ACRES, "acres;", sum(1 for r in rows if r["p"]), "with a price")
@@ -927,8 +943,13 @@ def clean_sub(sub, st, cent):
 def finish(rows, scanned, keep_prev=True):
     try: cent = json.load(open(os.path.join(HERE, "suburb-centroids.json")))
     except Exception: cent = {}
-    try: catches = json.load(open(os.path.join(HERE, "catch-cache.json")))
-    except Exception: catches = {}
+    try:
+        if HERE not in sys.path:
+            sys.path.insert(0, HERE)
+        from scan_catches import load_cache as load_catch_cache
+        catches = load_catch_cache(os.path.join(HERE, "catch-cache.json"))
+    except Exception:
+        catches = {}
     for r in rows:
         ck = catches.get(str(r["id"]))
         if ck: r["chk"] = {k: v for k, v in ck.items() if k != "v" and v}
@@ -1116,9 +1137,16 @@ def finish(rows, scanned, keep_prev=True):
             "sold": [{k: x.get(k) for k in ("id", "sub", "s", "pc", "region", "a", "p", "house", "bush", "sold", "u", "lat", "lng", "src", "addr")} for x in sold
                      if x["a"] >= MIN_ACRES and (x.get("src") != "nsw" or x["id"] in used)],
             "listings": rows}
+    try:
+        if HERE not in sys.path:
+            sys.path.insert(0, HERE)
+        from public_clean import scrub_text as _scrub_public_text
+    except Exception:
+        _scrub_public_text = None
     for r in rows:
         if r.get("pt"): r["pt"] = strip_contacts(r["pt"])
         if r.get("ct"): r["ct"] = strip_contacts(r["ct"])
+        if r.get("addr") and _scrub_public_text: r["addr"] = _scrub_public_text(r["addr"], is_addr=True)
         if r.get("pt") and GONE_PT.search(r["pt"]):
             r["uo"] = True
             r.pop("v", None)
@@ -1130,7 +1158,7 @@ def finish(rows, scanned, keep_prev=True):
             r["mt_warn"] = 1
         else:
             r.pop("mt_warn", None)
-        if str(r["id"]).startswith("fp"): r["ag"] = ""
+        r.pop("ag", None)
     prev_ids = set()
     pth = os.path.join(HERE, "acreage-data.js")
     if os.path.exists(pth):

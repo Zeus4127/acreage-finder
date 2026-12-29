@@ -5,7 +5,9 @@
 set -u
 cd "$(dirname "$0")"
 OUT="${1:-acreage-finder.html}"; TRY="${OUT%.html}.try.html"; GOOD="${OUT%.html}.good.html"
+python3 -I sync_shared.py --check || { echo "RELEASE FAILED: shared core out of sync"; exit 1; }
 python3 -I build_page.py "$TRY" || { echo "RELEASE FAILED: page build"; exit 1; }
+python3 -I public_clean.py --check "$TRY" || { rm -f "$TRY"; echo "RELEASE FAILED: privacy/contact gate"; exit 1; }
 if python3 -I checks/check_data.py && node checks/check_page.js "$TRY"; then
   python3 -I checks/check_data.py --accept >/dev/null
   cp "$TRY" "$OUT"; cp "$TRY" "$GOOD"; rm -f "$TRY"
