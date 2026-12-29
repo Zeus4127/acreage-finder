@@ -1,6 +1,33 @@
 {
 "alerts": [
 {
+"id": "442487",
+"when": "2026-12-29T02:17+00:00",
+"title": "New block for your rules: Windellama NSW",
+"text": "40 acres, asking $295,000, Growth 46/100, likely sale $302,000",
+"url": "https://farmbuy.com/lot-149-fernleigh-close-windellama-nsw-2580-442487",
+"def": 0,
+"m": {
+"p": 295000.0,
+"a": 40.0,
+"tk": 43,
+"ck": 92,
+"rain": 600,
+"s": "NSW",
+"house": 0,
+"v": "great",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 0,
+"lots": 0,
+"gok": 0,
+"gs": 46,
+"star": 0
+}
+},
+{
 "id": "442350",
 "when": "2026-12-28T20:01+00:00",
 "title": "New block for your rules: St Arnaud VIC",
@@ -10558,5 +10585,5 @@
 }
 }
 ],
-"updated": "2026-12-28T20:01+00:00"
+"updated": "2026-12-29T02:17+00:00"
 }
