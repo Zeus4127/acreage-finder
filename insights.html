@@ -3056,9 +3056,10 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
     </div>
     <div class="checks">
       <label class="chk"><input type="checkbox" id="rWater"> Has water (creek, river, dam or bore)</label>
-      <label class="chk"><input type="checkbox" id="rNoFlood"> No mapped flood area (includes unchecked blocks)</label>
-      <label class="chk"><input type="checkbox" id="rNoVeg"> No protected vegetation (includes unchecked blocks)</label>
-      <label class="chk"><input type="checkbox" id="rNoFire"> Not bushfire prone (includes unchecked blocks)</label>
+      <label class="chk"><input type="checkbox" id="rNoFlood"> No mapped flood area</label>
+      <label class="chk"><input type="checkbox" id="rNoVeg"> No protected vegetation</label>
+      <label class="chk"><input type="checkbox" id="rNoFire"> Not bushfire prone</label>
+      <label class="chk" id="rIncUncheckedWrap"><input type="checkbox" id="rIncUnchecked"><span>Include blocks not checked yet <span id="rIncUncheckedCount"></span></span></label>
       <label class="chk"><input type="checkbox" id="rStay"> Short-stay income nearby</label>
       <label class="chk"><input type="checkbox" id="rSplit"> Could be split into lots</label>
       <label class="chk"><input type="checkbox" id="rOk"> Ticks the must-haves</label>
@@ -4052,7 +4053,7 @@ function assessBlock(x){
     const refMs=Math.max(NOW_MS,SCAN_MS);
     return (refMs-tp.ms)<=HAZARD_MAX_DAYS*864e5;
   })();
-  const chkBad=!(c&&!x.approx&&!x._pt&&!c.stale&&c.failed!==true&&!c.err&&!c.error&&c.status!=="failed"&&chkDateOk);
+  const chkBad=!(c&&!x.approx&&!x._pt&&!c.stale&&c.failed!==true&&!c.err&&!c.error&&!(typeof c.status==="string"&&/^(failed|fail|error|maintenance|unavailable|denied|limit|timeout)$/i.test(c.status.trim()))&&chkDateOk);
   const layerErr=k=>!!(c&&((Array.isArray(c.failed)&&c.failed.includes(k))||c[k+"_err"]||c[k]===null||c[k]===false));
   const st=chkBad?{}:(STATE_CHK[x.s]||{});
   const nc=[];
@@ -4537,11 +4538,12 @@ onFull(function(){
 const RK="acreageRules";
 function getRules(){try{const v=localStorage.getItem(RK);if(v)return JSON.parse(v)}catch(e){}return Object.assign({},D.alert_rules||{})}
 function setRules(r){try{localStorage.setItem(RK,JSON.stringify(r))}catch(e){}try{if(window.AcreageApp)AcreageApp.setRules(JSON.stringify(r))}catch(e){}}
-const RF={rMax:"maxPrice",rMinA:"minAcres",rMaxA:"maxAcres",rTown:"maxTownKm",rCity:"maxCityKm",rRain:"minRain",rStates:"states",rHouse:"house",rDeal:"deal",rWater:"water",rNoFlood:"noFlood",rNoVeg:"noVeg",rNoFire:"noFire",rStay:"stay",rSplit:"split",rOk:"musts",rMinG:"g60"};
+const RF={rMax:"maxPrice",rMinA:"minAcres",rMaxA:"maxAcres",rTown:"maxTownKm",rCity:"maxCityKm",rRain:"minRain",rStates:"states",rHouse:"house",rDeal:"deal",rWater:"water",rNoFlood:"noFlood",rNoVeg:"noVeg",rNoFire:"noFire",rIncUnchecked:"incUnchecked",rStay:"stay",rSplit:"split",rOk:"musts",rMinG:"g60"};
+function hasActiveRules(r){return !!(r&&Object.keys(r).some(k=>k!=="incUnchecked"))}
 function readRules(){const r={};for(const[id,k]of Object.entries(RF)){const el=$(id);if(!el)continue;if(el.type==="checkbox"){if(el.checked)r[k]=true}else{const v=el.value.trim();if(v){if(["states","house","deal"].includes(k))r[k]=v.toUpperCase().replace(/[^A-Z ]/g,"").trim()||v;else{const n=num(v);if(!isNaN(n))r[k]=n}}}}if(r.house)r.house=r.house.toLowerCase();if(r.deal)r.deal=r.deal.toLowerCase();return r}
 function fillRules(){const r=getRules();for(const[id,k]of Object.entries(RF)){const el=$(id);if(!el)continue;if(el.type==="checkbox")el.checked=!!r[k];else el.value=r[k]??""}}
 function matchRules(x,r){
-  if(!r||!Object.keys(r).length)return true;const f=x.feats||[],a=assessBlock(x);
+  if(!hasActiveRules(r))return true;const f=x.feats||[],a=assessBlock(x);
   if(r.maxPrice&&!(x.p&&x.p<=r.maxPrice))return false;
   if(r.minAcres&&x.a<r.minAcres)return false;if(r.maxAcres&&x.a>r.maxAcres)return false;
   if(r.maxTownKm&&!(x.town&&x.town[1]*1.3<=r.maxTownKm))return false;
@@ -4551,12 +4553,20 @@ function matchRules(x,r){
   if(r.house==="yes"&&!x.house)return false;if(r.house==="no"&&x.house)return false;
   if(r.deal==="good"&&!["good","great"].includes(x.v))return false;if(r.deal==="great"&&x.v!=="great")return false;
   if(r.water&&!f.some(k=>["creek","river","dam","bore"].includes(k)))return false;
-  if(r.noFlood&&a.hasFlood)return false;
-  if(r.noVeg&&a.hasVeg)return false;if(r.noFire&&(a.hasFire||a.hasBurnt))return false;
+  if(r.noFlood&&(a.hasFlood||(!r.incUnchecked&&a.notChecked.includes("flood"))))return false;
+  if(r.noVeg&&(a.hasVeg||(!r.incUnchecked&&a.notChecked.includes("vegetation"))))return false;
+  if(r.noFire&&(a.hasFire||a.hasBurnt||(!r.incUnchecked&&a.notChecked.includes("bushfire"))))return false;
   if(r.stay&&!x.stay)return false;if(r.split&&!(x.lots>=2))return false;if(r.musts&&!x.gok)return false;if(r.g60&&!((x.gs||0)>=60))return false;
   if(gone(x))return false;return true}
-function rulesChanged(){const r=readRules();setRules(r);const n=L.filter(x=>matchRules(x,r)).length;const bad=Object.keys(RF).filter(id=>{const el=$(id);return el&&el.tagName==="INPUT"&&el.type!=="checkbox"&&id!=="rStates"&&el.value.trim()&&isNaN(num(el.value))}).map(id=>$(id).parentNode.firstChild.textContent.replace("$","").trim());
-  $("rulesCount").textContent=(bad.length?"Can't read a number in: "+bad.join(", ")+". ":"")+(Object.keys(r).length?`(${n.toLocaleString("en-AU")} blocks match)`:"");if(window.__search)window.__search()}
+function countUncheckedForRules(r){
+  if(r&&(r.noFlood||r.noVeg||r.noFire)){
+    const strict=Object.assign({},r,{incUnchecked:false}),withUnc=Object.assign({},r,{incUnchecked:true});
+    return L.filter(x=>matchRules(x,withUnc)&&!matchRules(x,strict)).length;
+  }
+  return L.filter(x=>!gone(x)&&matchRules(x,r)&&assessBlock(x).notChecked.length>0).length;
+}
+function rulesChanged(){const r=readRules();setRules(r);const active=hasActiveRules(r);const n=active?L.filter(x=>matchRules(x,r)).length:0;const uc=countUncheckedForRules(r);const uEl=$("rIncUncheckedCount");if(uEl)uEl.textContent=`(${uc.toLocaleString("en-AU")})`;const bad=Object.keys(RF).filter(id=>{const el=$(id);return el&&el.tagName==="INPUT"&&el.type!=="checkbox"&&id!=="rStates"&&el.value.trim()&&isNaN(num(el.value))}).map(id=>$(id).parentNode.firstChild.textContent.replace("$","").trim());
+  $("rulesCount").textContent=(bad.length?"Can't read a number in: "+bad.join(", ")+". ":"")+(active?`(${n.toLocaleString("en-AU")} blocks match)`:"");try{if(typeof savedRead==="function")savedRead()}catch(e){}if(window.__search)window.__search()}
 fillRules();
 Object.keys(RF).forEach(id=>{const el=$(id);if(el)el.addEventListener(el.type==="checkbox"||el.tagName==="SELECT"?"change":"input",rulesChanged)});
 $("rClear").addEventListener("click",()=>{setRules({});fillRules();rulesChanged()});
@@ -4871,7 +4881,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-fx]");if(!
 document.addEventListener("click",e=>{if(e.target.closest("#sumCharts")){const c=$("aChartsW");c.open=true;c.scrollIntoView({block:"start"})}});
 $("amore").onclick=()=>{alimit+=PAGE_ROWS;renderSearch()};
 function findBlocks(f,q,ps,rules){
-  const pick={all:()=>true,star:x=>x.gstar,ok:x=>x.gok,path:x=>x.gx&&x.gx.path&&x.gx.path.length,great:x=>x.v==="great",new:x=>isNew(x)||newSince(x),drop:x=>x.drop,mine:x=>!!(rules&&Object.keys(rules).length)&&matchRules(x,rules)}[ps]||(()=>true);
+  const pick={all:()=>true,star:x=>x.gstar,ok:x=>x.gok,path:x=>x.gx&&x.gx.path&&x.gx.path.length,great:x=>x.v==="great",new:x=>isNew(x)||newSince(x),drop:x=>x.drop,mine:x=>hasActiveRules(rules)&&matchRules(x,rules)}[ps]||(()=>true);
   return L.filter(x=>(f.agone||!gone(x))&&(!window.L5||L5.inArea(x,sview))&&l5f(x,f)&&(!f.as||x.s===f.as)&&(!+f.amax||(x.p?x.p<=+f.amax:f.anop))&&(!+f.apmin||(x.p?x.p>=+f.apmin:f.anop))&&(!+f.amin||x.a>=+f.amin)&&(!+f.amaxa||x.a<=+f.amaxa)&&(!f.av||(f.av==="none"?!x.p:x.v===f.av))
     &&(!f.ahouse||x.house)&&(!f.aclean||!assessBlock(x).hasCovenantOrLease)
     &&(!q||wordsOf(x.addr+" "+x.sub+" "+x.s+" "+x.pc+" "+(x.lga||"")+" "+assessBlock(x).searchText).includes(q))&&pick(x))}
@@ -5256,7 +5266,7 @@ function pageReads(){
   savedRead()}
 function savedRead(){const ids=Object.keys(WATCH),r=getRules(),ro=a=>a.map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join("");
   const ch=ids.filter(i=>byId[i]&&byId[i].p&&WATCH[i].p&&byId[i].p!==WATCH[i].p).length;
-  $("svRead").innerHTML=ro([[ids.length,ids.length===1?"block watched":"blocks watched"],[ch,"price changes"],[Object.keys(r||{}).length?L.filter(x=>!gone(x)&&matchRules(x,r)).length.toLocaleString("en-AU"):"–","match your rules"]])}
+  $("svRead").innerHTML=ro([[ids.length,ids.length===1?"block watched":"blocks watched"],[ch,"price changes"],[hasActiveRules(r)?L.filter(x=>!gone(x)&&matchRules(x,r)).length.toLocaleString("en-AU"):"–","match your rules"]])}
 function homeCharts(){homeCounts();pageReads();
   const A=L.filter(x=>!gone(x)),P=A.filter(x=>x.p&&x.ppa);
   const byS=STATES.map(s=>({s,n:A.filter(x=>x.s===s).length,ppa:median(P.filter(x=>x.s===s).map(x=>x.ppa)),med:median(P.filter(x=>x.s===s).map(x=>x.p))})).filter(o=>o.n);

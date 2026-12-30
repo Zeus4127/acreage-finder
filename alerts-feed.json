@@ -1,6 +1,60 @@
 {
 "alerts": [
 {
+"id": "436581",
+"when": "2026-12-30T02:35+00:00",
+"title": "New block for your rules: Gunalda QLD",
+"text": "123 acres, price on request, Growth 34/100, likely sale $1,394,000",
+"url": "https://farmbuy.com/2532-bruce-highway-gunalda-qld-4570-436581",
+"def": 0,
+"m": {
+"p": 0,
+"a": 122.7,
+"tk": 29,
+"ck": 108,
+"rain": 968,
+"s": "QLD",
+"house": 1,
+"v": "",
+"water": 0,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 1,
+"lots": 0,
+"gok": 1,
+"gs": 34,
+"star": 0
+}
+},
+{
+"id": "415095",
+"when": "2026-12-30T02:35+00:00",
+"title": "New block for your rules: Erakala QLD",
+"text": "38 acres, price on request, Growth 39/100, likely sale $670,000",
+"url": "https://farmbuy.com/lot-13-harvisons-road-erakala-qld-4740-415095",
+"def": 0,
+"m": {
+"p": 0,
+"a": 38.5,
+"tk": 9,
+"ck": 419,
+"rain": 1570,
+"s": "QLD",
+"house": 0,
+"v": "",
+"water": 0,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 0,
+"lots": 0,
+"gok": 1,
+"gs": 39,
+"star": 0
+}
+},
+{
 "id": "442491",
 "when": "2026-12-29T07:17+00:00",
 "title": "New block for your rules: Bonnie Doon VIC",
@@ -10639,5 +10693,5 @@
 }
 }
 ],
-"updated": "2026-12-29T18:57+00:00"
+"updated": "2026-12-30T07:16+00:00"
 }
