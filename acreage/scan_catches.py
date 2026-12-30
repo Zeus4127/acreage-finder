@@ -97,6 +97,8 @@ def is_valid_cached(entry, now=None):
         return False
     if any(k in entry for k in ("failed", "err", "error", "stale")) or str(entry.get("status") or "").lower() in BAD_STATUS_WORDS:
         return False
+    if any(isinstance(k, str) and k.endswith("_err") and entry[k] for k in entry):
+        return False
     for k in LAYER_KEYS:
         if k in entry and (entry[k] is None or entry[k] is False):
             return False

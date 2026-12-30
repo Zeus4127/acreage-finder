@@ -137,8 +137,15 @@ def _named(m):
     rest = run.split(None, i)[i] if i < len(words) else ""
     return key + (" " if sep.strip() else sep) + ("AGENT" if key.isupper() else "agent") + (" " + rest if rest else "")
 def strip_contacts(t):
-    """The same words without phone numbers, email addresses, agency names or a person's name ("Contact NAME" becomes "Contact agent")."""
+    """The same words without phone numbers, email addresses, agency names, copied prose, or a person's name ("Contact NAME" becomes "Contact agent")."""
     if not t: return t
+    try:
+        if HERE not in sys.path:
+            sys.path.insert(0, HERE)
+        from public_clean import scrub_text as _pc_scrub_text
+        return _pc_scrub_text(t, is_addr=False)
+    except Exception:
+        pass
     u = EMAIL.sub(" ", PHONE.sub(" ", t))
     u = NAMED.sub(_named, u)
     u = SLASH_PAIR.sub(lambda m: m.group(1) + "agent" if not ({m.group(2).lower(), m.group(3).lower()} & NOT_NAME) else m.group(0), u)
@@ -873,9 +880,73 @@ def main():
         json.dump(plan, open(pp, "w"))
     return finish(rows, datetime.now(timezone.utc).isoformat(timespec="minutes"))
 
-def match_rules(x, r):
-    """Same rules as the page's "My rules" panel (alert-rules.json)."""
-    f, c = x.get("feats") or [], x.get("chk") or {}
+_BAD_CHK_STATUS = {"failed", "fail", "error", "maintenance", "unavailable", "denied", "limit", "timeout"}
+_TOWN_CENTRE_SEEN = {"400069": "-36.107769012,144.762283325"}
+_HAZARD_MAX_DAYS = 180
+
+
+def _chk_date_ok(c, now=None):
+    """Mirror shared_assess.js chkDateOk: reject broken, future, or >180-day-old check dates."""
+    ts = None
+    for k in ("at", "ts", "date", "checked"):
+        if k in c and c[k] is not None:
+            ts = c[k]
+            break
+    if ts is None:
+        return True
+    now_dt = now if isinstance(now, datetime) else datetime.now(timezone.utc)
+    if now_dt.tzinfo is None:
+        now_dt = now_dt.replace(tzinfo=timezone.utc)
+    today_utc = now_dt.date()
+    if isinstance(ts, (int, float)) and not isinstance(ts, bool):
+        if not math.isfinite(ts):
+            return False
+        sec = ts / 1000.0 if ts >= 1e12 else float(ts)
+        try:
+            dt = datetime.fromtimestamp(sec, tz=timezone.utc)
+        except Exception:
+            return False
+        if not (2000 <= dt.year <= 2100):
+            return False
+        if (dt - now_dt).total_seconds() > 15 * 60:
+            return False
+        return (now_dt - dt).total_seconds() <= _HAZARD_MAX_DAYS * 86400
+    if not isinstance(ts, str):
+        return False
+    s = ts.strip()
+    if not s:
+        return False
+    if len(s) == 10:
+        try:
+            d = datetime.fromisoformat(s).date()
+        except ValueError:
+            return False
+        if not (2000 <= d.year <= 2100):
+            return False
+        if d > today_utc:
+            return False
+        return (today_utc - d).days <= _HAZARD_MAX_DAYS
+    try:
+        iso = s[:-1] + "+00:00" if s.endswith(("Z", "z")) else s
+        dt = datetime.fromisoformat(iso)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return False
+    if not (2000 <= dt.year <= 2100):
+        return False
+    if (dt - now_dt).total_seconds() > 15 * 60:
+        return False
+    return (now_dt - dt).total_seconds() <= _HAZARD_MAX_DAYS * 86400
+
+
+def match_rules(x, r, now=None):
+    """Same rules as the page's "My rules" panel (alert-rules.json), mirroring shared_assess.js."""
+    f = x.get("feats") or []
+    raw_c = x.get("chk")
+    c = raw_c if isinstance(raw_c, dict) else {}
+    bad_list = (x.get("gx") or {}).get("bad") or []
+    flags = x.get("flags") or []
     if r.get("maxPrice") and not (x.get("p") and x["p"] <= r["maxPrice"]): return False
     if r.get("minAcres") and x["a"] < r["minAcres"]: return False
     if r.get("maxAcres") and x["a"] > r["maxAcres"]: return False
@@ -888,9 +959,40 @@ def match_rules(x, r):
     if r.get("deal") == "good" and x.get("v") not in ("good", "great"): return False
     if r.get("deal") == "great" and x.get("v") != "great": return False
     if r.get("water") and not any(k in f for k in ("creek", "river", "dam", "bore")): return False
-    if r.get("noFlood") and (c.get("flood") or "flood" in (x.get("flags") or [])): return False
-    if r.get("noVeg") and c.get("veg"): return False
-    if r.get("noFire") and (c.get("fire") or c.get("burnt")): return False
+    inc_unchk = bool(r.get("incUnchecked"))
+    town = x.get("town")
+    town_centre = bool(isinstance(town, (list, tuple)) and len(town) >= 2 and town[1] is not None and town[1] <= 1)
+    coord_key = f"{x.get('lat')},{x.get('lng')}" if x.get("lat") is not None and x.get("lng") is not None else ""
+    seen_town = _TOWN_CENTRE_SEEN.get(str(x.get("id") or "")) == coord_key
+    spot_uncertain = bool(x.get("approx") or x.get("_pt") or town_centre or seen_town)
+    chk_status = str(c.get("status") or "").strip().lower()
+    lot_chk_ok = (
+        bool(c)
+        and not spot_uncertain
+        and not c.get("stale")
+        and c.get("failed") is not True
+        and not c.get("err")
+        and not c.get("error")
+        and chk_status not in _BAD_CHK_STATUS
+        and _chk_date_ok(c, now=now)
+    )
+    def layer_err(k):
+        failed = c.get("failed")
+        return bool(
+            (isinstance(failed, (list, tuple, set)) and k in failed)
+            or c.get(f"{k}_err")
+            or (k in c and (c[k] is None or c[k] is False))
+        )
+    st = x.get("s") or ""
+    if r.get("noFlood"):
+        if c.get("flood") or "flood" in flags or "flood area" in bad_list: return False
+        if not inc_unchk and not (lot_chk_ok and not layer_err("flood") and st in ("NSW", "VIC", "QLD")): return False
+    if r.get("noVeg"):
+        if c.get("veg") or "protected vegetation" in bad_list: return False
+        if not inc_unchk and not (lot_chk_ok and not layer_err("veg") and st in ("NSW", "VIC", "QLD", "TAS")): return False
+    if r.get("noFire"):
+        if c.get("fire") or c.get("burnt") or "bushfire prone" in bad_list: return False
+        if not inc_unchk and not (lot_chk_ok and not layer_err("fire") and st in ("NSW", "VIC", "WA")): return False
     if r.get("stay") and not x.get("stay"): return False
     if r.get("split") and not (x.get("lots") or 0) >= 2: return False
     return True
@@ -952,7 +1054,14 @@ def finish(rows, scanned, keep_prev=True):
         catches = {}
     for r in rows:
         ck = catches.get(str(r["id"]))
-        if ck: r["chk"] = {k: v for k, v in ck.items() if k != "v" and v}
+        if ck:
+            cleaned_ck = {k: v for k, v in ck.items() if k != "v" and v}
+            if cleaned_ck:
+                r["chk"] = cleaned_ck
+            else:
+                r.pop("chk", None)
+        else:
+            r.pop("chk", None)
     # roughly when each Farmbuy block was listed (build_listed.py), and how many times its price was cut
     try: curve = json.load(open(os.path.join(HERE, "listed-curve.json")))
     except Exception: curve = []

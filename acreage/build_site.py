@@ -7,7 +7,22 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from sync_shared import inject_shared, load_shared
 from public_clean import assert_public_clean, clean_acreage_data_js
-out = sys.argv[1]
+args = sys.argv[1:]
+out = None
+drop_release = None
+drop_log = None
+i = 0
+while i < len(args):
+    if args[i] == "--drop-release" and i + 1 < len(args):
+        drop_release = args[i + 1]; i += 2
+    elif args[i] == "--drop-log" and i + 1 < len(args):
+        drop_log = args[i + 1]; i += 2
+    elif not args[i].startswith("-") and out is None:
+        out = args[i]; i += 1
+    else:
+        sys.exit(f"build_site: unknown option {args[i]!r}")
+if not out:
+    sys.exit("usage: python3 -I build_site.py OUTDIR [--drop-release SPEC]")
 os.makedirs(os.path.join(out, "media"), exist_ok=True)
 s = inject_shared(open(os.path.join(HERE, "site.html"), encoding="utf-8").read(), load_shared(HERE))
 PAGES = {"home": ("index.html", "Acreage Finder"), "search": ("search.html", "Search · Acreage Finder"),
@@ -32,7 +47,7 @@ shutil.copy(os.path.join(HERE, "site-sw.js"), os.path.join(out, "sw.js"))   # th
 # The owner's own alert limits (alert_rules) and agency/agent names (ag) are stripped from every public file.
 # The data file in this folder, made by the daily refresh, is not changed.
 raw_data = open(os.path.join(HERE, "acreage-data.js"), encoding="utf-8", newline="").read()
-data = clean_acreage_data_js(raw_data)
+data = clean_acreage_data_js(raw_data, drop_release=drop_release, drop_log_path=drop_log, stage="public_clean_site")
 open(os.path.join(out, "acreage-data.js"), "w", encoding="utf-8", newline="").write(data)
 # A light copy of the same listings, so Home and Search show blocks without waiting for the full file. Every value is copied as it
 # is from the data above; nothing is worked out again. The page gets the fields left out here from the full file when a block opens.

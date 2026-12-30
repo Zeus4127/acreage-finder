@@ -9,4 +9,11 @@ python3 -I -u scan_catches.py && python3 -I -u scan_acreage.py --rescore || echo
 python3 -I -u growth.py || echo "Growth score step failed; carrying on"
 python3 -I -u pulse.py || echo "Market pulse step failed; carrying on"
 python3 -I -u alerts.py || echo "Alerts step failed; carrying on"
-./release.sh "${1:-acreage-finder.html}" && { ./publish_site.sh || echo "SITE: not published (GitHub access needed); the checked page is still ready"; }   # builds, checks data and page; only a passing build replaces the page
+./release.sh "${1:-acreage-finder.html}"   # builds, checks data and page; only a passing build replaces the page
+pub_rc=0; ./publish_site.sh || pub_rc=$?
+if [ "$pub_rc" -eq 2 ]; then
+  echo "SITE: publish stopped by safety check; the last good website stays up" >&2
+  exit 1
+elif [ "$pub_rc" -ne 0 ]; then
+  echo "SITE: not published (GitHub access needed); the checked page is still ready"
+fi

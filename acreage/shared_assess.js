@@ -367,7 +367,7 @@ function assessBlock(x){
     const refMs=Math.max(NOW_MS,SCAN_MS);
     return (refMs-tp.ms)<=HAZARD_MAX_DAYS*864e5;
   })();
-  const chkBad=!(c&&!x.approx&&!x._pt&&!c.stale&&c.failed!==true&&!c.err&&!c.error&&c.status!=="failed"&&chkDateOk);
+  const chkBad=!(c&&!x.approx&&!x._pt&&!c.stale&&c.failed!==true&&!c.err&&!c.error&&!(typeof c.status==="string"&&/^(failed|fail|error|maintenance|unavailable|denied|limit|timeout)$/i.test(c.status.trim()))&&chkDateOk);
   const layerErr=k=>!!(c&&((Array.isArray(c.failed)&&c.failed.includes(k))||c[k+"_err"]||c[k]===null||c[k]===false));
   const st=chkBad?{}:(STATE_CHK[x.s]||{});
   const nc=[];
