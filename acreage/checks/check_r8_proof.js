@@ -182,7 +182,7 @@ srv.listen(0, '127.0.0.1', async () => {
     // 2. Phone app page (acreage.html#saved) parity check at 390 px
     {
       const p = await newPage(390, 844);
-      await p.goto(base + '/app/acreage.html#saved');
+      await p.goto(base + '/app/' + encodeURIComponent(path.basename(appHtml)) + '#saved');
       await p.waitForFunction(() => window.AF_APP && document.getElementById('rIncUnchecked'));
       await p.evaluate(() => localStorage.clear());
       await p.reload();

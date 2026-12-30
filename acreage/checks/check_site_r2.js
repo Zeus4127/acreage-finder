@@ -16,7 +16,7 @@ const short=v=>v>=1e6?'$'+(v>=1e7?(v/1e6).toFixed(0):(v/1e6).toFixed(2).replace(
 let n=0;const fails=[],ok=(c,m)=>{n++;if(!c)fails.push(m)};
 const live=M.listings.filter(x=>!x.uo),flood=x=>!!((x.chk||{}).flood||(x.flags||[]).includes('flood')||((x.gx||{}).bad||[]).includes('flood area')),
   fire=x=>!!((x.chk||{}).fire||((x.gx||{}).bad||[]).includes('bushfire prone')),
-  any=x=>flood(x)||fire(x)||Object.keys(x.chk||{}).some(k=>k!=='ov')||((x.gx||{}).bad||[]).length>0||(x.flags||[]).length>0;
+  any=x=>flood(x)||fire(x)||Object.keys(x.chk||{}).some(k=>k!=='ov'&&k!=='at')||((x.gx||{}).bad||[]).length>0||(x.flags||[]).length>0;   // chk.at is only the date the block was checked, not a hazard
 srv.listen(0,'127.0.0.1',async()=>{const base=`http://127.0.0.1:${srv.address().port}/`,b=await chromium.launch();
  const page=async(w,h,opt={})=>{const c=await b.newContext({viewport:{width:w,height:h},serviceWorkers:opt.sw?'allow':'block'}),p=await c.newPage();p.errs=[];p.asked=[];
   p.on('pageerror',e=>p.errs.push(String(e)));p.on('request',r=>{if(r.url().startsWith(base))p.asked.push(r.url().slice(base.length).split('?')[0])});

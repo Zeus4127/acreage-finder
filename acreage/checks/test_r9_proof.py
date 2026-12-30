@@ -101,6 +101,10 @@ with tempfile.TemporaryDirectory() as td:
     open(base_js, "w", encoding="utf-8").write(real_raw)
     lg_path = os.path.join(td, "last-good.json")
     shutil.copy2(os.path.join(HERE, "last-good.json"), lg_path)
+    # Start from "today's data was the last good release" (the real file lags whenever a refresh didn't publish).
+    lg0 = json.load(open(lg_path, encoding="utf-8"))
+    lg0["listings"] = real_n
+    open(lg_path, "w", encoding="utf-8").write(json.dumps(lg0))
     drop_log = os.path.join(td, "drop-releases.log")
 
     # Build a genuine -15% drop (5005 -> 4255) and a genuine -35% drop (5005 -> 3253)

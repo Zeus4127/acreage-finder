@@ -38,6 +38,16 @@ const rawAppHtml = fs.readFileSync(appHtml, 'utf8');
 const rawSiteHtml = fs.readFileSync(path.join(siteDir, 'index.html'), 'utf8');
 const rawBuiltPage = fs.readFileSync(builtPage, 'utf8');
 
+// Expected block count and dates come from the data being tested (counted here on its own, not by the page).
+const DATA = JSON.parse(rawDataJs.replace(/^[^{]*/, '').replace(/;\s*$/, ''));
+const nameKey = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const WANT_N = new Set(DATA.listings.map(x => { const a = nameKey(x.addr); return /^(lot )?\d/.test(a) ? [a, x.a, x.p || nameKey(x.pt), !!x.uo].join('|') : 'id' + x.id; })).size;
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'June?', 'July?', 'Aug', 'Sept?', 'Oct', 'Nov', 'Dec'];
+const sydneyIso = ms => new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date(ms));
+const plainRe = iso => `${+iso.slice(8, 10)} ${MON[+iso.slice(5, 7) - 1]} ${iso.slice(0, 4)}`;
+const SCANNED_RE = new RegExp(plainRe(sydneyIso(Date.parse(DATA.scanned.replace(/T(\d\d:\d\d)\+/, 'T$1:00+')))));
+const TOMORROW = sydneyIso(Date.now() + 864e5);
+
 let mode = 'normal'; // normal | old577 | old30 | undated | broken_cal | broken_str | future_far | future_1d | partial_state | failed_500 | cutoff_50k
 
 function mutateScanned(jsText, newVal) {
@@ -72,7 +82,7 @@ function serveData(isList, reqPath) {
   if (mode === 'broken_cal') return { status: 200, body: mutateScanned(baseText, '2026-02-30') };
   if (mode === 'broken_str') return { status: 200, body: mutateScanned(baseText, 'not-a-date') };
   if (mode === 'future_far') return { status: 200, body: mutateScanned(baseText, '2027-06-01T07:15+00:00') };
-  if (mode === 'future_1d') return { status: 200, body: mutateScanned(baseText, '2026-12-31') };
+  if (mode === 'future_1d') return { status: 200, body: mutateScanned(baseText, TOMORROW) };
   if (mode === 'partial_state') return { status: 200, body: makePartialStateJs() };
   return { status: 200, body: baseText };
 }
@@ -220,12 +230,12 @@ srv.listen(0, '127.0.0.1', async () => {
       {
         const { info, pageErrs } = await auditTarget(target, 'normal');
         ok(pageErrs.length === 0, `${target}/normal pageErrors: ${pageErrs.join(' | ')}`);
-        ok(info.n === 4928, `${target}/normal expected 4928 blocks, got ${info.n}`);
+        ok(info.n === WANT_N, `${target}/normal expected ${WANT_N} blocks, got ${info.n}`);
         ok(info.falseClear === 0, `${target}/normal had ${info.falseClear} false clears`);
         ok(info.clearN > 300 && info.clearN < 500, `${target}/normal expected ~388 clear NSW/VIC blocks, got ${info.clearN}`);
         ok(!info.hasScannedToday && !info.hasInvalidDate && !info.hasPageChecksPassed, `${target}/normal bad text: today=${info.hasScannedToday} inv=${info.hasInvalidDate} pass=${info.hasPageChecksPassed}`);
         ok(info.apkLinks === 0, `${target}/normal still has ${info.apkLinks} APK links`);
-        ok(/29 Dec 2026/.test(info.hChecked) && /29 Dec 2026/.test(info.dpWhen), `${target}/normal missing plain date 29 Dec 2026 (hChecked=${info.hChecked}, dpWhen=${info.dpWhen})`);
+        ok(SCANNED_RE.test(info.hChecked) && SCANNED_RE.test(info.dpWhen), `${target}/normal missing plain scan date ${SCANNED_RE.source} (hChecked=${info.hChecked}, dpWhen=${info.dpWhen})`);
         ok(!info.barShown, `${target}/normal unexpectedly showed stateBar: ${info.barText}`);
       }
 
@@ -236,13 +246,13 @@ srv.listen(0, '127.0.0.1', async () => {
         ['broken_cal', /couldn't be read.*not checked/i, /invalid/i],
         ['broken_str', /couldn't be read.*not checked/i, /invalid/i],
         ['future_far', /future.*1 June? 2027.*not checked/i, /1 June? 2027/],
-        ['future_1d', /future.*31 Dec 2026.*not checked/i, /31 Dec 2026/],
+        ['future_1d', new RegExp(`future.*${plainRe(TOMORROW)}.*not checked`, 'i'), new RegExp(plainRe(TOMORROW))],
       ]) {
         const { info, pageErrs } = await auditTarget(target, m);
         ok(pageErrs.length === 0, `${target}/${m} pageErrors: ${pageErrs.join(' | ')}`);
-        ok(info.n === 4928, `${target}/${m} expected 4928 blocks, got ${info.n}`);
+        ok(info.n === WANT_N, `${target}/${m} expected ${WANT_N} blocks, got ${info.n}`);
         ok(info.clearN === 0, `${target}/${m} gave ${info.clearN} false green all-clears (must be 0!)`);
-        ok(info.ncAllN === 4928 || info.ncAllN >= 4900, `${target}/${m} expected almost all blocks to have notChecked layers, got ${info.ncAllN}`);
+        ok(info.ncAllN >= 4900, `${target}/${m} expected almost all blocks to have notChecked layers, got ${info.ncAllN}`);
         ok(info.dealCount === 0 && info.standouts === 0, `${target}/${m} still gave deals=${info.dealCount} standouts=${info.standouts}`);
         ok(!info.probeRisksOkBox && /not checked/i.test(info.probeRisks || ''), `${target}/${m} probe block Risks gave okbox or missed not checked: ${info.probeRisks}`);
         ok(!info.probeDdOk && /not checked/i.test(info.probeDd || ''), `${target}/${m} probe block checklist gave ok chip or missed not checked: ${info.probeDd}`);
@@ -287,13 +297,13 @@ srv.listen(0, '127.0.0.1', async () => {
     // =========================================================================
     mode = 'normal';
     await p.goto(`${base}/app/acreage.html`, { waitUntil: 'domcontentloaded' });
-    await p.waitForFunction(() => window.AF_APP && AF_APP.L && AF_APP.L.length === 4928);
-    const synthRes = await p.evaluate(() => {
+    await p.waitForFunction(n => window.AF_APP && AF_APP.L && AF_APP.L.length === n, WANT_N);
+    const synthRes = await p.evaluate(tomorrow => {
       const base = AF_APP.byId['350030'];
       const cases = [
         ['fresh_at', { at: '2026-12-20' }, true],
         ['old_at_181d', { at: '2026-06-25' }, false],
-        ['future_at_1d', { at: '2026-12-31' }, false],
+        ['future_at_1d', { at: tomorrow }, false],
         ['future_at_yr', { at: '2027-06-01' }, false],
         ['broken_at_cal', { at: '2026-02-30' }, false],
         ['broken_at_str', { at: 'garbage' }, false],
@@ -315,7 +325,7 @@ srv.listen(0, '127.0.0.1', async () => {
         if (a.clear !== wantClear) bad.push(`${name}: got clear=${a.clear}, want ${wantClear} (nc="${a.ncText}")`);
       }
       return { total: cases.length, bad };
-    });
+    }, TOMORROW);
     ok(synthRes.bad.length === 0, `Synthetic per-block chk failures: ${synthRes.bad.join('; ')}`);
 
     await ctx.close();
@@ -328,5 +338,5 @@ srv.listen(0, '127.0.0.1', async () => {
     console.log(`R5 PROOF FAILED (${fails.length} of ${checks}):\n - ` + fails.join('\n - '));
     process.exit(1);
   }
-  console.log(`R5 PROOF PASSED: ${checks}/${checks} checks passed across all 4,928 blocks on website & phone page`);
+  console.log(`R5 PROOF PASSED: ${checks}/${checks} checks passed across all ${WANT_N} blocks on website & phone page`);
 });
