@@ -791,6 +791,26 @@ _DANGLING_PHONE_PREFIX_RE = re.compile(
 )
 
 
+# "Heading / First & First" or "Heading / First & First ABC": two first names (and maybe their agency's initials) after a slash.
+# Needs one known first name or the trailing initials, and never ordinary rural words ("Sheep & Cattle"), so real wording stays.
+SLASH_PAIR_RE = re.compile(r"([/|]\s*)([A-Z][a-z'’-]+)\s+(?:&|and)\s+([A-Z][a-z'’-]+)(\s+[A-Z]{2,4})?\s*$")
+_STATE_CODES = {"NSW", "QLD", "VIC", "TAS", "SA", "WA", "NT", "ACT"}
+
+
+def _slash_pair_match(text):
+    """The match when text ends in a slash and two people's first names, else None."""
+    m = SLASH_PAIR_RE.search(text or "")
+    if not m:
+        return None
+    a, b = m.group(2).lower(), m.group(3).lower()
+    if {a, b} & (NOT_PERSON_WORDS | _RURAL_OR_REGION_MODIFIERS | _STANDALONE_NON_PERSON):
+        return None
+    tail = (m.group(4) or "").strip()
+    if a in _COMMON_FIRST_NAMES or b in _COMMON_FIRST_NAMES or (tail and tail not in _STATE_CODES):
+        return m
+    return None
+
+
 def scrub_text(text, is_addr=False):
     """Scrub real phones, emails, agency names, and contact person names from a listing text field."""
     if not text or not isinstance(text, str):
@@ -816,6 +836,12 @@ def scrub_text(text, is_addr=False):
 
     # Remove contact person names after explicit contact/agent wording
     u = NAMED_CONTACT_RE.sub(lambda m: _named_person_match(m)[1], u)
+
+    # Two first names after a slash become "agent" (listing 379807, 31 Dec 2026)
+    if not is_addr:
+        msp = _slash_pair_match(u)
+        if msp:
+            u = u[:msp.start()] + msp.group(1) + "agent"
 
     # Remove framed person names & framed named agencies in pt/ct
     if not is_addr:
@@ -895,7 +921,9 @@ def _scan_text_field(val, field, label, in_record=False):
         elif strict_agency and _trailing_named_agency_match(val):
             ma = _trailing_named_agency_match(val)
             fails.append(f"{label}.{field}: agency name {ma.group(0).strip()!r}")
-    if field in ("pt", "ct", "addr") and has_named_contact(val, allow_trailing_pt=(field in ("pt", "ct"))):
+    if field in ("pt", "ct") and _slash_pair_match(val):
+        fails.append(f"{label}.{field}: agent/contact person name")
+    elif field in ("pt", "ct", "addr") and has_named_contact(val, allow_trailing_pt=(field in ("pt", "ct"))):
         fails.append(f"{label}.{field}: agent/contact person name")
     if FP_SOURCE_RE.search(val):
         fails.append(f"{label}.{field}: disallowed Farm Property source reference")
