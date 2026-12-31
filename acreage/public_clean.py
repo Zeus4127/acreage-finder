@@ -792,9 +792,13 @@ _DANGLING_PHONE_PREFIX_RE = re.compile(
 
 
 # "Heading / First & First" or "Heading / First & First ABC": two first names (and maybe their agency's initials) after a slash.
-# Needs one known first name or the trailing initials, and never ordinary rural words ("Sheep & Cattle"), so real wording stays.
+# Needs two known first names, or one known first name plus trailing agency initials. Sale shorthand (POA, WIWO, EOI...), states,
+# places and ordinary rural words never count, so real wording stays.
 SLASH_PAIR_RE = re.compile(r"([/|]\s*)([A-Z][a-z'’-]+)\s+(?:&|and)\s+([A-Z][a-z'’-]+)(\s+[A-Z]{2,4})?\s*$")
-_STATE_CODES = {"NSW", "QLD", "VIC", "TAS", "SA", "WA", "NT", "ACT"}
+_NOT_AGENCY_INITIALS = {str(w).upper() for w in _NON_AGENCY_ACRONYMS.split("|")} | set(
+    "NSW QLD VIC TAS SA WA NT ACT POA EOI GST WIWO STCA DA DAS ONO SAV NEG USP CPA ESR ISP AUD PA PW OBO TBA TBC HA AC SQM KM".split())
+_PLACE_FIRST_NAMES = {"victoria", "mitchell", "roma", "charlotte", "adelaide", "sydney", "alice", "florence", "georgia", "chelsea",
+                      "beverley", "warwick", "clifton", "kingsley", "lincoln", "bruce", "clare", "ayr", "logan", "mackay"}
 
 
 def _slash_pair_match(text):
@@ -805,8 +809,12 @@ def _slash_pair_match(text):
     a, b = m.group(2).lower(), m.group(3).lower()
     if {a, b} & (NOT_PERSON_WORDS | _RURAL_OR_REGION_MODIFIERS | _STANDALONE_NON_PERSON):
         return None
+    if {a, b} <= _PLACE_FIRST_NAMES:
+        return None
+    known = (a in _COMMON_FIRST_NAMES) + (b in _COMMON_FIRST_NAMES)
     tail = (m.group(4) or "").strip()
-    if a in _COMMON_FIRST_NAMES or b in _COMMON_FIRST_NAMES or (tail and tail not in _STATE_CODES):
+    agency_tail = bool(tail) and tail not in _NOT_AGENCY_INITIALS
+    if known == 2 or (known == 1 and agency_tail and not {a, b} & _PLACE_FIRST_NAMES):
         return m
     return None
 
