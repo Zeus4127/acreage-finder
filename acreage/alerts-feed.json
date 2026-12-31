@@ -1,6 +1,33 @@
 {
 "alerts": [
 {
+"id": "410176",
+"when": "2026-12-31T02:16+00:00",
+"title": "New block for your rules: Foxground NSW",
+"text": "98 acres, asking $2,999,000, Growth 47/100, likely sale $2,995,000",
+"url": "https://farmbuy.com/franks-farm-lots-127-129-free-selectors-road-foxground-nsw-2534-410176",
+"def": 0,
+"m": {
+"p": 2999000.0,
+"a": 97.8,
+"tk": 8,
+"ck": 36,
+"rain": 1391,
+"s": "NSW",
+"house": 0,
+"v": "good",
+"water": 1,
+"flood": 0,
+"veg": 0,
+"fire": 0,
+"stay": 0,
+"lots": 0,
+"gok": 1,
+"gs": 47,
+"star": 0
+}
+},
+{
 "id": "436581",
 "when": "2026-12-30T02:35+00:00",
 "title": "New block for your rules: Gunalda QLD",
@@ -10693,5 +10720,5 @@
 }
 }
 ],
-"updated": "2026-12-30T18:56+00:00"
+"updated": "2026-12-31T02:16+00:00"
 }
