@@ -185,6 +185,7 @@ function isFutureDate(p,nowMs){
 }
 function formatPlainDate(p){
   if(!p||!p.ymd)return "";
+  if(!p.dateOnly&&isFinite(p.ms))return new Date(p.ms).toLocaleDateString("en-AU",{day:"numeric",month:"short",year:"numeric",timeZone:"Australia/Sydney"});
   const [yr,mo,da]=p.ymd.split("-").map(Number);
   return new Date(Date.UTC(yr,mo-1,da)).toLocaleDateString("en-AU",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
 }
