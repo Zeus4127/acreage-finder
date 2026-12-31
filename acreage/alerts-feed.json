@@ -1,6 +1,33 @@
 {
 "alerts": [
 {
+"id": "440454",
+"when": "2026-12-31T07:17+00:00",
+"title": "New block for your rules: Mount Hallen QLD",
+"text": "53 acres, asking $900,000, Growth 34/100, likely sale $914,000",
+"url": "https://farmbuy.com/456-willaura-drive-mount-hallen-qld-4312-440454",
+"def": 0,
+"m": {
+"p": 900000.0,
+"a": 53.1,
+"tk": 13,
+"ck": 70,
+"rain": 753,
+"s": "QLD",
+"house": 1,
+"v": "great",
+"water": 1,
+"flood": 0,
+"veg": 1,
+"fire": 0,
+"stay": 0,
+"lots": 0,
+"gok": 0,
+"gs": 34,
+"star": 0
+}
+},
+{
 "id": "410176",
 "when": "2026-12-31T02:16+00:00",
 "title": "New block for your rules: Foxground NSW",
@@ -10720,5 +10747,5 @@
 }
 }
 ],
-"updated": "2026-12-31T02:16+00:00"
+"updated": "2026-12-31T07:17+00:00"
 }
