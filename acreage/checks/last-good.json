@@ -1,13 +1,13 @@
 {
  "listings": 5014,
- "live": 4651,
- "priced": 4621,
- "scored": 4285,
+ "live": 4649,
+ "priced": 4619,
+ "scored": 4284,
  "musts": 1222,
  "standouts": 18,
  "bad_numbers": 0,
- "bytes": 8309073,
- "scanned": "2027-01-01T02:15+00:00",
+ "bytes": 8309071,
+ "scanned": "2027-01-01T07:15+00:00",
  "history": [
   [
    "2026-12-29",
