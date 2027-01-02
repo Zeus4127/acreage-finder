@@ -2969,7 +2969,7 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
     <div class="sec hp-head"><div><p class="mx-ey">Today's top picks</p><h2 class="mx-h sm">The best blocks <em>right now</em>.</h2></div>
       <div class="hp-tabs" role="tablist" aria-label="Picks"><button type="button" role="tab" id="hpt-stars" data-hp="stars" aria-selected="true">Top picks</button><button type="button" role="tab" id="hpt-path" data-hp="path" aria-selected="false">On a growth path</button><button type="button" role="tab" id="hpt-watch" data-hp="watch" aria-selected="false" hidden>Watching</button></div></div>
     <div class="fly4"><div class="lfly" id="hFly" aria-label="Satellite view of the picked block"></div><a class="flycap" id="hFlyCap" href="search.html">Rest on a block to see it from above</a></div>
-    <div class="hp-p" data-hpp="stars" role="tabpanel"><p class="sec-note">They tick every must-have, ask less than their likely sale price, and were listed in the last 90 days. <a href="search.html" data-preset="star">See all Standouts</a></p><div class="pcards" id="hStars"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div><button type="button" class="btn ghost wide ph-more" data-more="hStars">Show more picks</button></div>
+    <div class="hp-p" data-hpp="stars" role="tabpanel"><p class="sec-note">They tick every must-have, ask less than their likely sale price, were listed in the last 90 days, and have had their flood, bushfire and vegetation maps checked. <a href="search.html" data-preset="star">See all Standouts</a></p><div class="pcards" id="hStars"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div><button type="button" class="btn ghost wide ph-more" data-more="hStars">Show more picks</button></div>
     <div class="hp-p" data-hpp="path" role="tabpanel" hidden><p class="sec-note">Listed in the last 90 days, in cheap areas in the tree-change belt or next to land the state has set aside for future suburbs. <a href="search.html" data-preset="path">See all</a></p><div class="pcards" id="hPath"></div><button type="button" class="btn ghost wide ph-more" data-more="hPath">Show more picks</button></div>
     <div class="hp-p" data-hpp="watch" role="tabpanel" hidden><div id="hWatchWrap"><p class="sec-note">Blocks you saved. <a href="saved.html">See all</a></p><div class="rows" id="hWatch"></div></div></div>
   </div>
@@ -3191,7 +3191,7 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
       <li><b>Catch-up and momentum (34):</b> area still cheap against the state (up to 20), area hasn't boomed yet over 10 years (3, not in Queensland), population growth (4: the state government's forecast to 2041 for Queensland, WA and Tasmania blocks, otherwise the last 10 years), market pace (4).</li>
       <li><b>Growth path (4, or 6 with two signs):</b> a cheap area 35–90 minutes from a city (the tree-change belt, where NSW areas went up 10 times or more about two and a half times as often), or, in Queensland, inside or within about 3 km of the planned urban area, or near one of the state's chosen future growth areas; in Victoria, within 2 km of the Urban Growth Zone (land set aside for future suburbs); in South Australia, within 3 km of a rural-to-housing rezoning (a Code Amendment); in Western Australia, within 2 km of Urban Deferred land or 3 km of a region scheme change to Urban; in Tasmania, within 2 km of the Future Urban Zone. See "Where the next big jumps could be" under Insights, Growth by area.</li>
       <li><b>Upside and price (10):</b> subdivision (3) and price against similar blocks (7). <b>Deal-breakers take points off:</b> flood, protected vegetation, covenant, no right to build, leasehold, doubtful access, a suspiciously low price. The total is scaled to be out of 100.</li>
-      <li><b>Must-haves:</b> a 10,000+ town within 45 minutes (or a holiday town within 30 with a basic town within 20), water, a park, wine region, beach or holiday town close by, and no deal-breaker. <b>★ Standout</b> = all of those, a score of 57+, priced under similar blocks, and asking less than its own likely sale price.</li>
+      <li><b>Must-haves:</b> a 10,000+ town within 45 minutes (or a holiday town within 30 with a basic town within 20), water, a park, wine region, beach or holiday town close by, and no deal-breaker. <b>★ Standout</b> = all of those, a score of 57+, priced under similar blocks, asking less than its own likely sale price, and its flood, bushfire and vegetation maps checked.</li>
 </ul></div><div class="tsec"><h3>Do small blocks grow faster? <span class="tag4">Research</span></h3>
     <p class="what">Short answer: not usually. Small blocks cost more per acre than big farms, but over 10 years they have mostly grown at the same speed or slower.</p>
     <ul class="plain">
@@ -3224,7 +3224,7 @@ try{afApplyLook(JSON.parse(localStorage.getItem("af-look")||"{}"))}catch(e){}</s
   <div class="ptab" data-ptp="data" role="tabpanel" hidden><p class="lead5">Where the data comes from and its limits.</p><div class="chg" id="mSources"></div><div class="tsec"><h3>About this app <span class="tag4">Data and limits</span></h3><p class="what" id="foot"></p><p class="what"><b>Photos</b> (Wikimedia Commons, free licences): grazing country with a gum tree by Carl Davies, CSIRO; cattle below a mountain range, farm with a dam, and a farm dam by Nick Pitsas, CSIRO; cattle near Bega by Gregory Heath, CSIRO (all CC BY 3.0); cattle at Tenterfield by Sheba_Also (CC BY-SA 2.0).</p></div></div>
   <div class="ptab" data-ptp="faq" role="tabpanel" hidden>  <div class="mx-faq"><h2 class="mx-h">Plain answers.</h2>
     <details class="qa"><summary>What is the Growth score?</summary><div class="ans">A score out of 100 for how likely a block's area is to grow in value. It rewards cheap areas that haven't boomed yet, being near a city or holiday town, water, and a growing population. It was tested on 25 years of real sales in every state. 60 or more is rare and strong.</div></details>
-    <details class="qa"><summary>How accurate is the likely sale price?</summary><div class="ans"><span id="faqAcc">It is tested on recent sales it hadn't seen.</span> Rural land is hard to price, so use it as a guide for your opening offer and check the agent's recent sales nearby.</div></details>
+    <details class="qa"><summary>How accurate is the likely sale price?</summary><div class="ans"><span id="faqAcc">When a block has an asking price, its likely sale price mostly follows that price. Without one, it comes from similar blocks alone.</span> Rural land is hard to price, so use it as a guide for your opening offer and check the agent's recent sales nearby.</div></details>
     <details class="qa"><summary>Where does the data come from?</summary><div class="ans">Listings from Farmbuy, sales from the NSW Valuer General and recent sold listings, growth history from Bendigo Bank and the QLD Valuer General, and maps from the states, OpenStreetMap and the Bureau of Meteorology. All free and public.</div></details>
     <details class="qa"><summary>Can I put a cabin on a block?</summary><div class="ans">Each block page shows its zone and what the state's rules usually allow, plus holiday stays nearby. Always ring the council before you buy: rules differ between councils.</div></details>
     <details class="qa"><summary>How often is it updated?</summary><div class="ans">Every morning. New listings, price cuts and sales show up the day they appear.</div></details>
@@ -3464,7 +3464,7 @@ function pins(grp,list){
     const mk=LF.circleMarker([x.lat,x.lng],st);mk.afx=x;grp.addLayer(mk)})}
 function popHtml(xs,k=5){
   return `<div class="l5-pop">${xs.slice(0,k).map(x=>{const a=app&&app.assessBlock?app.assessBlock(x):null,warn=a&&app.formatWarn?app.formatWarn(a,4):"",dl=app&&app.dealLabel?app.dealLabel(x):"",pr=app&&app.priceFull?app.priceFull(x):(x.p?short(x.p):"Price on request");
-    return `<a href="#${blockKey(x)}"><b>${esc(x.sub)} ${x.s} · ${acres(x.a)}</b><span>${esc(pr)}${x.ppa&&app&&app.perArea?" ("+app.perArea(x.ppa)+")":""}${x.fair?" · likely sale "+short(x.fair)+" ("+(app&&app.guideShort||"guide only")+")":""}</span><span>${x.gs!=null?"Growth "+x.gs+"/100":"No growth score yet"}${gone(x)?" · Under offer / sold":""}${x.gstar?" · ★ Standout":x.gok?" · Must-haves ✓":""}${dl?" · "+esc(dl):""}${x.approx?" · spot is approximate":x._pt?" · point from the ad, may be the town centre":""}</span>${warn?`<span class="l5-pop-warn">Check: ${esc(warn)}</span>`:""}<em>Open this block →</em></a>${spatialLinksHtml(x,false)}`}).join("")}${xs.length>k?`<div class="more">and ${xs.length-k} more right here. Zoom in to see them apart.</div>`:""}</div>`}
+    return `<a href="#${blockKey(x)}"><b>${esc(x.sub)} ${x.s} · ${acres(x.a)}</b><span>${esc(pr)}${x.ppa&&app&&app.perArea?" ("+app.perArea(x.ppa)+")":""}${x.fair?" · likely sale "+short(x.fair)+" ("+(app&&app.guideShort?app.guideShort(x):"guide only")+")":""}</span><span>${x.gs!=null?"Growth "+x.gs+"/100":"No growth score yet"}${gone(x)?" · Under offer / sold":""}${x.gstar?" · ★ Standout":x.gok?" · Must-haves ✓":""}${dl?" · "+esc(dl):""}${x.approx?" · spot is approximate":x._pt?" · point from the ad, may be the town centre":""}</span>${warn?`<span class="l5-pop-warn">Check: ${esc(warn)}</span>`:""}<em>Open this block →</em></a>${spatialLinksHtml(x,false)}`}).join("")}${xs.length>k?`<div class="more">and ${xs.length-k} more right here. Zoom in to see them apart.</div>`:""}</div>`}
 function popAt(m,e,list){ // several blocks can share one spot (a town centre), so a tap lists every block under the finger
   const p=m.latLngToContainerPoint(e.latlng),near=[];
   for(const x of list){if(!x.lat||!x.lng)continue;const q=m.latLngToContainerPoint([x.lat,x.lng]),d=(q.x-p.x)**2+(q.y-p.y)**2;if(d<=169)near.push([d,x])}
@@ -3694,6 +3694,8 @@ const cut=(s,n)=>{s=String(s||"");if(s.length<=n)return s;const c=s.slice(0,n+1)
 const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):"";
 const joinList=(a,conj="and")=>a.length<=1?(a[0]||""):a.length===2?a[0]+" "+conj+" "+a[1]:a.slice(0,-1).join(", ")+" "+conj+" "+a[a.length-1];
 const cleanBurnt=s=>String(s||"").replace(/\b(19|20)(\d{2})(19|20)(\d{2})(?:\.0+)?\b/g,"$1$2–$3$4").replace(/\.0+\b/g,"");
+// A price we can use is a plain number above zero. Anything else (none, 0, words) is treated as no price at all, so it is never shown or compared.
+(D.listings||[]).forEach(r=>["p","fair"].forEach(k=>{if(r[k]!=null&&!(typeof r[k]==="number"&&r[k]>0&&r[k]<Infinity))r[k]=null}));
 // Agents' phone numbers sometimes sit in the price words ("PLS CALL 07 4xxx xxxx"): keep them out of what is shown.
 {const PH=/(?<![\d$])(?:\(?0[2378]\)?[\s.-]?\d{4}[\s.-]?\d{4}|04\d{2}[\s.-]?\d{3}[\s.-]?\d{3}|1[38]00[\s.-]?\d{3}[\s.-]?\d{3}|\+?61[\s.-]?[2-478][\s.-]?\d{4}[\s.-]?\d{4})(?!\d)/g;
  (D.listings||[]).forEach(r=>{if(r.pt&&PH.test(r.pt)){PH.lastIndex=0;r.pt=r.pt.replace(PH,"").replace(/\s+([.,])/g,"$1").replace(/\s{2,}/g," ").trim()}PH.lastIndex=0})}
@@ -3959,12 +3961,14 @@ function priceInfo(x){
   const pastClose=parsePastClosing(x,rawPt);
   return (x._pi={rawPt,isLease,isAuction,isEoi,isTender,guideKind,guideTag,range,noPriceText,suffix,full,pastClose})}
 // A block is only called a deal (or a Standout) when it asks less than its own likely sale price, in the rounded figures people see,
-// never on an auction, EOI or tender guide, and never when under offer or sold.
+// never on an auction, EOI or tender guide, and never when under offer or sold. With no asking price or no likely sale price there is
+// nothing to compare, so it is never a deal, a Standout or a top pick.
 const noDeal=(p,fair)=>!!(p&&fair)&&(p>=fair||short(p)===short(fair));
 (D.listings||[]).forEach(r=>{
   if(r.uo||r.sold)r.gstar=0;
   if(SCAN_INFO.listingExpired){if(r.v==="great"||r.v==="good")r.v=null;if(r.gstar)r.gstar=0}
   if(r.p&&/\b(auction|e\.?o\.?i\.?|expressions?\s+of\s+interest|tender)\b/i.test(r.pt||"")){const pi=priceInfo(r);if(pi.guideKind){r._guide=pi.guideKind;if(r.v==="great"||r.v==="good")r.v=null;if(r.gstar)r.gstar=0}}
+  if(!r.p||!r.fair){if(r.v==="great"||r.v==="good")r.v=null;if(r.gstar)r.gstar=0}
   if(noDeal(r.p,r.fair)){if(r.v==="great"||r.v==="good")r.v="par";if(r.gstar)r.gstar=0}});
 // The ad's map point is sometimes the middle of town: several ads share it, or it sits on a town centre.
 // 400069 was looked at from above on 29 Dec 2026: its point is among the houses in Moama.
@@ -3974,8 +3978,9 @@ const noDeal=(p,fair)=>!!(p&&fair)&&(p>=fair||short(p)===short(fair));
 const STATE_CHK={};(D.listings||[]).forEach(r=>{if(!r.chk||!r.s||r.approx||r._pt)return;const s=STATE_CHK[r.s]||(STATE_CHK[r.s]={});if(r.chk.flood)s.flood=1;if(r.chk.fire)s.fire=1;if(r.chk.veg)s.veg=1});
 // The same block is sometimes advertised twice (same address, size and price). It shows once, with every ad linked on its page.
 const AKA={},RAWN=(D.listings||[]).length;
-const L=(()=>{const g={},nm=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
-  (D.listings||[]).forEach(x=>{const a=nm(x.addr),k=/^(lot )?\d/.test(a)?[a,x.a,x.p||nm(x.pt),!!x.uo].join("|"):"id"+x.id;(g[k]=g[k]||[]).push(x)});
+const sameAd=x=>{const nm=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim(),a=nm(x.addr);return /^(lot )?\d/.test(a)?[a,x.a,x.p||nm(x.pt),!!x.uo].join("|"):"id"+x.id};
+const L=(()=>{const g={};
+  (D.listings||[]).forEach(x=>{const k=sameAd(x);(g[k]=g[k]||[]).push(x)});
   return Object.values(g).map(v=>{if(v.length<2)return v[0];
     v.sort((a,b)=>(b.bed?1:0)-(a.bed?1:0)||String(b.listed||"").localeCompare(String(a.listed||"")));const m=v[0];m.ads=v.slice(1);
     ["feats","flags"].forEach(f=>m[f]=[...new Set(v.flatMap(x=>x[f]||[]))]);
@@ -4061,6 +4066,11 @@ function assessBlock(x){
   if(!hasFlood&&!(!chkBad&&!layerErr("flood")&&(c.flood||st.flood)))nc.push("flood");
   if(!hasFire&&!(!chkBad&&!layerErr("fire")&&(c.fire||st.fire)))nc.push("bushfire");
   if(!hasVeg&&!(!chkBad&&!layerErr("veg")&&(c.veg||st.veg)))nc.push("vegetation");
+  // The stricter test for a Standout or a top pick: flood, bushfire AND vegetation each looked up at this block's own map point, with a
+  // good date, no failure and no error. Something already found on an old or failed check still shows as a risk, but doesn't count here.
+  const failedMap=!!(c&&c.failed&&(!Array.isArray(c.failed)||c.failed.some(k=>/^(flood|fire|bushfire|veg|vegetation)$/i.test(String(k).trim()))));
+  const mapsOk=!chkBad&&!failedMap&&!!(x.lat&&x.lng)&&(c.at??c.ts??c.date??c.checked)!=null&&/^(|ok|done|complete|success)$/i.test(String(c.status??"").trim())
+    &&["flood","fire","veg"].every(k=>!layerErr(k)&&!!(c[k]||st[k]));
   const ncStr=nc.length?cap(joinList(nc,"and"))+" not checked":"";
   const hazards=problems.filter(p=>p.kind==="hazard").map(p=>p.text.toLowerCase());
   const nonMapProblems=problems.filter(p=>p.kind!=="hazard");
@@ -4068,7 +4078,7 @@ function assessBlock(x){
   const clear=problems.length===0&&nc.length===0;
   const hasCovenantOrLease=flagKeys.has("covenant")||flagKeys.has("nobuild")||flagKeys.has("lease");
   const searchText=[...problemTexts,ncStr,pi.guideTag,pi.isLease?"for lease":""].filter(Boolean).join(" ");
-  return (x._ab={problems,problemTexts,hazards,nonMapProblems,notChecked:nc,ncText:ncStr,clear,hasProblem:problems.length>0,hasFlood,hasFire,hasBurnt,hasVeg,hasCovenantOrLease,flagKeys,spotUncertain:!!(x.approx||x._pt),searchText})}
+  return (x._ab={problems,problemTexts,hazards,nonMapProblems,notChecked:nc,ncText:ncStr,mapsOk,clear,hasProblem:problems.length>0,hasFlood,hasFire,hasBurnt,hasVeg,hasCovenantOrLease,flagKeys,spotUncertain:!!(x.approx||x._pt),searchText})}
 // Format risk summary for tight spaces: never hide flood/bushfire/veg, show most serious first + count of any remaining, always keep not-checked.
 function formatWarn(a,maxShown=4){
   const ps=a.problems;
@@ -4088,18 +4098,27 @@ function ncExplain(a){
   }
   return `We have no verified lot-level ${joinList(a.notChecked,"or")} map result for this block, so treat ${noun} as unknown and check with the council.`;
 }
+// A Standout must have had its flood, bushfire and vegetation maps checked. One that hasn't keeps its other marks, and is counted as waiting.
+// The website, the phone page and the phone alerts (alerts.py, through standout_rules.js) all use this one rule.
+const mapsOk=x=>assessBlock(x).mapsOk;
+L.forEach(x=>{if(x.gstar&&!mapsOk(x)){x.gstar=0;x._starWait=1}});
 const hazardsOf=x=>assessBlock(x).hazards;
 const notChecked=x=>assessBlock(x).notChecked;
 const ncText=x=>assessBlock(x).ncText;
 const checksOf=x=>assessBlock(x).problemTexts;
 const gone=x=>x.uo||x.sold;
+// Why the Standouts list is empty, in words for the page. Blank when there are Standouts to show.
+const starWhy=()=>{const live=L.filter(x=>!gone(x));if(!L.length||live.some(x=>x.gstar))return "";
+  if(SCAN_INFO.listingExpired)return `The ${SCAN_INFO.shortReason}, so we don't call any block a Standout until a new scan loads.`;
+  const n=live.filter(x=>x._starWait).length,one=n===1;
+  return n?`${n} block${one?" ticks":"s tick"} everything else, but ${one?"its":"their"} flood, bushfire or vegetation maps haven't all been checked, so we don't call ${one?"it a Standout":"them Standouts"}.`:"No block ticks everything today. New listings are checked every day."};
 const noP=x=>priceInfo(x).noPriceText,adSays=x=>`Ad says “${x.pt}”`,priceFull=x=>priceInfo(x).full;
 const vkey=x=>gone(x)?"gone":x._catch?"check":(x._guide&&!x.v)?"guide":(x.v||"none");
 const verdictLabel=x=>{const vk=vkey(x);return vk==="guide"?(priceInfo(x).guideTag||VN.guide):vk==="why"?"Unusually cheap":(VN[vk]||"")};
-return {NOFIG,cleanHist,short,cut,cap,joinList,cleanBurnt,LISTING_WARN_DAYS,LISTING_MAX_DAYS,HAZARD_MAX_DAYS,parseScanDate,evaluateScan,SCAN_INFO,ncExplain,parsePriceRange,parsePastClosing,priceInfo,noDeal,STATE_CHK,AKA,RAWN,L,VN,FEAT,FLAG,assessBlock,formatWarn,hazardsOf,notChecked,ncText,checksOf,gone,noP,adSays,priceFull,vkey,verdictLabel};
+return {NOFIG,cleanHist,short,cut,cap,joinList,cleanBurnt,LISTING_WARN_DAYS,LISTING_MAX_DAYS,HAZARD_MAX_DAYS,parseScanDate,evaluateScan,SCAN_INFO,ncExplain,parsePriceRange,parsePastClosing,priceInfo,noDeal,STATE_CHK,AKA,RAWN,sameAd,L,VN,FEAT,FLAG,assessBlock,formatWarn,hazardsOf,notChecked,mapsOk,starWhy,ncText,checksOf,gone,noP,adSays,priceFull,vkey,verdictLabel};
 };
 // <AF_SHARED_END>
-const {NOFIG,cleanHist,short,cut,cap,joinList,cleanBurnt,LISTING_WARN_DAYS,LISTING_MAX_DAYS,HAZARD_MAX_DAYS,parseScanDate,evaluateScan,SCAN_INFO,ncExplain,parsePriceRange,parsePastClosing,priceInfo,noDeal,STATE_CHK,AKA,RAWN,L,VN,FEAT,FLAG,assessBlock,formatWarn,hazardsOf,notChecked,ncText,checksOf,gone,noP,adSays,priceFull,vkey,verdictLabel}=AF_CORE(D);
+const {NOFIG,cleanHist,short,cut,cap,joinList,cleanBurnt,LISTING_WARN_DAYS,LISTING_MAX_DAYS,HAZARD_MAX_DAYS,parseScanDate,evaluateScan,SCAN_INFO,ncExplain,parsePriceRange,parsePastClosing,priceInfo,noDeal,STATE_CHK,AKA,RAWN,L,VN,FEAT,FLAG,assessBlock,formatWarn,hazardsOf,notChecked,mapsOk,starWhy,ncText,checksOf,gone,noP,adSays,priceFull,vkey,verdictLabel}=AF_CORE(D);
 const STATES=["QLD","NSW","VIC","SA","WA","NT","TAS"];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -4113,8 +4132,17 @@ const ageDays=x=>{if(x.dom!=null&&isFinite(x.dom))return Math.max(0,Math.round(x
 const ageText=x=>{const d=ageDays(x);return d==null?"Time for sale not known":d<1?"Listed today":d<=60?`For sale ${d} day${d===1?"":"s"}`:`For sale ${Math.round(d/30.4)} months`};
 // percentages from the price test, rounded normally (28.5 is 29; plain Math.round gave 28 because 0.285*100 is 28.4999...)
 const pc0=v=>Math.round(+(v*100).toFixed(4));
-const GUIDE=D.bt&&D.bt.median_abs_err?`Guide only: in tests, typically about ${pc0(D.bt.median_abs_err)}% off`:"Guide only",guide2=GUIDE.charAt(0).toLowerCase()+GUIDE.slice(1);
-const guideShort=D.bt&&D.bt.median_abs_err?`guide, typically ${pc0(D.bt.median_abs_err)}% off`:"guide only";
+// Two kinds of guide. With an asking price, the guide is mostly that price (see backtest.py learn_blend), so the test of similar blocks
+// says nothing about it. Without one, it comes from similar blocks alone, and that is what the test (D.bt) measured.
+const MISS=D.bt&&D.bt.median_abs_err?D.bt.median_abs_err:0;
+const MIXED=(D.listings||[]).some(x=>x.p&&x.fair&&x.ratio&&D.ask_to_sale&&Math.abs(x.fair/(x.p*D.ask_to_sale/x.ratio)-1)>.02);
+const fromAsk=x=>!!(MIXED&&x&&x.p);
+const GUIDE_SIM=MISS?`Guide only: worked out from similar blocks. In tests, half the results were more than ${pc0(MISS)}% out`:"Guide only: worked out from similar blocks";
+const guideFull=x=>fromAsk(x)?"Guide only: it mostly follows the asking price, so it is not a separate valuation":GUIDE_SIM;
+const guide2=x=>{const g=guideFull(x);return g.charAt(0).toLowerCase()+g.slice(1)};
+const guideShort=x=>fromAsk(x)?"guide, follows the asking price":MISS?`guide, often ${pc0(MISS)}% out or more`:"guide only";
+// half of the tested sales were inside this range, half outside it
+const guideRange=x=>MISS&&MISS<1&&x.fair&&!fromAsk(x)?` About half of sales would land between ${short(x.fair/(1+MISS))} and ${short(x.fair/(1-MISS))}, and half outside that.`:"";
 const PTNOTE="Point from the ad, may be the town centre";
 const agePill=x=>`<span class="pill af-age">${ageText(x)}</span>`;
 window.AF_PRICE=priceFull;
@@ -4437,7 +4465,7 @@ function check(){
   const near=r.cs.slice(0,6);
   box.innerHTML=`<div class="pills"><span class="pill v-${v}" style="font-size:16px">${VN[v]}</span><span class="pill st">${s}${pc?" "+esc(pc):""}</span></div>
   <div class="big"><div><small>Asking</small><b>${short(p)}</b></div><div><small>Likely sale price</small><b>${short(r.fair)}</b></div><div><small>Opening offer</small><b>${short(Math.min(p,r.fair)*.93)}</b></div><div><small>Walk away above</small><b>${short(Math.min(p,r.fair*1.08))}</b></div></div>
-  <p style="margin:0">${pct>=0?`Asking is <b>${pct}% under</b> what similar blocks are listed for.`:`Asking is <b>${-pct}% over</b> what similar blocks are listed for.`} That's ${money(p/a)}/acre for ${acres(a)}. Similar blocks usually ask ${short(lo)} to ${short(hi)}, and blocks like this usually sell for about ${short(r.fair)} (${guide2}).${v==="why"?" That's so far under the usual range that there's probably a catch: ask about covenants, clearing rules, the right to build and legal access.":""} Compared with ${r.n} ${r.kind?KN[r.kind]:"blocks of mixed kinds (too few "+KN[kindOf({house:f.house,feats:f.bush?["bush"]:[]})]+" nearby)"} ${r.level==="district"?"in the same postcode district":r.level==="area"?"in the wider area (same first two postcode digits)":"across "+s} of a similar size.</p>
+  <p style="margin:0">${pct>=0?`Asking is <b>${pct}% under</b> what similar blocks are listed for.`:`Asking is <b>${-pct}% over</b> what similar blocks are listed for.`} That's ${money(p/a)}/acre for ${acres(a)}. Similar blocks usually ask ${short(lo)} to ${short(hi)}, and blocks like this usually sell for about ${short(r.fair)} (${guide2(null)}).${v==="why"?" That's so far under the usual range that there's probably a catch: ask about covenants, clearing rules, the right to build and legal access.":""} The offer figures rest on that guide, so check recent sales nearby before you use them. Compared with ${r.n} ${r.kind?KN[r.kind]:"blocks of mixed kinds (too few "+KN[kindOf({house:f.house,feats:f.bush?["bush"]:[]})]+" nearby)"} ${r.level==="district"?"in the same postcode district":r.level==="area"?"in the wider area (same first two postcode digits)":"across "+s} of a similar size.</p>
   ${near.length?`<h3 style="font-size:16px">The blocks it was compared with</h3><ul class="plain">${near.map(x=>`<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.sub)} ${x.pc}</a>: ${acres(x.a)} for ${short(x.p)} (${money(x.p/x.a)}/ac, ${x.is_sold?"sold"+(x.sold?" "+fmon(x.sold):""):VN[x.v]?VN[x.v].toLowerCase():"asking"})</li>`).join("")}</ul>`:""}`;
 }
 
@@ -4666,7 +4694,7 @@ function row(x,note){
   return `<article class="ri lc" data-bid="${id}"><div class="lc-pic">${window.L5?L5.thumb(x,"ri-ph"):""}${tags.length?`<div class="lc-tags">${tags.slice(0,2).join("")}</div>`:""}</div>
    <div class="lc-b"><p class="lc-p"><b>${x.p?short(x.p):noP(x)}</b>${pi.suffix?`<span class="lc-pk">${esc(pi.suffix)}</span>`:""}${x.ppa?`<small>${perArea(x.ppa)}</small>`:x.rough?`<small>${esc(adSays(x))}</small>`:!x.p&&adWords(x)&&adWords(x).toLowerCase()!==noP(x).toLowerCase()?`<small>${esc(adWords(x))}</small>`:""}${verdict}</p>
    <h3 class="lc-t"><a href="#${blockKey(x)}">${name} · ${acres(x.a)}</a></h3>
-   <p class="lc-s">${[x.fair?`<span><span class="nw">Likely sale ${short(x.fair)}</span> (${guideShort})</span>`:"",near?esc(near):""].filter(Boolean).join(" · ")||esc((x.type||"").split(",")[0])}</p>
+   <p class="lc-s">${[x.fair?`<span><span class="nw">Likely sale ${short(x.fair)}</span> (${guideShort(x)})</span>`:"",near?esc(near):""].filter(Boolean).join(" · ")||esc((x.type||"").split(",")[0])}</p>
    ${facts.length?`<p class="lc-f">${facts.map(f=>`<span>${esc(f)}</span>`).join("")}</p>`:""}
    ${bad?`<p class="lc-c"><b>Check:</b> ${esc(bad)}</p>`:""}
    <p class="lc-m">${x.gs==null?"No growth score":`Growth <b class="${gsClass(x.gs)}">${x.gs}</b>/100`} · ${ageText(x)}</p></div>
@@ -4682,7 +4710,7 @@ function card(x){
   return `<a class="pc" href="#${blockKey(x)}">${window.L5?L5.thumb(x,"pc-ph"):""}<span class="pc-top"><span class="pc-st">${esc(x.s)}</span><span class="pc-gs ${gsClass(x.gs)}"><b>${x.gs==null?"–":x.gs}</b>growth</span></span>
   <span class="pc-t">${esc(x.sub)}</span><span class="pc-s">${acres(x.a)}${near?" · "+esc(near):""}</span>
   <span class="pc-p"><b>${esc(priceFull(x))}</b><small>${x.ppa?perArea(x.ppa):x.rough?esc(adSays(x)):""}</small></span>
-  <span class="pc-f">${x.fair?`Likely sale <b>${short(x.fair)}</b> <small>(${guideShort})</small>`:"&nbsp;"}</span>
+  <span class="pc-f">${x.fair?`Likely sale <b>${short(x.fair)}</b> <small>(${guideShort(x)})</small>`:"&nbsp;"}</span>
   <span class="pc-tags">${t.slice(0,3).join("")}</span>${cWarn?`<span class="pc-c">${esc(cWarn)}</span>`:""}</a>`}
 const cards=(list,empty)=>list.length?list.map(card).join(""):`<div class="empty-row">${empty}</div>`;
 const rows=(list,empty)=>list.length?list.map(x=>row(x)).join(""):`<div class="empty-row">${empty}</div>`;
@@ -4692,7 +4720,7 @@ const liveL=L.filter(x=>!gone(x));
 
 // Home only shows blocks listed in the last 90 days: nothing here records anyone rechecking whether an older ad is still for sale.
 const fresh90=x=>{const d=ageDays(x);return d!=null&&d<=90};
-const TOP_ALL=liveL.filter(x=>x.gok&&(x.v==="great"||x.v==="good")&&fresh90(x)&&!x._catch&&!x.rough).sort((a,b)=>(b.gstar?1:0)-(a.gstar?1:0)||score(b)-score(a));
+const TOP_ALL=liveL.filter(x=>x.gok&&(x.v==="great"||x.v==="good")&&fresh90(x)&&!x._catch&&!x.rough&&mapsOk(x)).sort((a,b)=>(b.gstar?1:0)-(a.gstar?1:0)||score(b)-score(a));
 const TOP=TOP_ALL.slice(0,8);window.AF_TOP=TOP_ALL.map(x=>String(x.id));
 const PATH=liveL.filter(x=>x.gx&&x.gx.path&&x.gx.path.length&&x.gok).sort((a,b)=>(b.gs||0)-(a.gs||0));
 const NEWL=tracking?liveL.filter(isNew).sort((a,b)=>score(b)-score(a)):[];
@@ -4876,6 +4904,8 @@ function emptyHelp(f,q,rules){
   if(preset!=="all")opts.push(["preset",PRESETS.find(p=>p[0]===preset)[1],findBlocks(f,q,"all",null).filter(matchRural).length]);
   if(ruralSet.size)opts.push(["rural","On the block",findBlocks(f,q,preset,rules).length]);
   const best=opts.filter(o=>o[2]).sort((a,b)=>b[2]-a[2]).slice(0,4);
+  const why=preset==="star"&&!q&&!ruralSet.size&&!usedF(f).length?starWhy():"";
+  if(why)return `<b class="em-h">No Standouts right now.</b><p>${esc(why)}</p><p><button type="button" class="btn ghost" data-fx="preset">Show all blocks</button></p>`;
   return `<b class="em-h">No blocks match all of that.</b>${+f.amax&&+f.apmin>+f.amax?"<p>Your lowest price is above your highest price.</p>":""}${+f.amaxa&&+f.amin>+f.amaxa?"<p>Your smallest size is above your biggest size.</p>":""}${best.length?`<span>Take one off:</span><div class="em-a">${best.map(([k,t,n])=>`<button type="button" class="fx" data-fx="${k}">${esc(t)} ✕ <small>${n.toLocaleString("en-AU")} block${n===1?"":"s"}</small></button>`).join("")}</div>`:""}<button type="button" class="btn" data-fx="all">Reset all filters</button>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-fx]");if(!b)return;const k=b.dataset.fx;alimit=FIRST_ROWS;
   if(k==="all"){resetAll();focusOn($("acount"));return}if(k==="q")$("aq").value="";else if(k==="rural"){ruralSet.clear();pref.rc=[]}else if(k==="preset")setPreset("all");else setF(k,FDEF[k]);renderSearch();focusOn($("acount"))});
@@ -4974,7 +5004,7 @@ function renderCompare(){
   const gss=xs.filter(x=>x.gs!=null).map(x=>x.gs),bestGs=gss.length?Math.max(...gss):null;
   const rowsC=[
     ["Asking",x=>x.p?`<b>${esc(priceFull(x))}</b>`:esc(noP(x))],
-    [`Likely sale<small class="gd">${GUIDE}</small>`,x=>x.fair?short(x.fair):"–"],
+    [`Likely sale<small class="gd">Guide only: mostly follows the asking price where there is one</small>`,x=>x.fair?short(x.fair):"–"],
     ["Offer from / walk away",x=>x.offer||x.walk?`${x.offer?short(x.offer):"–"} / ${x.walk?short(x.walk):"–"}`:"–"],
     ["Size",x=>acres(x.a)],
     [UNIT==="ha"?"Per hectare":"Per acre",x=>x.ppa?perArea(x.ppa)+(bestPpa&&x.ppa===bestPpa?`<span class="af-cmp-win">★ Lowest</span>`:""):"–"],
@@ -5140,7 +5170,7 @@ function blockPage(x){
   const fut=[pathLine(x),subLine(x),(qldPlan(x)+saPlan(x)+waPlan(x))?`<div class="loc">${(qldPlan(x)+saPlan(x)+waPlan(x)).trim()}</div>`:""].join("");
   // price
   const comps=(x.cids||[]).map(i=>byId[i]).filter(Boolean).slice(0,6);
-  const price=x.fair?`<div class="nums3"><div><small>Asking</small><b>${esc(priceFull(x))}</b></div><div><small>Likely sale price</small><b>${short(x.fair)}</b></div><div><small>Open your offer at</small><b>${x.offer?short(x.offer):"–"}</b></div><div><small>Walk away above</small><b>${x.walk?short(x.walk):"–"}</b></div></div><p class="bp-guide">Likely sale price. ${GUIDE}.</p>
+  const price=x.fair?`<div class="nums3"><div><small>Asking</small><b>${esc(priceFull(x))}</b></div><div><small>Likely sale price</small><b>${short(x.fair)}</b></div><div><small>Open your offer at</small><b>${x.offer?short(x.offer):"–"}</b></div><div><small>Walk away above</small><b>${x.walk?short(x.walk):"–"}</b></div></div><p class="bp-guide">Likely sale price. ${guideFull(x)}.${guideRange(x)}</p>
     ${x.lo?`<div class="loc">Similar blocks nearby usually ask ${short(x.lo)} to ${short(x.hi)}.</div>`:""}
     <ul class="plain">${why(x).map(w=>`<li>${esc(w)}</li>`).join("")}</ul>
     ${comps.length?`<h4>Compared with</h4><ul class="plain">${comps.map(c=>`<li>${esc(c.sub||"")} ${esc(c.pc||"")}: ${acres(c.a)} for ${short(c.p)} (${money(c.p/c.a)}/ac${c.is_sold||c.sold?", sold"+(c.sold?" "+fmon(c.sold):""):", asking"})</li>`).join("")}</ul>`:""}
@@ -5171,7 +5201,7 @@ function blockPage(x){
   return `<div class="bp-bar"><button type="button" class="back" onclick="history.length>1?history.back():location.hash='home'">Back</button></div>
   <div class="bp-hero"><div class="bp-head"><div class="pills">${pills}</div><h1 tabindex="-1">${esc(name)}</h1><div class="bp-loc">${esc(x.sub)} ${x.s} ${esc(x.pc)}${x.lga?" · "+esc(x.lga)+" council":""}${x.type?" · "+esc(x.type.split(",")[0]):""}</div>
    <div class="bp-price"><b>${esc(priceFull(x))}</b><span>${x.rough?esc(adSays(x)):esc(cut(x.pt,60))}</span></div></div>
-  <div class="kf">${kf}</div>${x.fair?`<p class="bp-guide">Likely sale price. ${GUIDE}.</p>`:""}</div>${window.L5?L5.blockAerial(x):""}${take}${priceRuler(x)}
+  <div class="kf">${kf}</div>${x.fair?`<p class="bp-guide">Likely sale price. ${guideFull(x)}.${guideRange(x)}</p>`:""}</div>${window.L5?L5.blockAerial(x):""}${take}${priceRuler(x)}
   <div class="tabs2" role="tablist">${["Overview","Price","Area","Checklist","Workings"].map((t,i)=>`<button type="button" role="tab" data-tab="${i}" aria-selected="${i===0}">${t}</button>`).join("")}</div>
   <div class="tabp" data-p="0">
   ${sec(I("growth")+"Growth outlook",growth+growthRank(x))}
@@ -5190,7 +5220,7 @@ function blockPage(x){
   ${blockMethod(x)}
   </div>
   ${ddBrief(x)}
-  <div class="actbar"><div class="ab-sum"><small>Asking</small><b>${esc(priceFull(x))}</b>${x.fair?`<div class="ab-kv"><span>Likely sale</span><b>${short(x.fair)}</b></div>`:""}${x.offer?`<div class="ab-kv"><span>Open your offer at</span><b>${short(x.offer)}</b></div><div class="ab-kv"><span>Walk away above</span><b>${short(x.walk)}</b></div>`:""}${x.gs!=null?`<div class="ab-kv"><span>Growth score</span><b>${x.gs}/100</b></div>`:""}${x.fair?`<p class="ab-ag ab-gd">Likely sale price: ${guide2}.</p>`:""}</div><a class="go" href="${esc(x.u)}" target="_blank" rel="noopener">Open the listing ↗</a><button type="button" class="watch" data-w="${esc(x.id)}" aria-pressed="${!!WATCH[x.id]}">${WATCH[x.id]?"★ Saved":"☆ Save"}</button><button type="button" class="watch cmpbtn" data-c="${esc(x.id)}" aria-pressed="${CMP.includes(String(x.id))}">${CMP.includes(String(x.id))?"✓ Comparing":"Compare"}</button><button type="button" class="watch" data-dd-print="${esc(x.id)}">Print checklist</button>${window.L5?L5.shareBtn(x):""}${x.u?`<p class="ab-ag"><a href="${esc(x.u)}" target="_blank" rel="noopener">Original listing ↗</a></p>`:""}</div>`;
+  <div class="actbar"><div class="ab-sum"><small>Asking</small><b>${esc(priceFull(x))}</b>${x.fair?`<div class="ab-kv"><span>Likely sale</span><b>${short(x.fair)}</b></div>`:""}${x.offer?`<div class="ab-kv"><span>Open your offer at</span><b>${short(x.offer)}</b></div><div class="ab-kv"><span>Walk away above</span><b>${short(x.walk)}</b></div>`:""}${x.gs!=null?`<div class="ab-kv"><span>Growth score</span><b>${x.gs}/100</b></div>`:""}${x.fair?`<p class="ab-ag ab-gd">Likely sale price: ${guide2(x)}.</p>`:""}</div><a class="go" href="${esc(x.u)}" target="_blank" rel="noopener">Open the listing ↗</a><button type="button" class="watch" data-w="${esc(x.id)}" aria-pressed="${!!WATCH[x.id]}">${WATCH[x.id]?"★ Saved":"☆ Save"}</button><button type="button" class="watch cmpbtn" data-c="${esc(x.id)}" aria-pressed="${CMP.includes(String(x.id))}">${CMP.includes(String(x.id))?"✓ Comparing":"Compare"}</button><button type="button" class="watch" data-dd-print="${esc(x.id)}">Print checklist</button>${window.L5?L5.shareBtn(x):""}${x.u?`<p class="ab-ag"><a href="${esc(x.u)}" target="_blank" rel="noopener">Original listing ↗</a></p>`:""}</div>`;
 }
 
 
@@ -5236,8 +5266,8 @@ window.__search=()=>{if(preset==="mine"){alimit=FIRST_ROWS;renderSearch()}};
    <p class="muted" style="font-size:16px;margin:8px 0 0">Honest limits: part of each jump is more small blocks selling later (small blocks fetch more per acre), and land already marked for suburbs is usually priced for it. The best chances are cheap blocks <i>next to</i> the planned area, before the plan grows. These are odds, not promises.</p>
    <h3 style="font-size:16px;margin-top:12px">Blocks on a growth path that tick your must-haves (${pth.length})</h3>`;
   $("pathList").innerHTML=pth.length?pth.slice(0,15).map(x=>row(x)).join(""):'<div class="empty">None right now. New listings are checked every day.</div>';
-  if(D.bt){const B=D.bt,t=`On ${B.n?B.n.toLocaleString("en-AU")+" ":""}recent sales it hadn't seen, it was typically about ${pc0(B.median_abs_err)}% off. It came within 20% for ${pc0(B.within20)}% of them and within 35% for ${pc0(B.within35)}%.`;["howAcc","faqAcc"].forEach(k=>{if($(k))$(k).textContent=t})}
-  const B=D.bt;if(B){const e=$("btNote");e.hidden=false;e.innerHTML=`<b>Tested honestly:</b> the likely sale price was learned from ${esc(String(B.learned_on).replace(/\d{4}-\d\d-\d\d/g,fdate))}, then checked on the ${esc(String(B.tested_on).replace(/\d{4}-\d\d-\d\d/g,fdate))}, using only sales that happened before each one. It was typically about <b>${pc0(B.median_abs_err)}% off</b>. It came within 20% for ${Math.round(B.within20*10)} in 10 blocks and within 35% for ${Math.round(B.within35*10)} in 10, and on average it came out ${Math.abs(Math.round((1-B.median_ratio)*100))}% ${B.median_ratio<1?"under":"over"} the real price. Use it as a guide for your opening offer, then check the agent's recent sales nearby before you bid. (Tried 15 Nov: more comparison blocks, closer-match weighting and counting real sales double. None of them made it more accurate on the newest sales, so the method stayed the same.)`}
+  if(D.bt){const B=D.bt,t=`On ${B.n?B.n.toLocaleString("en-AU")+" ":""}recent sales it hadn't seen, a price worked out from similar blocks alone was more than ${pc0(B.median_abs_err)}% out half the time. It came within 20% for ${pc0(B.within20)}% of them and within 35% for ${pc0(B.within35)}%. When a block has an asking price, its likely sale price mostly follows that price instead.`;["howAcc","faqAcc"].forEach(k=>{if($(k))$(k).textContent=t})}
+  const B=D.bt;if(B){const e=$("btNote");e.hidden=false;e.innerHTML=`<b>Tested honestly, for a price worked out from similar blocks alone:</b> the method was learned from ${esc(String(B.learned_on).replace(/\d{4}-\d\d-\d\d/g,fdate))}, then checked on the ${esc(String(B.tested_on).replace(/\d{4}-\d\d-\d\d/g,fdate))}, using only sales that happened before each one. Half the results were more than <b>${pc0(B.median_abs_err)}%</b> out. It came within 20% for ${Math.round(B.within20*10)} in 10 blocks and within 35% for ${Math.round(B.within35*10)} in 10, and on average it came out ${Math.abs(Math.round((1-B.median_ratio)*100))}% ${B.median_ratio<1?"under":"over"} the real price. Use it as a guide for your opening offer, then check the agent's recent sales nearby before you bid. (Tried 15 Nov: more comparison blocks, closer-match weighting and counting real sales double. None of them made it more accurate on the newest sales, so the method stayed the same.)`}
 })();
 // ---- LAYERS: shared charts (plain HTML bars, hover or tap for detail) and the deeper sections
 const pct=v=>pc0(v)+"%";
@@ -5294,9 +5324,9 @@ function homeCharts(){homeCounts();pageReads();
 }
 function methodCards(){
   const B=D.bt,A=L.filter(x=>!gone(x));
-  const steps=[["Scan",`${RAWN.toLocaleString("en-AU")} listings read every day from Farmbuy`],["Check",`Each scan must pass data and page checks before the site updates`],["Locate",`Drive times, towns, hospitals, water, rain, slope, flood, fire and zoning for each block`],["Score",`Growth score from 25 years of sales: cheap, not yet boomed, near a city or holiday town`],["Price",`Likely sale price from the 12 most similar blocks, real sales counted first`],["Publish",`Only when every check passes; the last good version stays up otherwise`]];
+  const steps=[["Scan",`${RAWN.toLocaleString("en-AU")} listings read every day from Farmbuy`],["Check",`Each scan must pass data and page checks before the site updates`],["Locate",`Drive times, towns, hospitals, water, rain, slope, flood, fire and zoning for each block`],["Score",`Growth score from 25 years of sales: cheap, not yet boomed, near a city or holiday town`],["Price",`Likely sale price: mostly follows the asking price where there is one, otherwise worked out from up to 12 similar blocks`],["Publish",`Only when every check passes; the last good version stays up otherwise`]];
   const pipe=fig("The daily process","From listing to score, every morning",`<ol class="pipe">${steps.map(([a,b],i)=>`<li><span>${String(i+1).padStart(2,"0")}</span><b>${a}</b><small>${b}</small></li>`).join("")}</ol>`);
-  const acc=B?fig("How accurate is the likely sale price?",`Tested on the ${esc(String(B.tested_on).replace(/\d{4}-\d\d-\d\d/g,fdate))}, priced only with older sales`,hbars([{l:"Within 20%",v:B.within20},{l:"Within 35%",v:B.within35},{l:"In the offer range",v:B.offer_band_ok}],pct,1)+`<div class="kv"><span>Typical miss</span><b>${pct(B.median_abs_err)}</b><span>On average</span><b>${Math.abs(Math.round((1-B.median_ratio)*100))}% ${B.median_ratio<1?"under":"over"}</b></div>`,
+  const acc=B?fig("How close do similar blocks get to the sale price?",`Without using the asking price. Tested on the ${esc(String(B.tested_on).replace(/\d{4}-\d\d-\d\d/g,fdate))}, priced only with older sales`,hbars([{l:"Within 20%",v:B.within20},{l:"Within 35%",v:B.within35},{l:"Within 15%",v:B.offer_band_ok}],pct,1)+`<div class="kv"><span>Half were out by more than</span><b>${pct(B.median_abs_err)}</b><span>On average</span><b>${Math.abs(Math.round((1-B.median_ratio)*100))}% ${B.median_ratio<1?"under":"over"}</b></div>`,
     `Rural land is hard to price: no two blocks are alike and few sell. Use the likely sale price as a guide for your opening offer, then check the agent's recent sales nearby.`):"";
   const w=fig("What the Growth score rewards","Tested on 25 years of sales in every state",hbars([{l:"Location",v:22.8,tip:"City, holiday town, beach, big town, town with the basics, hospital: up to 23 points"},{l:"Cheap area",v:20,hl:true,tip:"Area still cheap for its state: up to 20 points"},{l:"Water and land",v:17,tip:"Creek or river, dam or bore, rain, size, gentle slope: up to 17 points"},{l:"Price and split",v:10,tip:"Priced under similar blocks, could be split: up to 10 points"},{l:"Population, market",v:8,tip:"Council population forecast and how busy the local market is: up to 8 points"},{l:"Things to do",v:7.8,tip:"Parks, wineries, holiday stays nearby: up to 8 points"},{l:"Growth path",v:6,tip:"Tree-change belt or next to land set aside for suburbs: up to 6 points"},{l:"Hasn't boomed",v:3,tip:"Land values not already up fast (not used in QLD): up to 3 points"}],v=>Math.round(v)+" pts"),
     `A cheap area was the strongest single sign of future growth, in both decades tested. Location counts at 60% because it only paid off in the newer decade. Points come off for steep land, flood, fire and other risks.`);
@@ -5326,7 +5356,7 @@ function compsChart(x,comps){
   return `<h4>Price per acre against the comparisons</h4>${hbars(it,money)}<p class="ch-n"><b>What it means:</b> ${below} of ${c.length} similar blocks cost more per acre than this one. Smaller blocks usually cost more per acre, so size counts too.</p>`}
 function blockMethod(x){
   const B=D.bt,n=x.comps||(x.cids||[]).length,ns=x.nsold||0;
-  const rows=[["Compared with",n?`${n} similar blocks ${LVL[x.lvl]||""}`:"Not enough similar blocks"],["Real sales among them",ns?`${ns}`:"None, so asking prices were scaled down"],["Asking to sale",`Asking prices count at ${pct(D.ask_to_sale||.86)}, as blocks usually sell under asking`],["Size adjustment",`Bigger blocks cost less per acre: twice the land costs about ${pct(Math.pow(2,(D.model&&D.model.b)||.3)-1)} more`],["Growth score","Points for a cheap area, location, water and land, price, population, things to do and a growth path; points off for risks"],["Accuracy",B?`Typically about ${pc0(B.median_abs_err)}% off. Within 20% for ${Math.round(B.within20*10)} in 10 sales and within 35% for ${Math.round(B.within35*10)} in 10, on sales it hadn't seen`:"–"],["Data",`Listing read ${esc(fdate(LATEST))}. Road drive times from OpenStreetMap, rain from the Bureau of Meteorology, zones from state planning maps`]];
+  const rows=[["Compared with",n?`${n} similar blocks ${LVL[x.lvl]||""}`:"Not enough similar blocks"],["Real sales among them",ns?`${ns}`:"None, so asking prices were scaled down"],["Asking to sale",`Asking prices count at ${pct(D.ask_to_sale||.86)}, as blocks usually sell under asking`],["Size adjustment",`Bigger blocks cost less per acre: twice the land costs about ${pct(Math.pow(2,(D.model&&D.model.b)||.3)-1)} more`],["Growth score","Points for a cheap area, location, water and land, price, population, things to do and a growth path; points off for risks"],["Accuracy",B?`${fromAsk(x)&&x.fair?"The likely sale price here mostly follows the asking price, which this test left out. ":""}A price worked out from similar blocks alone was more than ${pc0(B.median_abs_err)}% out half the time. It came within 20% for ${Math.round(B.within20*10)} in 10 sales and within 35% for ${Math.round(B.within35*10)} in 10`:"–"],["Data",`Listing read ${esc(fdate(LATEST))}. Road drive times from OpenStreetMap, rain from the Bureau of Meteorology, zones from state planning maps`]];
   return `<div class="dpanel wide"><b class="dp-h">The workings</b><ul class="dp-list">${rows.map(([a,b])=>`<li><span>${a}</span><span>${b}</span></li>`).join("")}</ul></div>`}
 function searchSummary(r){
   const P=r.filter(x=>x.p),g=r.filter(x=>x.gs!=null);
@@ -5419,7 +5449,7 @@ function layout(){
 function pins(){
   const ph=W<=760,box=$("pins4"),svg=$("s4");box.innerHTML="";let sv="";
   const stars=(window.AF_TOP||[]).map(i=>byId[i]).filter(x=>x&&x.p&&x.lat&&!x.approx);
-  const pick=[];for(const x of stars){if(pick.every(y=>Math.hypot(x.lng-y.lng,x.lat-y.lat)>7))pick.push(x);if(pick.length===3)break}
+  let pick=[];for(const gap of [7,5,3]){pick=[];for(const x of stars){if(pick.every(y=>Math.hypot(x.lng-y.lng,x.lat-y.lat)>gap))pick.push(x);if(pick.length===3)break}if(pick.length===3)break}   // fewer picks: let them sit closer
   // left label for the most western block, bottom right for the most southern, so the lines don't cross
   if(ph)pick.length=Math.min(2,pick.length);pick.sort((a,b)=>a.lng-b.lng);if(!ph&&pick[2]&&pick[2].lat<pick[1].lat)pick.push(pick.splice(1,1)[0]);
   /* labels sit in open sea, each in the free spot nearest its own block, so no line runs across the country */
