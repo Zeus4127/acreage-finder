@@ -89,7 +89,7 @@ Re-run every Monday by `run_daily.sh`.
   rising in QLD, so "hasn't boomed yet" is left out for QLD blocks.
 - `growth_jumps.py`: what the NSW areas that went up 10 times had in common (cheap, 40-90 km from a city).
 - `backtest.py`: the likely sale price, learned on older sales and tested on the newest fifth using
-  only earlier sales. Typically about 26% off. Tried on 15 Nov 2026: more comparisons, similarity
+  only earlier sales. This tests similar blocks alone, not the price shown when a block has an asking price. Tried on 15 Nov 2026: more comparisons, similarity
   weights and counting sales double; no real gain on the newest sales, so the method was kept.
   Fixed the same day: NSW government sales include non-market sales (family transfers, part shares), now
   dropped when far outside the council's normal $/acre; and NSW sales with "house unknown" were tested as if
@@ -119,6 +119,9 @@ The free system runs on its own until then. When there's money to spend, in this
 4. **Phone alerts:** built into the Acreage Finder app (1.5+), free. Each refresh writes `alerts-feed.json`
    (new Standouts and new matches for `alert-rules.json`); the app checks it in the background about every 3 hours,
    even when closed, and shows a notification that opens the listing. Allow notifications when the app asks.
+   Each block is announced once, even with two ads, and once more if it becomes a Standout later. If the Standout rules can't run
+   (no Node, or a broken rule file) `alerts.py` stops with exit code 1, marks nothing as sent, and the next good run catches up.
+   Test it with `python3 -I checks/test_alerts.py`: made-up blocks in a temporary folder, nothing sent.
 
 ### Price test, 17 Nov 2026
 Tried 60 versions of the likely sale price (6, 9, 12 or 16 comparisons; plain median, closeness-weighted median or

@@ -1,0 +1,71 @@
+{
+ "about": "Made-up listings for check_standout_table.js. Each one ticks everything a Standout needs except what its row changes. The same rows go through the website, the phone page and the phone alerts, and all three must give the answer in 'want'. In dates, @-3d means three days ago and @+3d three days ahead; add T for a date with a time. drop lists facts the listing does not have at all.",
+ "seeds": [
+  {"s": "NSW", "chk": {"at": "@-3d", "flood": "Flood area", "fire": "Bushfire prone", "veg": "Protected vegetation"}},
+  {"s": "VIC", "chk": {"at": "@-3d", "flood": "Flood area", "fire": "Bushfire prone", "veg": "Protected vegetation"}},
+  {"s": "QLD", "chk": {"at": "@-3d", "flood": "Flood area", "veg": "Protected vegetation"}}
+ ],
+ "rows": [
+  {"id": "990001", "name": "all three maps checked, nothing found", "want": true, "chk": {"at": "@-3d"}},
+  {"id": "990002", "name": "all three checked, bushfire and vegetation found", "want": true, "chk": {"at": "@-3d", "fire": "Bushfire prone", "veg": "Protected vegetation"}},
+  {"id": "990003", "name": "checked 179 days ago, still in date", "want": true, "chk": {"at": "@-179d"}},
+  {"id": "990004", "name": "checked today, date with a time", "want": true, "chk": {"at": "@-0dT"}},
+  {"id": "990005", "name": "status says ok", "want": true, "set": {"s": "VIC"}, "chk": {"at": "@-3d", "status": "ok"}},
+
+  {"id": "990101", "name": "no map check at all", "want": false, "chk": null},
+  {"id": "990102", "name": "empty map check", "want": false, "chk": {}},
+  {"id": "990103", "name": "state has no bushfire map (QLD)", "want": false, "set": {"s": "QLD"}, "chk": {"at": "@-3d"}},
+  {"id": "990104", "name": "state has no maps (SA)", "want": false, "set": {"s": "SA"}, "chk": {"at": "@-3d"}},
+  {"id": "990105", "name": "vegetation answer missing", "want": false, "chk": {"at": "@-3d", "veg": null}},
+  {"id": "990106", "name": "bushfire answer false", "want": false, "chk": {"at": "@-3d", "fire": false}},
+
+  {"id": "990201", "name": "vegetation on the failed list", "want": false, "chk": {"at": "@-3d", "veg": null, "failed": ["veg"]}},
+  {"id": "990202", "name": "flood on the failed list, nothing else said", "want": false, "chk": {"at": "@-3d", "failed": ["flood"]}},
+  {"id": "990203", "name": "bushfire on the failed list by its full name", "want": false, "chk": {"at": "@-3d", "failed": ["bushfire"]}},
+  {"id": "990204", "name": "whole check failed", "want": false, "chk": {"at": "@-3d", "failed": true}},
+  {"id": "990205", "name": "failed given as a word", "want": false, "chk": {"at": "@-3d", "failed": "veg"}},
+  {"id": "990206", "name": "vegetation failed but an older answer is still there", "want": false, "chk": {"at": "@-3d", "veg": "Protected vegetation", "failed": ["veg"]}},
+
+  {"id": "990301", "name": "flood map error", "want": false, "chk": {"at": "@-3d", "flood_err": true}},
+  {"id": "990302", "name": "bushfire map error", "want": false, "chk": {"at": "@-3d", "fire_err": true}},
+  {"id": "990303", "name": "vegetation map error", "want": false, "chk": {"at": "@-3d", "veg_err": "timed out"}},
+  {"id": "990304", "name": "check marked err", "want": false, "chk": {"at": "@-3d", "err": "http 500"}},
+  {"id": "990305", "name": "check marked error", "want": false, "chk": {"at": "@-3d", "error": "denied"}},
+  {"id": "990306", "name": "status timeout", "want": false, "chk": {"at": "@-3d", "status": " Timeout "}},
+  {"id": "990307", "name": "status maintenance", "want": false, "chk": {"at": "@-3d", "status": "maintenance"}},
+  {"id": "990308", "name": "check marked stale", "want": false, "chk": {"at": "@-3d", "stale": true}},
+
+  {"id": "990401", "name": "checked 181 days ago", "want": false, "chk": {"at": "@-181d"}},
+  {"id": "990402", "name": "checked two years ago", "want": false, "chk": {"at": "@-730d"}},
+  {"id": "990403", "name": "too old, though all three found something", "want": false, "chk": {"at": "@-400d", "flood": "Flood area", "fire": "Bushfire prone", "veg": "Protected vegetation"}},
+  {"id": "990404", "name": "dated three days ahead", "want": false, "chk": {"at": "@+3d"}},
+  {"id": "990405", "name": "dated ahead, with a time", "want": false, "chk": {"at": "@+1dT"}},
+  {"id": "990406", "name": "date can't be read", "want": false, "chk": {"at": "last week"}},
+  {"id": "990407", "name": "impossible date", "want": false, "chk": {"at": "2026-02-30"}},
+  {"id": "990408", "name": "no date", "want": false, "chk": {"flood": "", "fire": "", "veg": ""}},
+  {"id": "990409", "name": "blank date", "want": false, "chk": {"at": ""}},
+
+  {"id": "990501", "name": "rough map point", "want": false, "set": {"approx": 1}, "chk": {"at": "@-3d"}},
+  {"id": "990502", "name": "map point in the middle of town", "want": false, "set": {"town": ["Testville", 1]}, "chk": {"at": "@-3d"}},
+  {"id": "990503", "name": "map point shared with another ad (1)", "want": false, "set": {"lat": -33.5, "lng": 149.5}, "chk": {"at": "@-3d"}},
+  {"id": "990504", "name": "map point shared with another ad (2)", "want": false, "set": {"lat": -33.5, "lng": 149.5}, "chk": {"at": "@-3d"}},
+  {"id": "990505", "name": "no map point", "want": false, "set": {"lat": null, "lng": null}, "chk": {"at": "@-3d"}},
+  {"id": "990506", "name": "same block advertised twice: the ad shown has a rough point", "want": false, "set": {"addr": "77 Twin Road, Testville NSW 2999", "bed": 3, "approx": 1}, "chk": null},
+  {"id": "990507", "name": "same block advertised twice: the hidden ad was checked", "want": false, "set": {"addr": "77 Twin Road, Testville NSW 2999"}, "chk": {"at": "@-3d"}},
+
+  {"id": "990601", "name": "no asking price (null)", "want": false, "set": {"p": null, "pt": "Contact agent"}, "chk": {"at": "@-3d"}},
+  {"id": "990602", "name": "asking price 0", "want": false, "set": {"p": 0, "pt": "Contact agent"}, "chk": {"at": "@-3d"}},
+  {"id": "990603", "name": "asking price left out", "want": false, "drop": ["p"], "chk": {"at": "@-3d"}},
+  {"id": "990604", "name": "asking price is words", "want": false, "set": {"p": "Price on request"}, "chk": {"at": "@-3d"}},
+  {"id": "990605", "name": "asking price is digits held as text", "want": false, "set": {"p": "400000"}, "chk": {"at": "@-3d"}},
+  {"id": "990606", "name": "asking price below zero", "want": false, "set": {"p": -1}, "chk": {"at": "@-3d"}},
+  {"id": "990607", "name": "no likely sale price (null)", "want": false, "set": {"fair": null}, "chk": {"at": "@-3d"}},
+  {"id": "990608", "name": "likely sale price 0", "want": false, "set": {"fair": 0}, "chk": {"at": "@-3d"}},
+  {"id": "990609", "name": "likely sale price left out", "want": false, "drop": ["fair"], "chk": {"at": "@-3d"}},
+  {"id": "990610", "name": "likely sale price is text", "want": false, "set": {"fair": "520000"}, "chk": {"at": "@-3d"}},
+  {"id": "990611", "name": "neither price", "want": false, "set": {"p": null, "fair": null}, "chk": {"at": "@-3d"}},
+  {"id": "990612", "name": "good deal badge but no asking price", "want": false, "set": {"p": null, "v": "good"}, "chk": {"at": "@-3d"}},
+  {"id": "990613", "name": "advertised twice, neither ad has a price (1)", "want": false, "set": {"p": null, "pt": "Contact agent", "addr": "88 Twin Road, Testville NSW 2999", "bed": 3}, "chk": {"at": "@-3d"}},
+  {"id": "990614", "name": "advertised twice, neither ad has a price (2)", "want": false, "set": {"p": null, "pt": "Contact agent", "addr": "88 Twin Road, Testville NSW 2999"}, "chk": {"at": "@-3d"}}
+ ]
+}

@@ -22,7 +22,11 @@ srv.listen(0,'127.0.0.1',async()=>{const base=`http://127.0.0.1:${srv.address().
     ok(await p.evaluate(()=>ACREAGE_DATA.listings.length)>=2000,`${label}: fewer than 2,000 listings`);
     ok(await p.locator('#v-search .ri').count()>=10,`${label}: Search shows too few rows`);
     await p.click('[data-sv="map"]');await p.waitForTimeout(500);ok(await p.evaluate(()=>document.querySelectorAll('#amap circle').length)>=100,`${label}: the map has too few pins`);
-    await open('index.html','home');await p.click('#hStars a.pc');
+    await open('index.html','home');
+    // no top picks is fine on a day with none, but the page must say so: a blank area is a fault
+    const picks=await p.evaluate(()=>{const e=document.querySelector('#hStars');return{n:e?[...e.querySelectorAll('a.pc')].filter(a=>a.textContent.trim()).length:0,said:e?e.textContent:''}});
+    ok(picks.n>=1||/No top picks right now/.test(picks.said),`${label}: no top picks on Home, and it doesn't say so`);
+    if(picks.n)await p.click('#hStars a.pc');else await p.evaluate(()=>{const x=window.ACREAGE_DATA.listings.find(x=>!x.uo&&!x.sold&&x.p&&x.fair);location.href='search.html#block-'+x.id});
     try{await p.waitForSelector('#bp .bsec',{state:'attached',timeout:30000})}catch(e){}   // the block's details come from the full data file
     ok(await p.evaluate(()=>location.hash.startsWith('#block-')&&document.querySelectorAll('#bp .bsec').length>=8&&!!document.querySelector('#bp .actbar a.go[href^="http"]')),`${label}: a top pick didn't open its block page`);
     ok(!errs.length,`${label}: ${errs.slice(0,3).join(' | ')}`);await c.close()}

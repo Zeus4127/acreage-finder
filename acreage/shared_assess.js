@@ -8,6 +8,8 @@ const cut=(s,n)=>{s=String(s||"");if(s.length<=n)return s;const c=s.slice(0,n+1)
 const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):"";
 const joinList=(a,conj="and")=>a.length<=1?(a[0]||""):a.length===2?a[0]+" "+conj+" "+a[1]:a.slice(0,-1).join(", ")+" "+conj+" "+a[a.length-1];
 const cleanBurnt=s=>String(s||"").replace(/\b(19|20)(\d{2})(19|20)(\d{2})(?:\.0+)?\b/g,"$1$2–$3$4").replace(/\.0+\b/g,"");
+// A price we can use is a plain number above zero. Anything else (none, 0, words) is treated as no price at all, so it is never shown or compared.
+(D.listings||[]).forEach(r=>["p","fair"].forEach(k=>{if(r[k]!=null&&!(typeof r[k]==="number"&&r[k]>0&&r[k]<Infinity))r[k]=null}));
 // Agents' phone numbers sometimes sit in the price words ("PLS CALL 07 4xxx xxxx"): keep them out of what is shown.
 {const PH=/(?<![\d$])(?:\(?0[2378]\)?[\s.-]?\d{4}[\s.-]?\d{4}|04\d{2}[\s.-]?\d{3}[\s.-]?\d{3}|1[38]00[\s.-]?\d{3}[\s.-]?\d{3}|\+?61[\s.-]?[2-478][\s.-]?\d{4}[\s.-]?\d{4})(?!\d)/g;
  (D.listings||[]).forEach(r=>{if(r.pt&&PH.test(r.pt)){PH.lastIndex=0;r.pt=r.pt.replace(PH,"").replace(/\s+([.,])/g,"$1").replace(/\s{2,}/g," ").trim()}PH.lastIndex=0})}
@@ -273,12 +275,14 @@ function priceInfo(x){
   const pastClose=parsePastClosing(x,rawPt);
   return (x._pi={rawPt,isLease,isAuction,isEoi,isTender,guideKind,guideTag,range,noPriceText,suffix,full,pastClose})}
 // A block is only called a deal (or a Standout) when it asks less than its own likely sale price, in the rounded figures people see,
-// never on an auction, EOI or tender guide, and never when under offer or sold.
+// never on an auction, EOI or tender guide, and never when under offer or sold. With no asking price or no likely sale price there is
+// nothing to compare, so it is never a deal, a Standout or a top pick.
 const noDeal=(p,fair)=>!!(p&&fair)&&(p>=fair||short(p)===short(fair));
 (D.listings||[]).forEach(r=>{
   if(r.uo||r.sold)r.gstar=0;
   if(SCAN_INFO.listingExpired){if(r.v==="great"||r.v==="good")r.v=null;if(r.gstar)r.gstar=0}
   if(r.p&&/\b(auction|e\.?o\.?i\.?|expressions?\s+of\s+interest|tender)\b/i.test(r.pt||"")){const pi=priceInfo(r);if(pi.guideKind){r._guide=pi.guideKind;if(r.v==="great"||r.v==="good")r.v=null;if(r.gstar)r.gstar=0}}
+  if(!r.p||!r.fair){if(r.v==="great"||r.v==="good")r.v=null;if(r.gstar)r.gstar=0}
   if(noDeal(r.p,r.fair)){if(r.v==="great"||r.v==="good")r.v="par";if(r.gstar)r.gstar=0}});
 // The ad's map point is sometimes the middle of town: several ads share it, or it sits on a town centre.
 // 400069 was looked at from above on 29 Dec 2026: its point is among the houses in Moama.
@@ -288,8 +292,9 @@ const noDeal=(p,fair)=>!!(p&&fair)&&(p>=fair||short(p)===short(fair));
 const STATE_CHK={};(D.listings||[]).forEach(r=>{if(!r.chk||!r.s||r.approx||r._pt)return;const s=STATE_CHK[r.s]||(STATE_CHK[r.s]={});if(r.chk.flood)s.flood=1;if(r.chk.fire)s.fire=1;if(r.chk.veg)s.veg=1});
 // The same block is sometimes advertised twice (same address, size and price). It shows once, with every ad linked on its page.
 const AKA={},RAWN=(D.listings||[]).length;
-const L=(()=>{const g={},nm=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
-  (D.listings||[]).forEach(x=>{const a=nm(x.addr),k=/^(lot )?\d/.test(a)?[a,x.a,x.p||nm(x.pt),!!x.uo].join("|"):"id"+x.id;(g[k]=g[k]||[]).push(x)});
+const sameAd=x=>{const nm=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim(),a=nm(x.addr);return /^(lot )?\d/.test(a)?[a,x.a,x.p||nm(x.pt),!!x.uo].join("|"):"id"+x.id};
+const L=(()=>{const g={};
+  (D.listings||[]).forEach(x=>{const k=sameAd(x);(g[k]=g[k]||[]).push(x)});
   return Object.values(g).map(v=>{if(v.length<2)return v[0];
     v.sort((a,b)=>(b.bed?1:0)-(a.bed?1:0)||String(b.listed||"").localeCompare(String(a.listed||"")));const m=v[0];m.ads=v.slice(1);
     ["feats","flags"].forEach(f=>m[f]=[...new Set(v.flatMap(x=>x[f]||[]))]);
@@ -375,6 +380,11 @@ function assessBlock(x){
   if(!hasFlood&&!(!chkBad&&!layerErr("flood")&&(c.flood||st.flood)))nc.push("flood");
   if(!hasFire&&!(!chkBad&&!layerErr("fire")&&(c.fire||st.fire)))nc.push("bushfire");
   if(!hasVeg&&!(!chkBad&&!layerErr("veg")&&(c.veg||st.veg)))nc.push("vegetation");
+  // The stricter test for a Standout or a top pick: flood, bushfire AND vegetation each looked up at this block's own map point, with a
+  // good date, no failure and no error. Something already found on an old or failed check still shows as a risk, but doesn't count here.
+  const failedMap=!!(c&&c.failed&&(!Array.isArray(c.failed)||c.failed.some(k=>/^(flood|fire|bushfire|veg|vegetation)$/i.test(String(k).trim()))));
+  const mapsOk=!chkBad&&!failedMap&&!!(x.lat&&x.lng)&&(c.at??c.ts??c.date??c.checked)!=null&&/^(|ok|done|complete|success)$/i.test(String(c.status??"").trim())
+    &&["flood","fire","veg"].every(k=>!layerErr(k)&&!!(c[k]||st[k]));
   const ncStr=nc.length?cap(joinList(nc,"and"))+" not checked":"";
   const hazards=problems.filter(p=>p.kind==="hazard").map(p=>p.text.toLowerCase());
   const nonMapProblems=problems.filter(p=>p.kind!=="hazard");
@@ -382,7 +392,7 @@ function assessBlock(x){
   const clear=problems.length===0&&nc.length===0;
   const hasCovenantOrLease=flagKeys.has("covenant")||flagKeys.has("nobuild")||flagKeys.has("lease");
   const searchText=[...problemTexts,ncStr,pi.guideTag,pi.isLease?"for lease":""].filter(Boolean).join(" ");
-  return (x._ab={problems,problemTexts,hazards,nonMapProblems,notChecked:nc,ncText:ncStr,clear,hasProblem:problems.length>0,hasFlood,hasFire,hasBurnt,hasVeg,hasCovenantOrLease,flagKeys,spotUncertain:!!(x.approx||x._pt),searchText})}
+  return (x._ab={problems,problemTexts,hazards,nonMapProblems,notChecked:nc,ncText:ncStr,mapsOk,clear,hasProblem:problems.length>0,hasFlood,hasFire,hasBurnt,hasVeg,hasCovenantOrLease,flagKeys,spotUncertain:!!(x.approx||x._pt),searchText})}
 // Format risk summary for tight spaces: never hide flood/bushfire/veg, show most serious first + count of any remaining, always keep not-checked.
 function formatWarn(a,maxShown=4){
   const ps=a.problems;
@@ -402,13 +412,22 @@ function ncExplain(a){
   }
   return `We have no verified lot-level ${joinList(a.notChecked,"or")} map result for this block, so treat ${noun} as unknown and check with the council.`;
 }
+// A Standout must have had its flood, bushfire and vegetation maps checked. One that hasn't keeps its other marks, and is counted as waiting.
+// The website, the phone page and the phone alerts (alerts.py, through standout_rules.js) all use this one rule.
+const mapsOk=x=>assessBlock(x).mapsOk;
+L.forEach(x=>{if(x.gstar&&!mapsOk(x)){x.gstar=0;x._starWait=1}});
 const hazardsOf=x=>assessBlock(x).hazards;
 const notChecked=x=>assessBlock(x).notChecked;
 const ncText=x=>assessBlock(x).ncText;
 const checksOf=x=>assessBlock(x).problemTexts;
 const gone=x=>x.uo||x.sold;
+// Why the Standouts list is empty, in words for the page. Blank when there are Standouts to show.
+const starWhy=()=>{const live=L.filter(x=>!gone(x));if(!L.length||live.some(x=>x.gstar))return "";
+  if(SCAN_INFO.listingExpired)return `The ${SCAN_INFO.shortReason}, so we don't call any block a Standout until a new scan loads.`;
+  const n=live.filter(x=>x._starWait).length,one=n===1;
+  return n?`${n} block${one?" ticks":"s tick"} everything else, but ${one?"its":"their"} flood, bushfire or vegetation maps haven't all been checked, so we don't call ${one?"it a Standout":"them Standouts"}.`:"No block ticks everything today. New listings are checked every day."};
 const noP=x=>priceInfo(x).noPriceText,adSays=x=>`Ad says “${x.pt}”`,priceFull=x=>priceInfo(x).full;
 const vkey=x=>gone(x)?"gone":x._catch?"check":(x._guide&&!x.v)?"guide":(x.v||"none");
 const verdictLabel=x=>{const vk=vkey(x);return vk==="guide"?(priceInfo(x).guideTag||VN.guide):vk==="why"?"Unusually cheap":(VN[vk]||"")};
-return {NOFIG,cleanHist,short,cut,cap,joinList,cleanBurnt,LISTING_WARN_DAYS,LISTING_MAX_DAYS,HAZARD_MAX_DAYS,parseScanDate,evaluateScan,SCAN_INFO,ncExplain,parsePriceRange,parsePastClosing,priceInfo,noDeal,STATE_CHK,AKA,RAWN,L,VN,FEAT,FLAG,assessBlock,formatWarn,hazardsOf,notChecked,ncText,checksOf,gone,noP,adSays,priceFull,vkey,verdictLabel};
+return {NOFIG,cleanHist,short,cut,cap,joinList,cleanBurnt,LISTING_WARN_DAYS,LISTING_MAX_DAYS,HAZARD_MAX_DAYS,parseScanDate,evaluateScan,SCAN_INFO,ncExplain,parsePriceRange,parsePastClosing,priceInfo,noDeal,STATE_CHK,AKA,RAWN,sameAd,L,VN,FEAT,FLAG,assessBlock,formatWarn,hazardsOf,notChecked,mapsOk,starWhy,ncText,checksOf,gone,noP,adSays,priceFull,vkey,verdictLabel};
 };

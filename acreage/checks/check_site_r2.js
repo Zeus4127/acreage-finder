@@ -61,14 +61,14 @@ srv.listen(0,'127.0.0.1',async()=>{const base=`http://127.0.0.1:${srv.address().
    await open(p,'search.html?list=great');const g=await p.evaluate(()=>[...document.querySelectorAll('#alist .lc')].map(e=>e.dataset.bid));ok(g.length&&g.every(i=>by[i].p<by[i].fair),w+': the Great deals list holds a block asking its likely price or more');
    // guide wording and the block page
    await p.evaluate(()=>{location.hash='block-432626'});await p.waitForSelector('#bp h1');const err=Math.round(+(M.bt.median_abs_err*100).toFixed(4)),t=await p.evaluate(()=>document.querySelector('.bp-hero').innerText);
-   ok(t.includes(`Guide only: in tests, typically about ${err}% off`),w+': the block page top does not say how far off the likely price runs');
+   const wantG=by['432626'].p?'it mostly follows the asking price':`half the results were more than ${err}% out`;ok(t.includes(wantG)&&!/% off/.test(t),w+': the block page top does not say what the likely price rests on');
    const cr=await p.evaluate(()=>{const n=c=>c.match(/[\d.]+/g).map(Number),l=c=>{const v=n(c).slice(0,3).map(x=>(x/=255)<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]},r=(a,b)=>(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
     const bg=e=>{for(;e;e=e.parentElement){const c=getComputedStyle(e).backgroundColor,v=n(c);if(v.length<4||v[3]===1)return c}return 'rgb(255,255,255)'};
     return [...document.querySelectorAll('.bp-guide,.take .mini,.take h2')].map(e=>[e.className||'title',r(l(getComputedStyle(e).color),l(bg(e)))])});
    ok(cr.length>=2&&cr.every(c=>c[1]>=4.5),`${w}: text too faint on the block page: ${cr.filter(c=>c[1]<4.5)}`);
    ok(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),w+': block page runs off the side');
    ok(!(await p.textContent('#bp')).includes('spp.dsdilgp'),'dead link');ok(!p.errs.length,w+': '+p.errs.slice(0,2));
-   await p.evaluate(()=>localStorage.setItem('acreage-cmp','["432626","434545","439883"]'));await open(p,'compare.html');ok((await p.textContent('.cmpt')).includes(`typically about ${err}% off`),w+': Compare does not say how far off the likely price runs');
+   await p.evaluate(()=>localStorage.setItem('acreage-cmp','["432626","434545","439883"]'));await open(p,'compare.html');ok((await p.textContent('.cmpt')).includes('mostly follows the asking price where there is one'),w+': Compare does not say what the likely price rests on');
    ok(/Flood area/.test(await p.textContent('.cmpt'))&&await p.evaluate(()=>[...document.querySelectorAll('.cmpt :is(td,th,textarea,.pill)')].filter(e=>e.offsetWidth).every(e=>{const r=e.getBoundingClientRect();const t=e.closest('.tablewrap').getBoundingClientRect();return r.left>=t.left-1&&r.right<=t.right+1})),w+': Compare cut off, or no flood warning');
    // menu links
    const small=await p.evaluate(()=>[...document.querySelectorAll('.top a:not(.brand),.top button,.bnav a')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().height<43.5).map(e=>e.textContent));ok(!small.length,`${w}: menu links under 44 px: ${small}`);
